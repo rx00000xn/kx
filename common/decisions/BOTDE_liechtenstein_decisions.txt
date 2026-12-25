@@ -9,14 +9,19 @@ BOTDE_LIC_decisions = {
 		icon = GFX_paternal_autocrat_decision
 		visible = {
 			has_country_flag = LIC_franz_josef_ii_flag
+			NOT = {
+				has_country_flag = LIC_occupied_govt
+			}
 		}
 		available = {
 			NOT = {
 				has_country_flag = LIC_emergency_election
 				has_country_flag = LIC_couped
 			}
+			has_completed_focus = LIC_franz_josef_ii_expansion
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_declare_absolutist"
 			create_country_leader = {
 				name = "Franz Josef II"
 				desc = "LIC_FRANZ_II_DESC"
@@ -40,6 +45,13 @@ BOTDE_LIC_decisions = {
 			#set_cosmetic_tag = LIC_absolutist_tag
 			hidden_effect = {
 				news_event = licnews.4
+				remove_all_ministers = yes
+				add_ideas = {
+					LIC_Prince_Karl_Aloys_hog_pau
+					LIC_Prince_Eduard_for_pau
+					LIC_Prince_Alfred_eco_pau
+					LIC_Karl_Alfred_sec_pau
+				}
 			}
 		}
 	}
@@ -64,9 +76,8 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
-			country_event = {
-				id = licfor.34
-			}
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_alpine_customs_union_decision"
+			country_event = licfor.34
 		}
 	}
 	
@@ -116,12 +127,11 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_protector_of_micronations_base FROM: [FROM.GetName]"
 			FROM = {
 				save_event_target_as = LIC_microstate_state
 				owner = {
-					country_event = {
-						id = licfor.39
-					}
+					country_event = licfor.39
 				}
 			}
 		}
@@ -243,6 +253,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_protector_of_micronations_new_protectorate FROM: [FROM.GetName]"
 			FROM = {
 				add_to_variable = { global.LIC_schwesterstaat_count = 1 }
 				if = {
@@ -365,7 +376,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		ai_will_do = {
-			factor = 100
+			factor = 0
 			modifier = {
 				factor = 0
 				has_country_flag = LIC_marterl_tt_badboy_dontwar
@@ -374,12 +385,15 @@ BOTDE_LIC_decisions = {
 		days_remove = 30
 		war_with_on_timeout = SWI
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_unternehmen_marterl_decision"
 			AUS = {
 				country_event = licfor.49
 			}
 			set_country_flag = LIC_taken_marterl_or_pressure_schweiz
 		}
+		
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_unternehmen_marterl_decision"
 			declare_war_on = {
 				target = SWI
 				type = annex_everything
@@ -400,8 +414,8 @@ BOTDE_LIC_decisions = {
 				}
 			}
 			else_if = {
-				limit = { has_country_flag = LIC_marterl_support_nonobadboy }
-				custom_effect_tooltip = LIC_marterl_tt_badboy
+				limit = { has_country_flag = LIC_marterl_tt_badboy }
+				custom_effect_tooltip = LIC_marterl_support_nonobadboy
 			}
 			else = {
 				custom_effect_tooltip = LIC_marterl_tt
@@ -458,6 +472,7 @@ BOTDE_LIC_decisions = {
 		days_remove = 30
 		war_with_on_timeout = SWI
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_pressure_switzerland"
 			country_event = licfor.50
 			set_country_flag = LIC_taken_marterl_or_pressure_schweiz
 		}
@@ -473,23 +488,66 @@ BOTDE_LIC_decisions = {
 		}
 		icon = GFX_decision_LIC_railguns
 		modifier = {
-			civilian_factory_use = 12
+			civilian_factory_use = 8
 		}
 		available = {
-			num_of_civilian_factories_available_for_projects > 11
+			num_of_civilian_factories_available_for_projects > 7
 			has_tech = rail_guns
 		}
-		days_remove = 180
+		days_remove = 120
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_railgun_development"
 			add_equipment_bonus = {
 				bonus = {
-					railgun_equipment = { # Type of equipment
-						build_cost_ic = -0.4
+					railgun_equipment = {
+						build_cost_ic = -0.5
 						reliability = 0.32
 						instant = yes
 					}
 				}
 			}
+		}
+	}
+	
+	LIC_railgun_development_2 = {
+		cost = 100
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = LIC_franz_josef_ii_expansion
+			has_tech = rail_guns
+		}
+		icon = GFX_decision_LIC_railguns
+		modifier = {
+			civilian_factory_use = 6
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 5
+			OR = {
+				has_tech = elite_infantry_tech
+				has_tech = tech_mountain_artillery
+				has_tech = tech_extensive_reconaissance
+			}
+		}
+		days_remove = 180
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_railgun_development_2"
+			country_event = { id = licflavor.98 days = 15 }
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_railgun_development_2"
+			add_equipment_bonus = {
+				bonus = {
+					railgun_equipment = {
+						build_cost_ic = -0.25
+						soft_attack = 0.15
+						hard_attack = 0.15
+						ap_attack = 0.15
+						instant = yes
+					}
+				}
+			}
+			add_ideas = LIC_experimental_tech_uni
 		}
 	}
 	
@@ -510,6 +568,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 180
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_university_of_liechtenstein_decision"
 			country_event = licflavor.51
 		}
 	}
@@ -527,6 +586,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 30
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_emerge_from_isolation"
 			if = {
 				limit = {
 					has_country_flag = LIC_easy_mode
@@ -588,6 +648,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 30
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_undo_austrian_embargo"
 			if = {
 				limit = {
 					has_country_flag = LIC_AUS_response_holdings
@@ -632,6 +693,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 180
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_red_cross_2"
 			add_unit_bonus = {
 				field_hospital = {
 					casualty_trickleback = 0.05
@@ -668,8 +730,9 @@ BOTDE_LIC_decisions = {
 				is_special_project_completed = sp:sp_land_military_engineering_vehicles
 			}
 		}
-		days_remove = 180
+		days_remove = 90
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_bikes_decision"
 			add_motorbike_supp_tech_all = yes
 		}
 	}
@@ -688,10 +751,21 @@ BOTDE_LIC_decisions = {
 		available = {
 			num_of_civilian_factories_available_for_projects > 3
 		}
-		days_remove = 180
+		days_remove = 90
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_traktop_decision"
 			set_technology = {
 				tpaktop_tech = 1
+			}
+			add_equipment_bonus = {
+				bonus = {
+					light_tank_equipment = { # Type of equipment
+						armor_value = 0.1
+					}
+					tractor_equipment = { # Type of equipment
+						armor_value = 0.15
+					}
+				}
 			}
 		}
 	}
@@ -718,14 +792,16 @@ BOTDE_LIC_decisions = {
 			num_of_civilian_factories_available_for_projects > 1
 			has_capitulated = no
 		}
-		days_remove = 180
+		days_remove = 120
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_forestry"
 			capital_scope = {
 				add_resource = {
 					type = coal
-					amount = 6
+					amount = 7
 				}
 			}
+			country_event = { id = licflavor.99 days = 15 random_days = 15 }
 			mio:LIC_kaiser_ag_organisation = {
 				add_mio_funds = 250
 				add_mio_funds_gain_factor = 0.05
@@ -756,8 +832,9 @@ BOTDE_LIC_decisions = {
 			has_capitulated = no
 			has_tech = electronic_mechanical_engineering
 		}
-		days_remove = 180
+		days_remove = 150
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_electrification"
 			capital_scope = {
 				add_state_modifier = {
 					modifier = {
@@ -786,13 +863,15 @@ BOTDE_LIC_decisions = {
 		available = {
 			num_of_civilian_factories_available_for_projects > 2
 		}
-		days_remove = 180
+		days_remove = 150
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_zeppelin_mail"
 			hidden_effect = {
 				air_experience = -35
 			}
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_zeppelin_mail"
 			set_technology = {
 				airships1 = 1
 			}
@@ -812,18 +891,27 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 90
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_advertisements"
 			country_event = licflavor.90
 			add_manpower = 12000
 			create_corps_commander = {
 				name = "Franz Riedwig"
-				portrait_path = "gfx/leaders/LIC/general/LIC_Franz_Riedwig.png"
+				portrait_path = "gfx/leaders/LIC/LIC_Franz_Riedwig.png"
 				traits = { politically_connected }
 				skill = 2
-				id = 811876
+				id = 811878
 				attack_skill = 2
 				defense_skill = 2
 				planning_skill = 2
 				logistics_skill = 1
+			}
+			hidden_effect = {
+				if = { limit = { has_country_flag = LIC_army_portrait_swap }
+					every_unit_leader = {
+						limit = { has_id = 811878 } #Franz Riedwig
+						set_leader_portrait = LIC_Franz_Riedwig_Army
+					}
+				}
 			}
 		}
 	}
@@ -846,11 +934,13 @@ BOTDE_LIC_decisions = {
 
 		days_remove = 150
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_river_boats"
 			hidden_effect = {
 				navy_experience = -50
 			}
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_river_boats"
 			set_technology = {
 				tech_river_boats = 1
 			}
@@ -881,6 +971,7 @@ BOTDE_LIC_decisions = {
 			LIC_nerf_hh = yes
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_mercenaries_add"
 			custom_effect_tooltip = LIC_150_weekly_manpower
 			add_to_variable = {
 				var = LIC.weekly_manpower_var
@@ -918,6 +1009,7 @@ BOTDE_LIC_decisions = {
 		days_remove = 10
 		days_re_enable = 10
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_mercenaries_remove"
 			LIC_restore_hh = yes
 			custom_effect_tooltip = LIC_m150_weekly_manpower
 			subtract_from_variable = {
@@ -946,6 +1038,7 @@ BOTDE_LIC_decisions = {
 		is_good = no
 		days_mission_timeout = 240
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_anti_air_mission"
 			set_variable = {
 				var = LIC.AA_mission_value
 				value = 1235.building_level@anti_air_building
@@ -968,6 +1061,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision timeout LIC_anti_air_mission"
 			set_variable = {
 				var = LIC.AA_mission_value
 				value = 1235.building_level@anti_air_building
@@ -1007,6 +1101,7 @@ BOTDE_LIC_decisions = {
 			has_completed_focus = LIC_swiss_style_air_force
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_airspace_sovereignty"
 			add_ideas = LIC_aerial_home_guard
 		}
 	}
@@ -1035,6 +1130,7 @@ BOTDE_LIC_decisions = {
 		is_good = no
 		days_mission_timeout = 150
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_bunker_mission"
 			1235 = {
 				add_state_modifier = {
 					modifier = {
@@ -1057,6 +1153,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision timeout LIC_bunker_mission"
 			if = {
 				limit = { has_dlc_got = yes }
 				custom_effect_tooltip = LIC_stronghold_breakthrough
@@ -1101,6 +1198,7 @@ BOTDE_LIC_decisions = {
 		icon = GFX_decision_cement_mixer
 		days_re_enable = 50
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_repurpose_stockpile"
 			LIC_take_10_readiness = yes
 			1235 = {
 				add_state_modifier = {
@@ -1135,12 +1233,12 @@ BOTDE_LIC_decisions = {
 		icon = GFX_decision_generic_flags
 		days_remove = 15
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_reach_out_to_our_ally"
 			event_target:LIC_allied_nation = {
 				country_event = licfor.3
 			}
 		}
 	}
-	
 	
 	LIC_restore_austria_hungary = {
 		allowed = { tag = LIC }
@@ -1150,16 +1248,23 @@ BOTDE_LIC_decisions = {
 		}
 		icon = GFX_decision_austrian_eagle
 		available = {
-			OR = {
-				AUS = {
+			AUS = {
+				OR = {
 					is_subject_of = LIC
 					all_core_state = {
-						is_owned_by = LIC
+						OR = {
+							is_owned_by = LIC
+							AUS = {
+								owns_state = PREV
+								is_subject_of = LIC
+							}
+						}
 					}
 				}
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_restore_austria_hungary"
 			if = {
 				limit = {
 					NOT = {
@@ -1168,6 +1273,9 @@ BOTDE_LIC_decisions = {
 				}
 				AUS = {
 					every_core_state = {
+						limit = {
+							NOT = { is_core_of = LIC }
+						}
 						transfer_state_to = AUS
 					}
 					LIC = {
@@ -1176,13 +1284,7 @@ BOTDE_LIC_decisions = {
 					set_politics = {
 						ruling_party = paternal_autocrat
 					}
-					create_country_leader = {
-						name = "Karl I"
-						desc = "POLITICS_KARL_BOTDE_DESC"
-						picture = "gfx/leaders/AUS/Portrait_AUS_Karl_I.png"
-						expire = "1965.1.1"
-						ideology = absolute_monarchy_subtype
-					}
+					BOTDE_create_austrian_emperor = yes
 				}
 			}
 			set_country_flag = LIC_restored_habsburgs
@@ -1239,6 +1341,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_feed_AH"
 			custom_effect_tooltip = LIC_restores_states
 			every_state = {
 				limit = {
@@ -1256,6 +1359,8 @@ BOTDE_LIC_decisions = {
 					}
 					NOT = {
 						is_owned_by = AUS
+						is_claimed_by = LIC
+						is_core_of = LIC
 					}
 					is_controlled_by_ROOT_or_subject = yes
 				}
@@ -1325,6 +1430,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 60
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_holding_expansion"
 			custom_effect_tooltip = LIC_holding_improve_tt
 			add_to_variable = {
 				var = LIC.holding_penalty
@@ -1393,6 +1499,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 45
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_investments_in_rietberg"
 			custom_effect_tooltip = LIC_holding_improve_tt
 			FROM = { add_dynamic_modifier = { modifier = LIC_holding_rietberg } }
 			add_to_variable = {
@@ -1447,6 +1554,7 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 120
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_autarky_Decision"
 			remove_ideas = LIC_stockpile_empty
 			set_country_flag = LIC_all_done
 		}
@@ -1456,7 +1564,10 @@ BOTDE_LIC_decisions = {
 		allowed = { tag = LIC }
 		fire_only_once = yes
 		visible = {
-			has_completed_focus = LIC_BOTDE
+			OR = {
+				has_completed_focus = LIC_BOTDE
+				has_completed_focus = LIC_unternehmen_marterl
+			}
 		}
 		icon = GFX_decision_SWI_focus_on_swiss_unity
 		available = {
@@ -1479,13 +1590,19 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_swiss_decision"
 			add_political_power = 50
-			set_cosmetic_tag = LIC_SWI
 			every_state = {
-				limit = {
-					is_core_of = SWI
-				}
+				limit = { is_core_of = SWI }
 				add_claim_by = ROOT
+				set_state_flag = LIC_integrable_state
+			}
+			if = {
+				limit = { has_cosmetic_tag = LIC_SWABIA }
+				set_cosmetic_tag = LIC_SWABIA_SWISS
+			}
+			else = {
+				set_cosmetic_tag = LIC_SWI
 			}
 			country_event = licflavor.52
 			set_country_flag = LIC_map_formed
@@ -1514,14 +1631,13 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_swabia_decision"
 			if = {
-				limit = {
-					has_cosmetic_tag = LIC_SWI
-				}
+				limit = { has_cosmetic_tag = LIC_SWI }
 				set_cosmetic_tag = LIC_SWABIA_SWISS
-				else = {
-					set_cosmetic_tag = LIC_SWABIA
-				}
+			}
+			else = {
+				set_cosmetic_tag = LIC_SWABIA
 			}
 			country_event = licflavor.52
 			set_country_flag = LIC_map_formed
@@ -1579,6 +1695,7 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_south_germany"
 			set_cosmetic_tag = LIC_south_germany
 			every_state = {
 				limit = {
@@ -1630,14 +1747,13 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_austria_decision"
 			if = {
-				limit = {
-					has_cosmetic_tag = LIC_SWI
-				}
+				limit = { has_cosmetic_tag = LIC_SWI }
 				set_cosmetic_tag = LIC_ALPINE
-				else = {
-					set_cosmetic_tag = LIC_AUSTRIA
-				}
+			}
+			else = {
+				set_cosmetic_tag = LIC_AUSTRIA
 			}
 			add_state_claim = 39
 			add_state_claim = 783
@@ -1676,6 +1792,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_request_legation_entry"
 			GER = {
 				country_event = licfor.68
 			}
@@ -1703,6 +1820,7 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_south_german_soviet_decision"
 			set_cosmetic_tag = LIC_german_soviet
 			add_state_core = 52
 			add_state_core = 53
@@ -1748,6 +1866,7 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_giga_south_german_soviet_decision"
 			set_cosmetic_tag = LIC_ALPINE_GERM
 			add_state_claim = 39
 			add_state_claim = 783
@@ -1802,6 +1921,7 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_govern_BAY"
 			INT = {
 				country_event = licfor.66
 			}
@@ -1812,7 +1932,7 @@ BOTDE_LIC_decisions = {
 		allowed = { tag = LIC }
 		fire_only_once = yes
 		visible = {
-			#has_completed_focus = LIC_new_spartacists
+			has_completed_focus = LIC_new_spartacists
 		}
 		icon = GFX_decision_generic_form_nation
 		state_target = yes
@@ -1866,6 +1986,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_expand_south_german_land"
 			INT = {
 				country_event = licfor.67
 			}
@@ -1895,6 +2016,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_this_isnt_fucking_europa_universalis_raise_rank_duchy"
 			set_cosmetic_tag = LIC_duchy
 			set_country_flag = LIC_duchy_flag
 			unlock_decision_tooltip = LIC_this_isnt_fucking_europa_universalis_raise_rank_kdm
@@ -1934,6 +2056,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_this_isnt_fucking_europa_universalis_raise_rank_kdm"
 			set_cosmetic_tag = LIC_kdm
 			set_country_flag = LIC_kdm_flag
 			country_event = licflavor.69
@@ -1955,6 +2078,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_restore_pope"
 			set_country_flag = LIC_papal_restoration
 			unlock_decision_tooltip = LIC_pope_capital_change
 			1235 = {
@@ -1997,27 +2121,22 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_pope_capital_change"
 			ROOT = {
 				set_capital = {
 					state = FROM
 				}
 			}
-			FROM = {
-				set_state_flag = LIC_pope_capital
-			}
+			FROM = { set_state_flag = LIC_pope_capital }
 			if = {
-				limit = {
-					FROM = {
-						state = 2
-					}
-				}
+				limit = { FROM = { state = 2 } }
 				1235 = {
 					clr_state_flag = LIC_pope_capital
 				}
-				else = {
-					2 = {
-						clr_state_flag = LIC_pope_capital
-					}
+			}
+			else = {
+				2 = {
+					clr_state_flag = LIC_pope_capital
 				}
 			}
 		}
@@ -2058,6 +2177,7 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = decision_view_only
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_alpine_fed"
 			add_state_claim = 760
 			add_state_claim = 761
 			add_state_claim = 39
@@ -2071,26 +2191,20 @@ BOTDE_LIC_decisions = {
 				add_state_claim = 943
 			}
 			if = {
-				limit = {
-					has_country_flag = LIC_cantons
-				}
+				limit = { has_country_flag = LIC_cantons }
 				set_cosmetic_tag = LIC_ALPINE_CANTON
-				else = {
-					set_cosmetic_tag = LIC_ALPINE
-				}
+			}
+			else = {
+				set_cosmetic_tag = LIC_ALPINE
 			}
 			if = {
-				limit = {
-					has_cosmetic_tag = LIC_papacy
-				}
+				limit = { has_cosmetic_tag = LIC_papacy }
 				if = {
-					limit = {
-						has_country_flag = LIC_archdiocese_vaduz
-					}
+					limit = { has_country_flag = LIC_archdiocese_vaduz }
 					set_cosmetic_tag = LIC_papacy_alpine_vaduz
-					else = {
-						set_cosmetic_tag = LIC_papacy_alpine
-					}
+				}
+				else = {
+					set_cosmetic_tag = LIC_papacy_alpine
 				}
 			}
 			set_country_flag = LIC_formed_alpine
@@ -2148,6 +2262,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_restore_the_aryans"
 			if = {
 				limit = {
 					GER = {
@@ -2225,6 +2340,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_core_austria"
 			if = {
 				limit = {
 					AUS = {
@@ -2277,6 +2393,7 @@ BOTDE_LIC_decisions = {
 				RUS = {
 					has_country_leader = {
 						name = "Vladimir III"
+						ruling_only = yes
 					}
 				}
 			}
@@ -2287,9 +2404,13 @@ BOTDE_LIC_decisions = {
 				is_in_faction_with = RUS
 			}
 		}
+		ai_will_do = {
+			factor = 0
+		}
 		war_with_on_remove = RUS
 		days_remove = 40
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_illegitimate_govt_russia"
 			declare_war_on = {
 				target = 195.owner
 				type = annex_everything
@@ -2318,7 +2439,11 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 20
 		war_with_on_remove = GER
+		ai_will_do = {
+			factor = 0
+		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_attack_germany"
 			declare_war_on = {
 				target = 64.owner
 				type = annex_everything
@@ -2387,7 +2512,11 @@ BOTDE_LIC_decisions = {
 		}
 		days_remove = 20
 		war_with_on_remove = AUS
+		ai_will_do = {
+			factor = 0
+		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_attack_austria"
 			declare_war_on = {
 				target = 1137.owner
 				type = annex_everything
@@ -2465,6 +2594,7 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_restore_russian_empire"
 			if = {
 				limit = {
 					RUS = {
@@ -2493,7 +2623,7 @@ BOTDE_LIC_decisions = {
 		fire_only_once = no
 		visible = {
 			is_in_faction_with = RUS
-			has_completed_focus = LIC_russia
+			has_completed_focus = LIC_false_refugee_plot
 		}
 		icon = GFX_decision_caravan
 		available = {
@@ -2502,6 +2632,13 @@ BOTDE_LIC_decisions = {
 				capital_scope = {
 					is_fully_controlled_by = PREV
 				}
+			}
+			divisions_in_state = {
+				size > 0
+				state = ROOT.capital
+			}
+			NOT = {
+				has_country_flag = LIC_teleporting
 			}
 		}
 		ai_will_do = {
@@ -2512,11 +2649,14 @@ BOTDE_LIC_decisions = {
 		complete_effect = {
 			RUS = {
 				capital_scope = {
-					save_event_target_as = tele_capital
+					save_global_event_target_as = tele_capital
 				}
 			}
+			set_country_flag = LIC_teleporting
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_teleport_russo_capital"
+			clr_country_flag = LIC_teleporting
 			custom_effect_tooltip = LIC_tp_rus_tt
 			1235 = {
 				teleport_armies = {
@@ -2526,6 +2666,7 @@ BOTDE_LIC_decisions = {
 					to_state = event_target:tele_capital
 				}
 			}
+			clear_global_event_target = tele_capital
 		}
 	}
 	
@@ -2534,7 +2675,7 @@ BOTDE_LIC_decisions = {
 		fire_only_once = no
 		visible = {
 			is_in_faction_with = RUS
-			has_completed_focus = LIC_russia
+			has_completed_focus = LIC_false_refugee_plot
 		}
 		icon = GFX_decision_caravan
 		available = {
@@ -2544,6 +2685,13 @@ BOTDE_LIC_decisions = {
 				capital_scope = {
 					is_fully_controlled_by = PREV
 				}
+				divisions_in_state = {
+					size > 0
+					state = RUS.capital
+				}
+			}
+			NOT = {
+				has_country_flag = LIC_teleporting
 			}
 		}
 		ai_will_do = {
@@ -2554,12 +2702,15 @@ BOTDE_LIC_decisions = {
 		complete_effect = {
 			ROOT = {
 				capital_scope = {
-					save_event_target_as = tele_capital
+					save_global_event_target_as = tele_capital
 				}
 			}
+			set_country_flag = LIC_teleporting
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_teleport_home"
 			custom_effect_tooltip = LIC_tp_tt
+			clr_country_flag = LIC_teleporting
 			RUS = {
 				capital_scope = {
 					teleport_armies = {
@@ -2570,6 +2721,7 @@ BOTDE_LIC_decisions = {
 					}
 				}
 			}
+			clear_global_event_target = tele_capital
 		}
 	}
 	
@@ -2583,6 +2735,10 @@ BOTDE_LIC_decisions = {
 				any_owned_state = {
 					has_state_flag = LIC_integrable_state
 				}
+				owns_state = 942
+				owns_state = 153
+				owns_state = 39
+				owns_state = 783
 			}
 		}
 		icon = GFX_decision_LIC_crown
@@ -2591,7 +2747,7 @@ BOTDE_LIC_decisions = {
 			FROM = {
 				is_fully_controlled_by = ROOT
 				is_owned_by = ROOT
-				compliance > 35
+				compliance > 25
 			}
 		}
 		state_target = yes
@@ -2620,6 +2776,7 @@ BOTDE_LIC_decisions = {
 			political_power_gain = -0.33
 		}
 		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_integrate_botde_land_BOTDE"
 			add_state_core = FROM
 			FROM = {
 				set_state_flag = LIC_integrated_state
@@ -2657,6 +2814,7 @@ BOTDE_LIC_decisions = {
 		cost = 0
 		allowed = { tag = LIC }
 		fire_only_once = yes
+		icon = GFX_decision_LIC_liechtenstein_alaska
 		visible = {
 			OR = {
 				owns_state = 463
@@ -2667,6 +2825,7 @@ BOTDE_LIC_decisions = {
 			NOT = {
 				has_country_flag = LIC_relocated
 				controls_state = 1235
+				ALA = { owns_state = 361 }
 			}
 			OR = {
 				has_capitulated = yes
@@ -2683,19 +2842,171 @@ BOTDE_LIC_decisions = {
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_arizona"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
 			ALA = {
 				every_owned_state = {
 					set_state_flag = LIC_Exile_State
+					add_claim_by = LIC
+					set_state_flag = LIC_integrable_state
 				}
 			}
 			annex_country = { target = ALA transfer_troops = yes }
 			set_capital = { state = 463 }
 			add_state_core = 463
 			set_country_flag = LIC_relocated
+			inherit_technology = ALA
 			mark_focus_tree_layout_dirty = yes
 			set_country_flag = LIC_relocated_alaska
-			remove_state_core = 1235
-			add_state_claim = 1235
+			var:1235.controller = {
+				transfer_state = 1235
+				LIC = {
+					every_owned_state = {
+						limit = {
+							NOT = {
+								has_state_flag = LIC_Exile_State
+							}
+						}
+						transfer_state_to = PREV.PREV
+					}
+				}
+			}
+			every_enemy_country = {
+				white_peace = {
+					tag = LIC
+				}
+			}
+		}
+	}
+	
+	LIC_relocate_to_texas = {
+		cost = 0
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		icon = GFX_decision_LIC_texas
+		visible = {
+			OR = {
+				owns_state = 375
+				TXS = {
+					is_puppet_of = LIC
+				}
+			}
+			NOT = {
+				has_country_flag = LIC_relocated
+				controls_state = 1235
+				TXS = { owns_state = 361 }
+			}
+			OR = {
+				has_capitulated = yes
+				surrender_progress > 0.2
+			}
+			has_completed_focus = LIC_overt_empire
+		}
+		available = {
+			OR = {
+				has_capitulated = yes
+				surrender_progress > 0.2
+			}
+			NOT = {
+				controls_state = 1235
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_texas"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
+			TXS = {
+				every_owned_state = {
+					set_state_flag = LIC_Exile_State
+					add_claim_by = LIC
+					set_state_flag = LIC_integrable_state
+				}
+			}
+			annex_country = { target = TXS transfer_troops = yes }
+			set_capital = { state = 375 }
+			add_state_core = 375
+			set_country_flag = LIC_relocated
+			inherit_technology = TXS
+			mark_focus_tree_layout_dirty = yes
+			set_country_flag = LIC_relocated_texas
+			var:1235.controller = {
+				transfer_state = 1235
+				LIC = {
+					every_owned_state = {
+						limit = {
+							NOT = {
+								has_state_flag = LIC_Exile_State
+							}
+						}
+						transfer_state_to = PREV.PREV
+					}
+				}
+			}
+			every_enemy_country = {
+				white_peace = {
+					tag = LIC
+				}
+			}
+		}
+	}
+	
+	LIC_relocate_to_arizona = {
+		cost = 0
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		icon = GFX_decision_LIC_arizona
+		visible = {
+			OR = {
+				owns_state = 377
+				ARZ = {
+					is_puppet_of = LIC
+				}
+			}
+			NOT = {
+				has_country_flag = LIC_relocated
+				controls_state = 1235
+				ARZ = { owns_state = 361 }
+			}
+			OR = {
+				has_capitulated = yes
+				surrender_progress > 0.2
+			}
+			has_completed_focus = LIC_overt_empire
+		}
+		available = {
+			OR = {
+				has_capitulated = yes
+				surrender_progress > 0.2
+			}
+			NOT = {
+				controls_state = 1235
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_alaska"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
+			ARZ = {
+				every_owned_state = {
+					set_state_flag = LIC_Exile_State
+					add_claim_by = LIC
+					set_state_flag = LIC_integrable_state
+				}
+			}
+			annex_country = { target = ARZ transfer_troops = yes }
+			set_capital = { state = 377 }
+			add_state_core = 377
+			set_country_flag = LIC_relocated
+			inherit_technology = ARZ
+			mark_focus_tree_layout_dirty = yes
+			set_country_flag = LIC_relocated_arizona
 			var:1235.controller = {
 				transfer_state = 1235
 				LIC = {
@@ -2721,6 +3032,7 @@ BOTDE_LIC_decisions = {
 		cost = 0
 		allowed = { tag = LIC }
 		fire_only_once = yes
+		icon = GFX_decision_LIC_castle_vaduz_decision
 		visible = {
 			any_country = {
 				is_subject_of = LIC
@@ -2748,6 +3060,11 @@ BOTDE_LIC_decisions = {
 		}
 		on_map_mode = map_and_decisions_view
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_schwesterstaat"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
 			FROM = {
 				capital_scope = {
 					save_event_target_as = LIC_capital_change_schwesterstaat
@@ -2764,10 +3081,9 @@ BOTDE_LIC_decisions = {
 				}
 			}
 			set_country_flag = LIC_relocated
+			inherit_technology = FROM
 			mark_focus_tree_layout_dirty = yes
 			set_country_flag = LIC_relocated_schwesterstaat
-			remove_state_core = 1235
-			add_state_claim = 1235
 			country_event = licflavor.92
 			var:1235.controller = {
 				transfer_state = 1235
@@ -2794,8 +3110,12 @@ BOTDE_LIC_decisions = {
 		cost = 0
 		allowed = { tag = LIC }
 		fire_only_once = yes
+		icon = GFX_decision_britain_flag
 		visible = {
-			has_global_flag = ENG_elected_FRANZJOSEFII
+			OR = {
+				has_global_flag = ENG_elected_FRANZJOSEFII
+				var:126.owner = { is_subject_of = LIC }
+			}
 			NOT = {
 				has_country_flag = LIC_relocated
 				controls_state = 1235
@@ -2813,16 +3133,21 @@ BOTDE_LIC_decisions = {
 			NOT = {
 				controls_state = 1235
 			}
-			has_global_flag = ENG_elected_FRANZJOSEFII
+			OR = {
+				has_global_flag = ENG_elected_FRANZJOSEFII
+				var:126.owner = { is_subject_of = LIC }
+			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_britain"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
 			ENG = {
-				every_unit_leader = {
-					set_nationality = LIC
-				}
-				every_owned_state = {
-					set_state_flag = LIC_Exile_State
-				}
+				every_unit_leader = { set_nationality = LIC }
+				every_scientist = { set_nationality = LIC }
+				every_owned_state = { set_state_flag = LIC_Exile_State }
 			}
 			annex_country = {
 				target = ENG
@@ -2830,18 +3155,13 @@ BOTDE_LIC_decisions = {
 			}
 			set_capital = { state = 126 }
 			every_state = {
-				limit = {
-					is_core_of = ENG
-				}
-				LIC = {
-					add_state_core = PREV
-				}
+				limit = { is_core_of = ENG }
+				LIC = { add_state_core = PREV }
 			}
 			set_country_flag = LIC_relocated
+			inherit_technology = ENG
 			mark_focus_tree_layout_dirty = yes
 			set_country_flag = LIC_relocated_britain
-			remove_state_core = 1235
-			add_state_claim = 1235
 			set_cosmetic_tag = LIC_ENG
 			var:1235.controller = {
 				transfer_state = 1235
@@ -2868,6 +3188,7 @@ BOTDE_LIC_decisions = {
 		cost = 0
 		allowed = { tag = LIC }
 		fire_only_once = yes
+		icon = GFX_decision_us_flag
 		visible = {
 			has_country_flag = LIC_WON_AMERICA
 			OR = {
@@ -2876,6 +3197,10 @@ BOTDE_LIC_decisions = {
 				}
 				NEE = {
 					is_puppet_of = LIC
+				}
+				ALA = {
+					is_puppet_of = LIC
+					owns_state = 361
 				}
 			}
 			NOT = {
@@ -2901,52 +3226,62 @@ BOTDE_LIC_decisions = {
 					is_puppet_of = LIC
 					is_ai = no
 				}
+				ALA = {
+					is_puppet_of = LIC
+					is_ai = no
+					owns_state = 361
+				}
 			}
 			NOT = {
 				controls_state = 1235
 			}
 		}
 		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_relocate_to_america"
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				remove_core_and_add_claim = yes
+			}
 			if = {
-				limit = {
-					NEE = {
-						is_puppet_of = LIC
-					}
-				}
-				NEE = {
-					every_owned_state = {
-						set_state_flag = LIC_Exile_State
-					}
-				}
+				limit = { NEE = { is_puppet_of = LIC } }
+				NEE = { every_owned_state = { set_state_flag = LIC_Exile_State } }
 				annex_country = {
 					target = NEE
 					transfer_troops = yes
 				}
+				inherit_technology = NEE
 			}
 			if = {
-				limit = {
-					USA = {
-						is_puppet_of = LIC
-					}
-				}
-				USA = {
-					every_owned_state = {
-						set_state_flag = LIC_Exile_State
-					}
-				}
+				limit = { USA = { is_puppet_of = LIC } }
+				USA = { every_owned_state = { set_state_flag = LIC_Exile_State } }
 				annex_country = {
 					target = USA
 					transfer_troops = yes
 				}
+				inherit_technology = USA
+			}
+			if = {
+				limit = {
+					ALA = {
+						is_puppet_of = LIC
+						owns_state = 361
+					}
+				}
+				ALA = { every_owned_state = { set_state_flag = LIC_Exile_State } }
+				annex_country = {
+					target = ALA
+					transfer_troops = yes
+				}
+				inherit_technology = ALA
 			}
 			if = {
 				limit = {
 					owns_state = 361
 				}
 				set_capital = {state = 361}
-				else = {
-					set_capital = {state = 932}
-				}
+			}
+			else = {
+				set_capital = {state = 932}
 			}
 			every_state = {
 				limit = {
@@ -2960,8 +3295,6 @@ BOTDE_LIC_decisions = {
 			set_country_flag = LIC_relocated
 			mark_focus_tree_layout_dirty = yes
 			set_country_flag = LIC_relocated_america
-			remove_state_core = 1235
-			add_state_claim = 1235
 			var:1235.controller = {
 				transfer_state = 1235
 				LIC = {
@@ -2984,21 +3317,366 @@ BOTDE_LIC_decisions = {
 	}
 	
 	LIC_build_pro_liechtenstein_support = {
+		icon = GFX_decision_give_cash
+		cost = 50
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			ENG = { has_country_flag = BRG_new_britain }
+		}
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_build_pro_liechtenstein_support"
+			custom_effect_tooltip = LIC_use_funds_for_BRG
+			set_global_flag = BRG_LOBBY_FOR_FRANZ
+			ENG = {
+				country_event = {
+					id = licfor.22
+					days = 1
+				}
+			}
+			LIC_add_hh_chungus = yes
+			effect_tooltip = {
+				126 = { add_dynamic_modifier = { modifier = LIC_holding_generic } }
+			}
+		}
+	}
+	
+	LIC_under_the_aegis = {
+		icon = GFX_decision_flag_liechtenstein
+		cost = 120
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = LIC_overt_empire
+		}
+		ai_will_do = {
+			base = 5
+		}
+		target_trigger = {
+			FROM = {
+				is_subject_of = LIC
+				OR = {
+					AND = { tag = ENG has_country_leader = { name = "Francis Joseph I" ruling_only = yes } }
+					AND = { tag = ALA has_country_flag = ALA_purchase_liechtenstein }
+					AND = { tag = NEE has_country_leader = { name = "Franz Joseph II" ruling_only = yes } }
+					AND = { tag = HAW has_cosmetic_tag = LIC_HAW }
+					AND = { tag = ARZ has_cosmetic_tag = LIC_ARZ }
+					AND = { tag = TXS has_cosmetic_tag = LIC_TXS }
+					AND = { tag = CEY has_cosmetic_tag = CEY_LIC }
+					AND = { tag = PRF has_cosmetic_tag = LIC_IND }
+				}
+			}
+		}
+		days_remove = 120
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_under_the_aegis"
+			FROM = {
+				add_ideas = LIC_aegis_idea
+			}
+		}
+	}
+
+	LIC_johannes_baptist_adventures = {
+		icon = GFX_decision_flag_liechtenstein
+		custom_cost_trigger = {
+			has_manpower > 24999
+			has_war_support > 0.19
+			has_stability > 0.19
+		}
+		custom_cost_text = LIC_25k_MP_20_WS_ST
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			any_country = {
+				capital_scope = {
+					is_on_same_continent_as = ARZ
+				}
+				OR = {
+					is_subject_of = LIC
+					tag = LIC
+				}
+			}
+			country_exists = ARZ
+			has_completed_focus = LIC_greater_rank
+			has_completed_focus = LIC_overt_empire
+			has_completed_focus = LIC_call_to_arms
+		}
+		available = {
+			has_manpower > 24999
+			has_war_support > 0.19
+			has_stability > 0.19
+			country_exists = ARZ
+			NOT = { has_war_with = ARZ }
+		}
+		ai_will_do = {
+			base = 5
+		}
+		days_remove = 60
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_under_the_aegis"
+			add_manpower = -25000
+			add_stability = -0.2
+			add_war_support = -0.2
+			custom_effect_tooltip = LIC_ARZ_COUP
+			custom_effect_tooltip = LIC_HH_dont_have_any_used_decision
+			set_variable = { LIC.ARZ_CHANCE = LIC.ph_min_export }
+			multiply_variable = { ARZ_CHANCE = -100 }
+		}
+		remove_effect = {
+			#resetting the variable check in case ur rarted
+			set_variable = { LIC.ARZ_CHANCE = LIC.ph_min_export }
+			multiply_variable = { ARZ_CHANCE = -100 }
+			random_list = {
+				20 = { #success
+					modifier = { add = LIC.ARZ_CHANCE }
+					modifier = { factor = 2.5 TXS = { has_country_flag = TXS_lobkowicz has_completed_focus = LIC_the_lobkowicz_connection } }
+					modifier = { factor = 1.33 OR = { has_country_flag = LIC_relocated_alaska has_country_flag = LIC_relocated_texas } }
+					custom_effect_tooltip = LIC_coupwin
+					hidden_effect = {
+						country_event = licfor.104
+						ARZ = {
+							country_event = licfor.104
+						}
+					}
+				}
+				
+				75 = { #fail
+					custom_effect_tooltip = LIC_coupfail
+					hidden_effect = {
+						country_event = licfor.104
+						ARZ = {
+							country_event = licfor.104
+						}
+					}
+				}
+			}
+		}
+	}
+
+	LIC_bohemia_for_texas = {
+		icon = GFX_decision_LIC_yellow_rose
+		custom_cost_trigger = {
+			LIC_no_negs_HH_gnuts = yes
+		}
+		custom_cost_text = LIC_3_HH
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			any_state = {
+				limit = {
+					is_core_of = CZE
+				}
+				OR = {
+					has_dynamic_modifier = { modifier = LIC_holding_troppau }
+					has_dynamic_modifier = { modifier = LIC_holding_jagerndorf }
+					has_dynamic_modifier = { modifier = LIC_holding_rietberg }
+					has_dynamic_modifier = { modifier = LIC_holding_generic }
+				}
+			}
+			has_completed_focus = LIC_the_lobkowicz_connection
+			TXS = { has_country_flag = TXS_lobkowicz }
+		}
+		available = {
+			LIC_no_negs_HH_gnuts = yes
+			any_state = {
+				limit = {
+					is_core_of = CZE
+				}
+				OR = {
+					has_dynamic_modifier = { modifier = LIC_holding_troppau }
+					has_dynamic_modifier = { modifier = LIC_holding_jagerndorf }
+					has_dynamic_modifier = { modifier = LIC_holding_rietberg }
+					has_dynamic_modifier = { modifier = LIC_holding_generic }
+				}
+			}
+			TXS = { has_country_flag = TXS_lobkowicz is_subject = no has_war = no }
+		}
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_bohemia_for_texas"
+			TXS = {
+				country_event = licfor.105
+			}
+			custom_effect_tooltip = if_lobkowiczes_accept
+			effect_tooltip = {
+				LIC_nerf_hh_gnuts = yes
+				puppet = TXS
+			}
+		}
+	}
+	
+	LIC_johannes_baptist_unity = {
+		icon = GFX_decision_LIC_crown
 		cost = 100
 		allowed = { tag = LIC }
 		fire_only_once = yes
 		visible = {
-			has_global_flag = ENG_had_counter_revolution
+			OR = { has_country_flag = LIC_relocated_texas has_country_flag = LIC_relocated_arizona }
+			OR = { TXS = { is_subject_of = LIC } ARZ = { is_subject_of = LIC } }
+		}
+		available = {
+			OR = { has_country_flag = LIC_relocated_texas has_country_flag = LIC_relocated_arizona }
+			OR = { TXS = { is_subject_of = LIC } ARZ = { is_subject_of = LIC } }
+			has_war = no
+			if = { limit = { has_country_flag = LIC_relocated_texas } is_neighbor_of = ARZ }
+			if = { limit = { has_country_flag = LIC_relocated_arizona } is_neighbor_of = TXS }
 		}
 		ai_will_do = {
-			factor = 0
+			base = 5
 		}
-		complete_effect = {
-			custom_effect_tooltip = LIC_use_funds_for_BRG
-			set_global_flag = BRG_LOBBY_FOR_FRANZ
+		days_remove = 60
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_bohemia_for_texas"
+			if = {
+				limit = { has_country_flag = LIC_relocated_texas }
+				annex_country = {
+					target = ARZ
+					transfer_troops = yes
+				}
+				ARZ = { every_core_state = { add_core_of = LIC } }
+			}
+			if = {
+				limit = { has_country_flag = LIC_relocated_arizona }
+				annex_country = {
+					target = TXS
+					transfer_troops = yes
+				}
+				TXS = { every_core_state = { add_core_of = LIC } }
+			}
 		}
 	}
 	
+	LIC_confederate_states = { 
+		icon = GFX_decision_generic_flags
+		cost = 50
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			has_country_flag = LIC_relocated
+			OR = {
+				has_country_flag = LIC_relocated_arizona
+				has_country_flag = LIC_relocated_texas
+			}
+			has_completed_focus = LIC_reassert_dominion
+		}
+		available = {
+			controls_state = 374
+			controls_state = 1170
+			controls_state = 372
+			controls_state = 1156
+			controls_state = 371
+			controls_state = 368
+			controls_state = 370
+			controls_state = 1168
+			controls_state = 367
+			controls_state = 1167
+			controls_state = 366
+			controls_state = 365
+			controls_state = 1169
+			controls_state = 1172
+			controls_state = 1171
+			controls_state = 364
+			controls_state = 363
+			controls_state = 1158
+		}
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_confederate_states"
+			set_cosmetic_tag = LIC_TXS_CSA
+			every_state = {
+				limit = {
+					OR ={
+						state = 374
+						state = 1170
+						state = 372
+						state = 1156
+						state = 371
+						state = 368
+						state = 370
+						state = 1168
+						state = 367
+						state = 1167
+						state = 366
+						state = 365
+						state = 1169
+						state = 1172
+						state = 1171
+						state = 364
+						state = 363
+						state = 1158
+					}
+				}
+				add_core_of = LIC
+			}
+		}
+	}
+
+	LIC_join_entente = {
+		icon = GFX_decision_generic_flags
+		cost = 50
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = LIC_reassert_dominion
+			has_completed_focus = LIC_in_alaska
+		}
+		available = {
+			is_in_faction = no
+			has_war = no
+			ENT = { is_faction_leader = yes }
+		}
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_bohemia_for_texas"
+			ENT = { country_event = licfor.107 }
+		}
+	}
+
+	LIC_ask_for_convoys = {
+		icon = GFX_decision_convoy
+		cost = 25
+		days_re_enable = 180
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			any_country = { is_subject_of = ROOT }
+		}
+		ai_will_do = {
+			base = 5
+		}
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				any_owned_state = { is_coastal = yes }
+				has_navy_size = {
+				    size > 0
+				    type = convoy
+				}
+			}
+		}
+		available = {
+			FROM = {
+				has_capitulated = no
+				has_navy_size = {
+				    size > 4
+				    type = convoy
+				}
+			}
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision LIC_ask_for_convoys"
+			FROM = { country_event = licfor.23 }
+		}
+	}
 }
 
 LIC_schwesterstaat_category = {
@@ -3080,7 +3758,7 @@ LIC_schwesterstaat_category = {
 				}
 			}
 		}
-		days_remove = 180
+		days_remove = 20
 		remove_effect = {
 			add_manpower = -15000
 			FROM = {
@@ -3352,7 +4030,7 @@ LIC_schwesterstaat_category = {
 				add_extra_state_shared_building_slots = 1
 			}
 			ROOT = {
-				country_event = licflavor.94
+				country_event = licflavor.97
 				add_political_power = 250
 				add_stability = 0.1
 				add_war_support = 0.1
@@ -4334,6 +5012,13 @@ LIC_neutrality_cat = {
 				id = LIC_austro_swiss
 			}
 		}
+		available = {
+			OR = {
+				has_completed_focus = LIC_oben_am_jungen_rhine
+				has_completed_focus = LIC_fur_gott_furst_vaterland
+				has_completed_focus = LIC_die_jahrhundertregel
+			}
+		}
 		complete_effect = {
 			set_country_flag = LIC_postal_flag
 			country_event = licflavor.27
@@ -4388,6 +5073,7 @@ LIC_neutrality_cat = {
 				id = LIC_austro_swiss
 				range < LIC_bop_austro_swiss_austria_1
 			}
+			LIC_no_negs_HH_chungus = yes
 		}
 		days_remove = 90
 		modifier = {
@@ -4448,6 +5134,7 @@ LIC_neutrality_cat = {
 				range = LIC_bop_austro_swiss_austria_3
 			}
 			has_global_flag = AUS_ausgleich_over
+			LIC_no_negs_HH_chungus = yes
 		}
 		days_remove = 90
 		modifier = {
@@ -4495,7 +5182,7 @@ LIC_neutrality_cat = {
 		custom_cost_text = LIC_1_HH
 		icon = GFX_decision_generic_political_address
 		allowed = { tag = LIC }
-		fire_only_once = yes
+		fire_only_once = no
 		visible = {
 			has_power_balance = {
 				id = LIC_austro_swiss
@@ -4571,7 +5258,7 @@ LIC_neutrality_cat = {
 		cost = 10
 		icon = GFX_decision_generic_political_discourse
 		allowed = { tag = LIC }
-		fire_only_once = yes
+		fire_only_once = no
 		visible = {
 			has_power_balance = {
 				id = LIC_austro_swiss
@@ -4657,17 +5344,6 @@ LIC_neutrality_cat = {
 	}
 	
 }
-
-
-#Minigame ideas:
-# Get missions to fulfill a quota for each year: mid-37, mid-38, mid-39, mid-40.
-# Fulfilling the quota will give small bonuses. Failing it will give small maluses.
-# Events like Haute-Savoie, 2ACW, Austrian collapse, and 2WK take away big chunks of stockpile.
-# Events like Switzerland joining Austria, Ukraine joining Austria, or federalization give some stockpile.
-# Weekly stockpile gain affected by decision and position in BOP.
-# Stockpile going under will afflict you with very bad famine conditions and nerf Holdings of the House. Goes down slowly over time. Spend stability and factories to fix quicker.
-# Harvest events. Black Monday will give negative stockpile gain.
-# Fuck up the stockpiles a lot and get famine to get VDBL (so, in other words, Luigi this game)
 
 LIC_playing_60_seconds_speedrun = {
 	LIC_stock_food = {
@@ -5236,6 +5912,33 @@ LIC_playing_60_seconds_speedrun = {
 			}
 		}
 	}
+	LIC_LAV_TI_Contact = {
+		cost = 35
+		icon = GFX_syndicalist_decision
+		allowed = { tag = LIC }
+		fire_only_once = no
+		visible = {
+			has_government = syndicalist
+			has_country_flag = LIC_2wk
+			NOT = { has_country_flag = LIC_quotas_done }
+		}
+		available = {
+			has_government = syndicalist
+			has_country_flag = LIC_stockpiling_flag
+		}
+		days_remove = 7
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_fucking_grovel"
+			THI = { country_event = licfor.98 }
+		}
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 100
+				LIC_AI_deal_with_famine_decrease_hh_trigger = yes
+			}
+		}
+	}
 	
 	LIC_quota_mission = {
 		cost = 25
@@ -5330,12 +6033,12 @@ LIC_playing_60_seconds_speedrun = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_quota_factory_civ"
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 		}
 		ai_will_do = {
@@ -5370,12 +6073,12 @@ LIC_playing_60_seconds_speedrun = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove LIC_quota_factory_mil"
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 		}
 		ai_will_do = {
@@ -5415,6 +6118,356 @@ LIC_playing_60_seconds_speedrun = {
 		}
 		ai_will_do = {
 			base = 50
+		}
+	}
+	
+	### Missions ###
+	
+	LIC_landtag_agriculture_1 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = LIC.govt_readiness
+				value = 0.15
+				compare = greater_than_or_equals
+			}
+		}
+		custom_cost_text = LIC_15_stockpile
+		icon = GFX_decision_POL_looming_peasants_strike
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LIC_15_stockpile_tt
+				check_variable = {
+					var = LIC.govt_readiness
+					value = 0.15
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 35
+		complete_effect = {
+			LIC_readiness_take_15 = yes
+			custom_effect_tooltip = LIC_landtag_success_agriculture
+			set_country_flag = LIC_won_agriculture_1
+			add_to_variable = { LIC.agricultural_value = 1 }
+		}
+		remove_effect = {
+			add_political_power = 35
+		}
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_agriculture_1
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_factories_1 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = CONST_2_civ
+		icon = GFX_decision_generic_factory
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 60
+		modifier = { civilian_factory_use = 2 }
+		complete_effect = {
+			add_political_power = 35
+			custom_effect_tooltip = LIC_landtag_success_industry
+			set_country_flag = LIC_won_industry_1
+			add_to_variable = { LIC.industrial_value = 1 }
+		}
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_industry_1
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_service_1 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			LIC_no_negs_HH_chungus = yes
+		}
+		custom_cost_text = LIC_2_HH
+		icon = GFX_decision_cash_flow
+		available = {
+			LIC_no_negs_HH_chungus = yes
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 60
+		complete_effect = {
+			add_political_power = 35
+			LIC_nerf_hh_chungus = yes
+			custom_effect_tooltip = LIC_landtag_success_service
+			custom_effect_tooltip = LIC_after_removal
+			custom_effect_tooltip = LIC_add_hh_tt_chungus
+			set_country_flag = LIC_won_service_1
+			add_to_variable = { LIC.service_value = 1 }
+		}
+		remove_effect = { LIC_add_hh_chungus = yes }
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_service_1
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	
+	
+	
+	LIC_landtag_agriculture_2 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = LIC.govt_readiness
+				value = 0.3
+				compare = greater_than_or_equals
+			}
+		}
+		custom_cost_text = LIC_30_stockpile
+		icon = GFX_decision_POL_looming_peasants_strike
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LIC_30_stockpile_tt
+				check_variable = {
+					var = LIC.govt_readiness
+					value = 0.3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 35
+		complete_effect = {
+			LIC_readiness_take_30 = yes
+			custom_effect_tooltip = LIC_landtag_success_agriculture
+			set_country_flag = LIC_won_agriculture_2
+			add_to_variable = { LIC.agricultural_value = 1 }
+		}
+		remove_effect = {
+			add_political_power = 70
+		}
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_agriculture_2
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_factories_2 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 3
+		}
+		custom_cost_text = CONST_4_civ
+		icon = GFX_decision_generic_factory
+		available = {
+			num_of_civilian_factories_available_for_projects > 3
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 60
+		modifier = { civilian_factory_use = 4 }
+		complete_effect = {
+			add_political_power = 70
+			custom_effect_tooltip = LIC_landtag_success_industry
+			set_country_flag = LIC_won_industry_2
+			add_to_variable = { LIC.industrial_value = 1 }
+		}
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_industry_2
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_service_2 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			LIC_no_negs_HH_gnuts = yes
+		}
+		custom_cost_text = LIC_3_HH
+		icon = GFX_decision_cash_flow
+		available = {
+			LIC_no_negs_HH_gnuts = yes
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 60
+		complete_effect = {
+			add_political_power = 70
+			LIC_nerf_hh_gnuts = yes
+			custom_effect_tooltip = LIC_landtag_success_service
+			custom_effect_tooltip = LIC_after_removal
+			custom_effect_tooltip = LIC_add_hh_tt_gnuts
+			set_country_flag = LIC_won_service_2
+			add_to_variable = { LIC.service_value = 1 }
+		}
+		remove_effect = { LIC_add_hh_gnuts = yes }
+		timeout_effect = {
+			add_stability = -0.075
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_service_2
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_agriculture_3 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			check_variable = {
+				var = LIC.govt_readiness
+				value = 0.45
+				compare = greater_than_or_equals
+			}
+		}
+		custom_cost_text = LIC_45_stockpile
+		icon = GFX_decision_POL_looming_peasants_strike
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LIC_45_stockpile_tt
+				check_variable = {
+					var = LIC.govt_readiness
+					value = 0.45
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 90
+		complete_effect = {
+			LIC_readiness_take_30 = yes
+			custom_effect_tooltip = LIC_landtag_success_agriculture
+			set_country_flag = LIC_won_agriculture_1
+			add_to_variable = { LIC.agricultural_value = 1 }
+		}
+		remove_effect = {
+			add_political_power = 100
+		}
+		timeout_effect = {
+			add_stability = -0.1
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_agriculture_3
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_factories_3 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 5
+		}
+		custom_cost_text = CONST_6_civ
+		icon = GFX_decision_generic_factory
+		available = {
+			num_of_civilian_factories_available_for_projects > 5
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 90
+		modifier = { civilian_factory_use = 6 }
+		complete_effect = {
+			add_political_power = 100
+			custom_effect_tooltip = LIC_landtag_success_industry
+			set_country_flag = LIC_won_industry_3
+			add_to_variable = { LIC.industrial_value = 1 }
+		}
+		timeout_effect = {
+			add_stability = -0.1
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_industry_3
+			add_to_variable = { LIC.failures = 1 }
+		}
+	}
+	
+	LIC_landtag_service_3 = {
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		activation = {
+			always = no
+		}
+		custom_cost_trigger = {
+			LIC_no_negs_HH_gigafly = yes
+		}
+		custom_cost_text = LIC_4_HH
+		icon = GFX_decision_cash_flow
+		available = {
+			LIC_no_negs_HH_gigafly = yes
+		}
+		days_mission_timeout = 90
+		selectable_mission = yes
+		days_remove = 90
+		complete_effect = {
+			add_political_power = 100
+			LIC_nerf_hh_gigafly = yes
+			custom_effect_tooltip = LIC_landtag_success_service
+			custom_effect_tooltip = LIC_after_removal_90
+			custom_effect_tooltip = LIC_add_hh_tt_gigafly
+			set_country_flag = LIC_won_service_3
+			add_to_variable = { LIC.service_value = 1 }
+		}
+		remove_effect = { LIC_add_hh_gnuts = yes }
+		timeout_effect = {
+			add_stability = -0.1
+			decrease_ruling_party_popularity_by_5 = yes
+			custom_effect_tooltip = LIC_program_weakened
+			set_country_flag = LIC_failed_service_3
+			add_to_variable = { LIC.failures = 1 }
 		}
 	}
 }
@@ -5596,6 +6649,76 @@ LIC_occupation_govt_cat = {
 			}
 		}
 	}
+	LIC_permanent_occupying_force = {
+		cost = 30
+		icon = GFX_decision_dec_GER_marching_soldiers
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			#has_completed_focus = LIC_assistance_from_home
+		}
+		available = {
+			has_country_flag = LIC_occupied_govt
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					has_country_flag = LIC_occupied_govt_THINT
+				}
+				INT = {
+					country_event = {
+						id = licfor.94
+					}
+				}
+				else = {
+					RUS = {
+						country_event = {
+							id = licfor.94
+						}
+					}
+				}
+			}
+			set_country_flag = LIC_permanent_occupying_force_flag
+		}
+	}
+	LIC_further_commitments = {
+		custom_cost_trigger = {
+			has_army_experience > 30
+		}
+		custom_cost_text = LIC_30_AXP
+		icon = GFX_decision_generic_military
+		allowed = { tag = LIC }
+		fire_only_once = yes
+		visible = {
+			#OR = {
+			#	has_completed_focus = LIC_new_spartacists
+			#	has_completed_focus = LIC_fate_of_monarchy
+			#}
+		}
+		available = {
+			has_country_flag = LIC_permanent_occupying_force_flag
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					has_country_flag = LIC_occupied_govt_THINT
+				}
+				INT = {
+					country_event = {
+						id = licfor.96
+					}
+				}
+				else = {
+					RUS = {
+						country_event = {
+							id = licfor.96
+						}
+					}
+				}
+			}
+		}
+	}
+	
 }
 
 BOTDE_LIC_decisions_exile = {
@@ -5692,7 +6815,7 @@ BOTDE_LIC_decisions_exile = {
 		cost = 150
 		visible = {
 			has_country_flag = LIC_relocated
-			#has_completed_focus = LIC_airports_and_sea
+			has_completed_focus = LIC_airports_and_sea
 		}
 		available = {
 			has_country_flag = LIC_relocated_alaska
@@ -5798,12 +6921,28 @@ BOTDE_LIC_decisions_exile = {
 		}
 		custom_cost_text = CONST_15_civ
 		visible = {
-			has_country_flag = LIC_relocated
-			has_completed_focus = LIC_high_over_the_legislature
+			OR = {
+				AND = {
+					has_country_flag = LIC_relocated
+					has_completed_focus = LIC_high_over_the_legislature
+				}
+				AND = {
+					has_completed_focus = LIC_the_lobkowicz_connection
+					TXS = { has_country_flag = TXS_lobkowicz }
+				}
+			}
 		}
 		available = {
-			has_country_flag = LIC_relocated_america
-			owns_state = 375
+			OR = {
+				AND = {
+					has_country_flag = LIC_relocated_america
+					owns_state = 375
+				}
+				AND = {
+					has_completed_focus = LIC_the_lobkowicz_connection
+					TXS = { has_country_flag = TXS_lobkowicz }
+				}
+			}
 			has_tech = advanced_computing_machine
 		}
 		modifier = {
@@ -5813,9 +6952,12 @@ BOTDE_LIC_decisions_exile = {
 		}
 		days_remove = 180
 		complete_effect = {
-			TXS = {
-				TXS_Virgil_Rigsby = {
-					set_nationality = LIC
+			if = {
+				limit = { NOT = { country_exists = TXS } }
+				TXS = {
+					TXS_Virgil_Rigsby = {
+						set_nationality = LIC
+					}
 				}
 			}
 		}

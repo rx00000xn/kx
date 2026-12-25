@@ -1042,6 +1042,7 @@ country_event = { #The Results Come Rolling In
 			else_if = {
 				limit = { has_global_flag = AUS_BURESCH }
 				set_country_flag = AUS_CS_WON
+				set_country_flag = AUS_MINISTERPREZ_BURESCH
 				add_ideas = {
 					AUS_Karl_Buresch_hog_ade
 					AUS_Engelbert_Dollfuss_eco_ade
@@ -2713,7 +2714,7 @@ country_event = { #Der Gekreuzte Ritter
 		AUS_add_one_collapse = yes
 		ALL_subtract_one_collapse = yes
 		add_popularity = {
-			ideology = national_populist
+			ideology = paternal_autocrat
 			popularity = 0.02
 		}
 		add_popularity = {
@@ -2938,6 +2939,12 @@ country_event = { #Das Kolosseum: The Reichsrat Suspended!
 				id = bdeausel.36
 				days = 20
 				random_hours = 90
+			}
+			country_event = {
+				id = bdeausflavor.191
+				days = 60
+				random_days = 14
+				random_hours = 24
 			}
 		}
 	}
@@ -12071,7 +12078,7 @@ country_event = { #The Fifth Balkan War Begins
 		add_war_support = 0.25
 		if = {
 			limit = { NOT = { has_idea = BOTDE_delenda_est } }
-			hidden_effect = { add_timed_idea = { idea = BOTDE_delenda_est days = 240 } }
+			hBOTDE_add_delenda_est_idea = yes
 		}
 		set_global_flag = {
 			flag = BOTDE_5BW_240_days_flag
@@ -12094,7 +12101,7 @@ country_event = { #The Fifth Balkan War Begins
 		add_war_support = 0.25
 		if = {
 			limit = { NOT = { has_idea = BOTDE_delenda_est } }
-			hidden_effect = { add_timed_idea = { idea = BOTDE_delenda_est days = 240 } }
+			BOTDE_add_delenda_est_idea = yes
 		}
 	}
 	option = { #Austria delenda est!
@@ -12127,7 +12134,7 @@ country_event = { #The Fifth Balkan War Begins
 		add_war_support = 0.1
 		if = {
 			limit = { NOT = { has_idea = BOTDE_delenda_est } }
-			hidden_effect = { add_timed_idea = { idea = BOTDE_delenda_est days = 240 } }
+			BOTDE_add_delenda_est_idea = yes
 		}
 	}
 }
@@ -18170,6 +18177,114 @@ country_event = { #GER - Austria proposes Deutsch-Österreichisches Mittelmeerko
 			base = 0
 		}
 		add_political_power = 50
+	}
+}
+
+country_event = { #Zadar Alone
+	id = bdeausfor.241
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausfor.241" }
+	title = bdeausfor.241.t
+	desc = bdeausfor.241.d
+	
+	picture = GFX_event_FIU_Zadar_Panorama
+
+	fire_only_once = yes
+
+	mean_time_to_happen = { days = 7 }
+
+	trigger = {
+		OR = {
+			AND = {
+				tag = AUS
+				NOT = { has_global_flag = AUS_collapsed }
+			}
+			AND = {
+				owns_state = 1367
+				has_global_flag = AUS_collapsed
+			}
+		}
+		OR = {
+			var:1367.owner = {
+				FIU = {
+					OR = {
+						exists = no
+						AND = {
+							owns_state = 1367
+							NOT = { owns_state = 1206 }
+						}
+					}
+				}
+				is_ally_with = AUS
+				NOT = {
+					any_neighbor_country = { is_ally_with = AUS }
+					has_global_flag = AUS_collapsed
+				}
+			}
+			AND = {
+				FIU = { NOT = { owns_state = 1367 } }
+				var:1367.owner = { has_country_flag = released_via_austrian_collapse }
+				has_global_flag = AUS_collapsed
+			}
+		}
+	}
+
+	option = { #Alas poor Horthy!
+		name = bdeausfor.241.a
+		custom_override_tooltip = {
+			tooltip = AUS_ZDR_created_tt
+			if = {
+				limit = {
+					country_exists = FIU
+					FIU = { is_ally_with = ROOT }
+				}
+				set_temp_variable = { transfer_fiu_people_to_zdr = 1 }
+				every_state = {
+					limit = { is_owned_by = FIU }
+					transfer_state_to = ROOT
+				}
+			}
+			if = {
+				limit = { tag = AUS }
+				set_temp_variable = { release_zdr_as_puppet_of_austria = 1 }
+			}
+			ZDR_setup = yes
+			if = {
+				limit = { check_variable = { transfer_fiu_people_to_zdr > 0 } }
+				FIU = {
+					every_scientist = { set_nationality = ZDR }
+					every_unit_leader = { set_nationality = ZDR }
+				}
+			}
+		}
+	}
+
+	option = { #Alas poor Horthy! (Play as Zadar)
+		name = bdeausfor.241.b
+		trigger = { is_ai = no }
+		custom_override_tooltip = {
+			tooltip = AUS_ZDR_created_tt
+			if = {
+				limit = {
+					country_exists = FIU
+					FIU = { is_ally_with = ROOT }
+				}
+				set_temp_variable = { transfer_fiu_people_to_zdr = 1 }
+				every_state = {
+					limit = { is_owned_by = FIU }
+					transfer_state_to = ROOT
+				}
+			}
+			set_temp_variable = { release_zdr_as_puppet_of_austria = 1 }
+			ZDR_setup = yes
+			if = {
+				limit = { check_variable = { transfer_fiu_people_to_zdr > 0 } }
+				FIU = {
+					every_scientist = { set_nationality = ZDR }
+					every_unit_leader = { set_nationality = ZDR }
+				}
+			}
+		}
+		ZDR = { change_tag_from = ROOT }
 	}
 }
 
@@ -24454,6 +24569,31 @@ country_event = { #HUN - Austria refuses to fold over fiume
 	}
 }
 
+country_event = { #Approaching Ausgleich - The Ghost in the Belvedere
+	id = bdeausgleich.86
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausgleich.86" }
+	title = bdeausgleich.86.t
+	desc = bdeausgleich.86.d
+	
+	picture = GFX_event_AUS_hungarian_travel_poster
+
+	is_triggered_only = yes
+	
+	trigger = {
+		HUN = { AUS_is_constituent = yes }
+		has_Karl_Habsburg_as_leader = yes
+		NOT = {
+			has_country_flag = AUS_hungarian_constitution_gonezo
+		}
+	}
+
+	option = { #Karl the Sudden, as they say...
+		name = bdeausgleich.86.a
+		HUN_add_five_collapse = yes
+		add_political_power = 25
+	}
+}
+
 country_event = { #CZE - Czechoslovakist Sentiment Prevail in Delegates
 	id = bdeausgleichflavor.1
 	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausgleichflavor.1 ausgleich success: [?global.ausgleich_successes]" }
@@ -24497,7 +24637,7 @@ country_event = { #CRO - Muslim Delegates Express Their Concerns
 
 	is_triggered_only = yes
 
-	option = { #As long as they're loyal to the empire, we have no issues.
+	option = { #As long as they're loyal to the empire, there'll be no issues.
 		name = bdeausgleichflavor.2.a
 		add_political_power = -5
 	}
@@ -25785,6 +25925,7 @@ country_event = { #Formation of the Danubian Federation
 				set_country_flag = AUS_federalized_cisleithania
 			}
 		}
+		AUS_upgrade_vienna_circle_more_effect = yes
 		AUS_the_state_modifiers = yes
 		hidden_effect = {
 			if = {
@@ -27296,6 +27437,8 @@ country_event = { #The Diet of Hungary In Uproar
 	picture = GFX_event_HUN_ppl
 
 	is_triggered_only = yes
+
+	trigger = { HUN = { NOT = { has_cosmetic_tag = HUN_military_gov } } }
 	
 	option = { #We were right! Ez as orszag ujra csak a mienk lesz!
 		name = bdeausint.50.a
@@ -27404,6 +27547,8 @@ country_event = { #Coup Underway in Budapest; Emperor Deposed!
 			tag = HUN
 		}
 	}
+
+	trigger = { HUN = { NOT = { has_cosmetic_tag = HUN_military_gov } } }
 	
 	immediate =  {
 		hidden_effect = {
@@ -34865,6 +35010,149 @@ country_event = { #For Want of Peace
 	}
 }
 
+country_event = { #Hail to Thee Saint Wenceslas
+	id = bdeausint.172
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausint.172" }
+	title = bdeausint.172.t
+	desc = bdeausint.172.d
+	
+	picture = GFX_event_AUS_crown_of_st_wenceslas
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Bohemia is ours to rule!
+		name = bdeausint.172.a
+		add_stability = -0.01
+		hidden_effect = {
+			country_event = {
+				id = bdeausint.173
+				days = 120
+			}
+		}
+	}
+}
+
+country_event = { #Der Tod des Ritters (Liebenfels dies lmao)
+	id = bdeausint.173
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausint.173" }
+	title = bdeausint.173.t
+	desc = {
+		text = bdeausint.173.d
+		trigger = {
+			NOT = { has_global_flag = AUS_collapsed }
+		}
+	}
+	desc = {
+		text = bdeausint.173.d.collapse
+		trigger = {
+			has_global_flag = AUS_collapsed
+		}
+	}
+	
+	picture = GFX_event_AUS_liebenfels_photo_blood
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #The Knight has fallen.
+		name = bdeausint.173.a
+		add_stability = -0.1
+		if = {
+			limit = { has_global_flag = AUS_collapsed }
+			remove_ideas = AUS_Jorg_Lanz_von_Liebenfels_hog_npo
+			complete_national_focus = AUS_the_templar_is_dead
+			create_country_leader = {
+				name = "Ordo Novi Templi"
+				desc = "POLITICS_ONT_COUNCIL_DESC"
+				picture = "gfx/leaders/AUS/Portrait_AUS_OAAO_Council.png"
+				expire = "1.1.1"
+				ideology = ariosophy_subtype
+			}
+			country_event = {
+				id = bdeausint.174
+				days = 3
+			}
+		}
+		else = {
+			set_country_flag = AUS_seyss_inquart
+			complete_national_focus = AUS_grand_templar_seyss_inquart
+			swap_ideas = {
+				remove_idea = AUS_Jorg_Lanz_von_Liebenfels_hog_npo
+				add_idea = AUS_Arthur_Seyss_Inquart_hog_pau
+			}
+			set_cosmetic_tag = AUS_ariosophic_3
+		}
+	}
+}
+
+country_event = { #The Heir
+	id = bdeausint.174
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausint.174" }
+	title = bdeausint.174.t
+	desc = bdeausint.174.d
+	
+	picture = GFX_event_AUS_OAAO_symbol
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	after = {
+		set_cosmetic_tag = AUS_small_ariosophy
+	}
+
+	option = { #Willgut
+		name = bdeausint.174.a
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = AUS_wiligut
+		effect_tooltip = { unlock_national_focus = AUS_the_veteran }
+		create_country_leader = {
+			name = "Karl Maria Wiligut"
+			desc = "POLITICS_WILIGUT_DESC"
+			picture = "gfx/leaders/AUS/AUS_Karl_Maria_Wiligut.png"
+			expire = "1.1.1"
+			ideology = ariosophy_subtype
+		}
+	}
+
+	option = { #Trebitsch
+		name = bdeausint.174.b
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = AUS_trebitsch
+		effect_tooltip = { unlock_national_focus = AUS_providences_representative }
+		create_country_leader = {
+			name = "Arthur Trebitsch"
+			desc = "POLITICS_TREBITSCH_DESC"
+			picture = "gfx/leaders/AUS/AUS_Arthur_Trebitsch.png"
+			expire = "1.1.1"
+			ideology = ariosophy_subtype
+		}
+	}
+
+	option = { #Vestenbrugg
+		name = bdeausint.174.c
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = AUS_vestenbrugg
+		effect_tooltip = { unlock_national_focus = AUS_the_associate }
+		create_country_leader = {
+			name = "Rudolf Elmayer von Vestenbrugg"
+			desc = "POLITICS_VESTENBRUGG_DESC"
+			picture = "gfx/leaders/AUS/AUS_Hans_Bellamy_Schindler.png"
+			expire = "1.1.1"
+			ideology = ariosophy_subtype
+		}
+	}
+}
+
 country_event = { #Question of the Deutsche Arbeiterpartei (for Kalergi) (Event about inducting or allying with the Deutsche Arbeiterpartei)
 	id = bdeausflavor.1
 	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausflavor.1" }
@@ -35426,7 +35714,8 @@ country_event = { #(Every 6th of November) Weltkrieg Day; the day the Weltkrieg 
 		name = bdeausflavor.17.b
 		trigger = {
 			OR = {
-				threat > 0.49
+				threat > 0.5
+				threat = 0.5
 				has_war = yes
 			}
 		}
@@ -35477,6 +35766,7 @@ country_event = { #A New Ministry?
 		custom_override_tooltip = {
 			tooltip = AUS_evidenzbureau_plus_1_target
 			add_to_variable = { global.evidenz_value_limit = 1 }
+			set_variable = { global.AUS_evidenz_const_revolt_rate_decrease = -0.01 }
 		}
 		HUN = {
 			country_event = bdeausflavor.28
@@ -36601,6 +36891,16 @@ country_event = { #[THIS.GetPrimeMinister] Scapegoated for Collapse
 				country_event = {
 					id = bdeausint.164
 					days = 1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = AUS_do_not_collapse_government_if_empire_collapses
+					has_idea = AUS_Jorg_Lanz_von_Liebenfels_hog_npo
+				}
+				country_event = {
+					id = bdeausint.173
+					days = 5
 				}
 			}
 		}
@@ -39382,6 +39682,11 @@ country_event = { #Albert Einstein leaves in collapse aftermath or shit goes cra
 			}
 			EINSTEIN_TAG = "[AUS_einstein_leaves_loc]"
 		}
+		if = {
+			limit = { has_country_flag = AUS_vienna_circle_is_lead_by_einstein }
+			clr_country_flag = AUS_vienna_circle_is_lead_by_einstein
+			set_country_flag = AUS_vienna_circle_is_lead_by_john_von_neumann
+		}
 	}
 }
 
@@ -40739,6 +41044,203 @@ country_event = { #Launch of the SMS Brumowski
     	    creator = AUS
 			name = "SMS Brumowski"
     	}
+	}
+}
+
+country_event = { #The Many Faces of István Bethlen
+	id = bdeausflavor.190
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausflavor.190" }
+	title = bdeausflavor.190.t
+	desc = {
+		text = bdeausflavor.190.desc.soccon
+		trigger = { has_government = social_conservative }
+	}
+	desc = {
+		text = bdeausflavor.190.desc.authdem
+		trigger = { has_government = authoritarian_democrat }
+	}
+	
+	picture = GFX_event_HUN_Bethlen_Aura_Portrait
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = bdeausflavor.190.a
+		ai_chance = {
+			base = 20
+		}
+		add_political_power = 50
+	}
+
+	option = {
+		name = bdeausflavor.190.b
+		ai_chance = {
+			base = 20
+		}
+		if = {
+			limit = { has_government = social_conservative }
+			set_country_leader_ideology = soccon_agrarianism_subtype
+			custom_effect_tooltip = soccon_soccon_agrarianism_subtype_swap_tt
+		}
+		else_if = {
+			limit = { has_government = authoritarian_democrat }
+			set_country_leader_ideology = authdem_agrarianism_subtype
+			custom_effect_tooltip = authdem_authdem_agrarianism_subtype_swap_tt
+		}
+	}
+
+	option = {
+		name = bdeausflavor.190.c
+		ai_chance = {
+			base = 20
+		}
+		if = {
+			limit = { has_government = social_conservative }
+			set_country_leader_ideology = soccon_oligarchy_subtype
+			custom_effect_tooltip = soccon_soccon_oligarchy_subtype_swap_tt
+		}
+		else_if = {
+			limit = { has_government = authoritarian_democrat }
+			set_country_leader_ideology = oligarchy_subtype
+			custom_effect_tooltip = authdem_oligarchy_subtype_swap_tt
+		}
+	}
+
+	option = {
+		name = bdeausflavor.190.d
+		ai_chance = {
+			base = 20
+		}
+		trigger = { has_government = social_conservative }
+		add_popularity = {
+			ideology = social_democrat
+			popularity = 0.05
+		}
+		set_country_leader_ideology = paternal_socialism_subtype
+		custom_effect_tooltip = soccon_paternal_socialism_subtype_swap_tt
+	}
+
+	option = {
+		name = bdeausflavor.190.f
+		ai_chance = {
+			base = 20
+		}
+		trigger = { has_government = authoritarian_democrat }
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+		set_country_leader_ideology = authdem_austropopulism_subtype
+		custom_effect_tooltip = authdem_authdem_austropopulism_subtype_swap_tt
+	}
+
+	option = {
+		name = bdeausflavor.190.e
+		ai_chance = {
+			base = 20
+		}
+		if = {
+			limit = { has_government = social_conservative }
+			set_country_leader_ideology = toryism_subtype
+			custom_effect_tooltip = soccon_toryism_subtype_swap_tt
+		}
+		else_if = {
+			limit = { has_government = authoritarian_democrat }
+			set_country_leader_ideology = authdem_toryism_subtype
+			custom_effect_tooltip = authdem_authdem_toryism_subtype_swap_tt
+		}
+	}
+}
+
+country_event = { #Aiming the Arrow of Progress
+	id = bdeausflavor.191
+	immediate = { log = "[GetDateText]: [Root.GetName]: event bdeausflavor.191" }
+	title = bdeausflavor.191.t
+	desc = bdeausflavor.191.desc
+	
+	picture = GFX_event_AUS_university_of_vienna_building
+
+	is_triggered_only = yes
+
+	timeout_days = 14
+	
+	immediate = {
+		hidden_effect = {
+			country_event = {
+				id = bdeausflavor.191
+				months = 12
+			}
+			clear_variable = AUS.AUS_vienna_circle_nuclear_production_factor
+			clear_variable = AUS.AUS_vienna_circle_special_project_speed_factor
+			clear_variable = AUS.AUS_vienna_circle_factory_energy_consumption
+			clear_variable = AUS.AUS_vienna_circle_army_fuel_consumption_factor
+			clear_variable = AUS.AUS_vienna_circle_war_support_factor
+			clear_variable = AUS.AUS_vienna_circle_experience_gain_army_factor
+			clear_variable = AUS.AUS_vienna_circle_air_fuel_consumption_factor
+			clear_variable = AUS.AUS_vienna_circle_experience_gain_air_factor
+			clear_variable = AUS.AUS_vienna_circle_navy_fuel_consumption_factor
+			clear_variable = AUS.AUS_vienna_circle_experience_gain_navy_factor
+		}
+	}
+
+	trigger = { has_dynamic_modifier = { modifier = AUS_vienna_circle } }
+
+	option = { #...the structure of the very building blocks of reality.
+		name = bdeausflavor.191.a
+		add_breakthrough_progress = {
+			specialization = specialization_nuclear
+			value = 0.15
+		}
+		custom_override_tooltip = {
+			tooltip = bdeausflavor.191.a_tt
+			set_variable = { AUS.AUS_vienna_circle_nuclear_production_factor = 0.05 }
+			set_variable = { AUS.AUS_vienna_circle_special_project_speed_factor = 0.05 }
+			set_variable = { AUS.AUS_vienna_circle_factory_energy_consumption = -0.05 }
+		}
+	}
+
+	option = { #...the science behind the Landwehr.
+		name = bdeausflavor.191.b
+		add_breakthrough_progress = {
+			specialization = specialization_land
+			value = 0.15
+		}
+		custom_override_tooltip = {
+			tooltip = bdeausflavor.191.b_tt
+			set_variable = { AUS.AUS_vienna_circle_army_fuel_consumption_factor = -0.1 }
+			set_variable = { AUS.AUS_vienna_circle_war_support_factor = 0.05 }
+			set_variable = { AUS.AUS_vienna_circle_experience_gain_army_factor = 0.05 }
+		}
+	}
+
+	option = { #...the conquest of the skies.
+		name = bdeausflavor.191.c
+		add_breakthrough_progress = {
+			specialization = specialization_air
+			value = 0.15
+		}
+		custom_override_tooltip = {
+			tooltip = bdeausflavor.191.c_tt
+			set_variable = { AUS.AUS_vienna_circle_air_fuel_consumption_factor = -0.1 }
+			set_variable = { AUS.AUS_vienna_circle_war_support_factor = 0.05 }
+			set_variable = { AUS.AUS_vienna_circle_experience_gain_air_factor = 0.05 }
+		}
+	}
+
+	option = { #...the blue waves of Neptune's ocean.
+		name = bdeausflavor.191.d
+		add_breakthrough_progress = {
+			specialization = specialization_naval
+			value = 0.15
+		}
+		custom_override_tooltip = {
+			tooltip = bdeausflavor.191.d_tt
+			set_variable = { AUS.AUS_vienna_circle_navy_fuel_consumption_factor = -0.1 }
+			set_variable = { AUS.AUS_vienna_circle_war_support_factor = 0.05 }
+			set_variable = { AUS.AUS_vienna_circle_experience_gain_navy_factor = 0.05 }
+		}
 	}
 }
 

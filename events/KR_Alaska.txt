@@ -42,6 +42,7 @@ country_event = { # Fist Event
 					days = 12
 				}
 			}
+			
 		}
 	}
 	title = Alaska.0.t
@@ -1651,7 +1652,14 @@ country_event = { #
 	id = Alaska.26
 	immediate = {log = "[GetDateText]: [Root.GetName]: event Alaska.26"}
 	title = Alaska.26.t
-	desc = Alaska.26.d
+	desc = {
+		text = Alaska.26.d
+		trigger = { NOT = { is_in_faction_with = AUS } }
+	}
+	desc = {
+		text = Alaska.26.d.AUS
+		trigger = { is_in_faction_with = AUS }
+	}
 	picture = GFX_report_event_HOL_rhine_ships
 	
 	immediate = {
@@ -1666,7 +1674,11 @@ country_event = { #
 	option = { 
 		name = Alaska.26.a
 		ai_chance = {
-			factor = 50
+			base = 50
+			modifier = {
+				factor = 0
+				has_cosmetic_tag = ALA_AUS
+			}
 		}
 		trigger = { NOT = {	has_war_with = JAP } }
 		if = { limit = { has_country_flag = ALA_JAP_influence } }
@@ -1679,7 +1691,11 @@ country_event = { #
 	option = { 
 		name = Alaska.26.b
 		ai_chance = {
-			factor = 50
+			base = 50
+			modifier = {
+				factor = 0
+				has_cosmetic_tag = ALA_AUS
+			}
 		}
 		trigger = { NOT = {	has_war_with = CAN } }
 		set_country_flag = ALA_CAN_SHIP
@@ -1689,6 +1705,20 @@ country_event = { #
 		custom_effect_tooltip = ALA_CAN_raise_influence_by_1
 		custom_effect_tooltip = ALA_CAN_raise_opinion_by_1
 		set_country_flag = ALA_CAN_SHIP
+	}
+	option = { 
+		name = Alaska.26.c
+		trigger = {
+			is_in_faction_with = AUS
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 100
+				has_cosmetic_tag = ALA_AUS
+			}
+		}
+		set_country_flag = ALA_AUS_SHIP
 	}
 }
 
@@ -4352,32 +4382,38 @@ country_event = { # Alaska Statehood
 	}
 }
 
-country_event = { # yo should we just buy alaska
+country_event = { #A Strange Offer from the House of Liechtenstein
 	id = Alaska.110
 	immediate = {log = "[GetDateText]: [Root.GetName]: event Alaska.110"}
 	title = Alaska.110.t
 	desc = Alaska.110.d
+
 	picture = GFX_report_event_ALA_FranzJosephII
 
 	fire_only_once = yes
 	
 	is_triggered_only = yes
 
-	option = { #no 
+	option = { #No? This surely must be a joke.
 		name = Alaska.110.a
 		ai_chance = {
 			factor = 80
 			modifier = {
 				factor = 0
-				has_game_rule = {
-					rule = ALA_POLITICAL_PATH
-					option = ALA_LIECHTENSTEIN
+				OR = {
+					has_game_rule = {
+						rule = ALA_POLITICAL_PATH
+						option = ALA_LIECHTENSTEIN
+					}
+					LIC = {
+						is_ai = no
+					}
 				}
 			}
 		}
 	}
 	
-	option = { # why the fuck not
+	option = { #We need the cash...
 		name = Alaska.110.b
 		trigger = {
 			has_government = paternal_autocrat
@@ -4401,76 +4437,39 @@ country_event = { # yo should we just buy alaska
 				}
 			}
 		}
-		country_event = {
-			id = Alaska.111
-			days = 5
+		if = {
+			limit = { country_exists = LIC }
+			LIC = {
+				country_event = {
+					id = licfor.92
+					days = 1
+				}
+			}
 		}
-		if = { limit = { country_exists = LIC } LIC = {country_event = licfor.92 } } 
+		else = {
+			country_event = {
+				id = Alaska.111
+				days = 1
+			}
+		}
 	}
 }
 
-country_event = { # the crazy sons of bitches did it
+country_event = { #The Purchase Is Approved
 	id = Alaska.111
 	immediate = {log = "[GetDateText]: [Root.GetName]: event Alaska.111"}
 	title = Alaska.111.t
 	desc = Alaska.111.d
+
 	picture = GFX_report_event_ALA_FranzJosephII
 
 	fire_only_once = yes
 	
 	is_triggered_only = yes
 
-	option = { # epic
+	option = { #I can’t believe we went through with this.
 		name = Alaska.111.a
-		create_country_leader = {
-			name = "Franz Joseph II"
-			desc = "POLITICS_FRANZJOSEPH_II_DESC"
-			picture = "gfx/leaders/ALA/Portrait_ALA_Franz_Joseph_II.png"
-			expire = "1.1.1"
-			ideology = corporatocracy_subtype
-			traits = {  }
-		}
-		set_cosmetic_tag = ALA_LIC
-		if = {
-			limit = { is_ai = yes }
-			add_ideas = ALA_clueless_austrians
-		}
-		get_current_government_type = yes
-		if = {
-			limit = { is_ai = no }
-			transfer_state = 1235
-		    add_state_core = 1235
-			transfer_state = 1235
-		    add_state_core = 1235
-		}
-		AUS = { add_to_faction = ALA }
-		set_country_flag = ALA_purchase_liechtenstein
-		restore_previous_government_type = yes
-		if = {
-			limit = { has_country_leader = { name = "Simon Guggenheim" ruling_only = yes } }
-			remove_ideas_with_trait = head_of_government
-			add_ideas = ALA_Simon_Guggenheim_hog_pau
-		}
-		if = {
-			limit = { has_country_leader = { name = "George Denver Guggenheim" ruling_only = yes } }
-			remove_ideas_with_trait = head_of_government
-			add_ideas = ALA_George_Denver_Guggenheim_hog_pau
-		}
-		if = {
-			limit = { has_country_leader = { name = "John Pierpont Morgan Jr." ruling_only = yes } }
-			remove_ideas_with_trait = head_of_government
-			add_ideas = ALA_John_Pierpont_Morgan_Jr_hog_pau
-		}
-		if = {
-			limit = { has_country_leader = { name = "Junius Spencer Morgan III" ruling_only = yes } }
-			remove_ideas_with_trait = head_of_government
-			add_ideas = ALA_Junius_Spencer_Morgan_III_hog_pau
-		}
-		if = {
-			limit = { has_country_leader = { name = "Henry Sturgis Morgan" ruling_only = yes } }
-			remove_ideas_with_trait = head_of_government
-			add_ideas = ALA_Henry_Sturgis_Morgan_hog_pau
-		}
+		ALA_LIC_buy_alaska_effect = yes
 	}
 }
 
@@ -4622,7 +4621,7 @@ country_event = { # flavour event about jewish settlement pt.3
 		}
 	}
 }
-country_event = { # Lichtenstein wants to buy Vorarlberg
+country_event = { # Lichtenstein wants to buy warships
 	id = Alaska.118
 	immediate = {log = "[GetDateText]: [Root.GetName]: event Alaska.118"}
 	title = Alaska.118.t
@@ -4633,26 +4632,37 @@ country_event = { # Lichtenstein wants to buy Vorarlberg
 	
 	is_triggered_only = yes
 
-	option = { # uh no
+	option = { # no
 		name = Alaska.118.a
-		ai_chance = {
-			factor = 30
-		}
+		ai_chance = { factor = 30 }
 		ALA = {
-			country_event = Alaska.119
+			country_event = {
+				id = Alaska.119
+				days = 1
+				random_hours = 24
+			}
+			if = {
+				limit = { AUS_is_constituent = yes }
+				THIS_add_five_collapse = yes
+			}
 		}
-		
 	}
 	
 	option = { # eh why not
 		name = Alaska.118.b
-		ai_chance = {
-			factor = 70
-		}
+		ai_chance = { factor = 70 }
 		ALA = {
-			country_event = Alaska.120
+			country_event = {
+				id = Alaska.120
+				days = 1
+				random_hours = 24
+			}
+			if = {
+				limit = { AUS_is_constituent = yes }
+				THIS_subtract_five_collapse = yes
+			}
 		}
-		
+		custom_effect_tooltip = AUS_transfer_ALA_ships_tt
 	}
 }
 country_event = { # AUS said no!
@@ -4668,8 +4678,7 @@ country_event = { # AUS said no!
 
 	option = { # Sad!
 		name = Alaska.119.a
-		add_political_power = 50
-		
+		add_political_power = -20
 	}
 }
 country_event = { # AUS said yes!
@@ -4685,14 +4694,37 @@ country_event = { # AUS said yes!
 
 	option = { # epic
 		name = Alaska.120.a
-		ALA = {
-			if = { 
-				limit = { is_ai = no }
-				add_state_core = 942
-			    transfer_state = 942
+		AUS = {
+			for_loop_effect = {
+				end = 2
+				if = {
+					limit = {
+						has_navy_size = {
+							size > 0
+							type = light_cruiser
+						}
+					}
+					transfer_ship = {
+						type = light_cruiser
+						target = ALA
+						exclude_refitting = no
+					}
+				}
+				if = {
+					limit = {
+						has_navy_size = {
+							size > 0
+							type = destroyer
+						}
+					}
+					transfer_ship = {
+						type = destroyer
+						target = ALA
+						exclude_refitting = no
+					}
+				}
 			}
 		}
-		
 	}
 }
 

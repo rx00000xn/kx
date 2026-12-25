@@ -1,4 +1,4 @@
-focus_tree = { #Reminder to add some extra stuff making Austria really seem like Austria-Hungary
+focus_tree = {
 	id = austria_focus
 	country = {
 		factor = 0
@@ -15,8 +15,18 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 	
 	shortcut = {
 		name = AUS_military_tree_shortcut
-		target = AUS_k_k_landwehr
-		scroll_wheel_factor = 0.4
+		target = AUS_new_blood
+		scroll_wheel_factor = 0.6
+	}
+	shortcut = {
+		name = AUS_air_tree_shortcut
+		target = AUS_exemplify_fliegerkompanie_41j
+		scroll_wheel_factor = 1
+	}
+	shortcut = {
+		name = AUS_navy_tree_shortcut
+		target = AUS_lock_down_the_sea
+		scroll_wheel_factor = 0.6
 	}
 	shortcut = {
 		name = AUS_foreign_tree_shortcut
@@ -833,7 +843,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 3
 		cost = 4
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_sdapo_trigger = yes
@@ -905,7 +919,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 3
 		cost = 4
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_sdapo_trigger = yes
@@ -947,8 +965,9 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			increase_ruling_party_popularity_by_5 = yes
 			AUS_add_three_collapse = yes
 			ALL_subtract_three_collapse = yes
+			AUS_upgrade_vienna_circle_small_effect = yes
 		}
-		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 	}
 	
 	focus = {
@@ -1178,7 +1197,16 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_first_test
 		}
 		completion_reward = {
-			add_ideas = AUS_sudbahn_gesellschaft
+			if = {
+				limit = { has_idea = AUS_sudbahn_gesellschaft }
+				swap_ideas = {
+					remove_idea = AUS_sudbahn_gesellschaft
+					add_idea = AUS_sudbahn_gesellschaft_2
+				}
+			}
+			else = {
+				add_ideas = AUS_sudbahn_gesellschaft
+			}
 			add_political_power = 35
 			increase_ruling_party_popularity_by_5 = yes
 		}
@@ -1211,7 +1239,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				country_event = {
 					id = bdeausflavor.1
 					days = 12
-					random = 300
+					random_hours = 300
 				}
 			}
 		}
@@ -1365,6 +1393,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			random_owned_controlled_state = {
 				priortize = { 153 }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -1375,7 +1404,6 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 2
 			}
 			add_one_random_civilian_factory = yes
 			add_tech_bonus = {
@@ -1953,7 +1981,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 6
 		cost = 5
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_dbp_trigger = yes
@@ -1965,8 +1997,9 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_stability = 0.05
 			add_ideas = AUS_evolutionary_understanding_idea
 			remove_ideas = AUS_divided_society_botde
+			AUS_upgrade_vienna_circle_small_effect = yes
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 	}
 	
 	focus = {
@@ -2011,7 +2044,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 6
 		cost = 5
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_dbp_trigger = yes
@@ -2024,8 +2061,9 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_one_random_military_factory = yes
 			add_one_random_military_factory = yes
 			remove_ideas = AUS_divided_society_botde
+			AUS_upgrade_vienna_circle_small_effect = yes
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 	}
 	
 	focus = {
@@ -2116,6 +2154,8 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_cs_reign_continues
 		}
 		completion_reward = {
+			AUS_subtract_five_collapse = yes
+			ALL_subtract_five_collapse = yes
 			add_one_random_civilian_factory = yes
 			add_one_random_civilian_factory = yes
 			add_political_power = 50
@@ -2242,6 +2282,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -2252,7 +2293,6 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 2
 			}
 			add_tech_bonus = {
 				category = electronics
@@ -2286,14 +2326,39 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				prioritize = { 1137 }
 				add_resource = {
 					type = steel
-					amount = 20
+					amount = 10
 				}
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
 				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1137 }
+				add_resource = {
+					type = steel
+					amount = 10
+				}
 				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { has_dlc_aat = yes }
+				mio:AUS_bohler_organisation = {
+					add_mio_funds = 1000
+					add_mio_funds_gain_factor = 0.05
+					add_mio_research_bonus = 0.05
+					add_mio_task_capacity = 1
+				}
+			}
+			else = {
+				add_one_random_civilian_factory = yes
 			}
 			add_political_power = 25
 		}
@@ -2322,6 +2387,9 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				uses = 1
 				bonus = 1
 			}
+			add_one_random_civilian_factory = yes
+			add_one_random_military_factory = yes
+			add_one_random_dockyard = yes
 			ALL_subtract_three_collapse = yes
 			increase_ruling_party_popularity_by_5 = yes
 		}
@@ -2378,14 +2446,27 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				prioritize = { 152 }
 				add_resource = {
 					type = aluminium
-					amount = 48
+					amount = 24
 				}
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
 					instant_build = yes
 				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 152 }
+				add_resource = {
+					type = aluminium
+					amount = 24
+				}
 				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
 			}
 			add_tech_bonus = {
 				category = excavation_tech
@@ -2450,6 +2531,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_political_power = 20
 			increase_ruling_party_popularity_by_3 = yes
 			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
 			swap_ideas = {
 				add_idea = AUS_mittelstand
 				remove_idea = AUS_business_by_business_idea
@@ -2482,6 +2564,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				bonus = 1
 			}
 			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
 			AUS_subtract_five_collapse = yes
 			increase_ruling_party_popularity_by_3 = yes
 		}
@@ -2510,8 +2593,19 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				uses = 1
 				bonus = 1
 			}
-			AUS_subtract_five_collapse = yes
-			increase_ruling_party_popularity_by_3 = yes
+			if = {
+				limit = { NOT = { has_idea = free_trade } }
+				add_ideas = free_trade
+				AUS_subtract_five_collapse = yes
+				increase_ruling_party_popularity_by_3 = yes
+			}
+			else = {
+				AUS_subtract_five_collapse = yes
+				ALL_subtract_five_collapse = yes
+				increase_ruling_party_popularity_by_3 = yes
+				add_one_random_civilian_factory = yes
+			}
+			add_one_random_civilian_factory = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 	}
@@ -2539,14 +2633,24 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				bonus = 1
 			}
 			AUS_subtract_two_collapse = yes
+			ALL_subtract_five_collapse = yes
 			random_owned_controlled_state = {
 				prioritize = { 4 }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
 				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 4 }
 				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
@@ -2639,6 +2743,15 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			increase_ruling_party_popularity_by_5 = yes
 			AUS_subtract_three_collapse = yes
+			ALL_subtract_five_collapse = yes
+			every_other_country = {
+				limit = { AUS_is_constituent = yes }
+				add_stability = 0.05
+				add_popularity = {
+					ideology = social_conservative
+					popularity = 0.05
+				}
+			}
 			add_political_power = 50
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -2661,6 +2774,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_mass_politics
 		}
 		completion_reward = {
+			add_political_power = 10
 			add_ideas = AUS_christian_religion_idea
 			CZE_subtract_five_collapse = yes
 		}
@@ -2807,11 +2921,6 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		available = {
 			AUS_cs_trigger = yes
 		}
-		bypass = {
-			NOT = {
-				is_in_faction_with = HUN
-			}
-		}
 		prerequisite = {
 			focus = AUS_christians_at_heart
 		}
@@ -2847,8 +2956,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_research_slot_until_six = yes
+			AUS_upgrade_vienna_circle_small_effect = yes
 			AUS_subtract_three_collapse = yes
 			ALL_subtract_three_collapse = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_infrastructure = yes
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 1
 			}
@@ -2856,7 +2968,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				add_extra_state_shared_building_slots = 1
 			}
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 	}
 	
 	focus = {
@@ -2881,6 +2993,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			HUN_subtract_five_collapse = yes
 			add_stability = 0.03
+			add_political_power = 20
 			swap_ideas = {
 				add_idea = AUS_traditionalism_idea_2
 				remove_idea = AUS_traditionalism_idea
@@ -2897,7 +3010,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 5
 		cost = 5
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_cs_trigger = yes
@@ -2959,7 +3076,11 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		y = 5
 		cost = 5
 		ai_will_do = {
-			factor = 1000
+			base = 1000
+			modifier = {
+				factor = 5
+				has_idea = AUS_divided_society_botde
+			}
 		}
 		available = {
 			AUS_cs_trigger = yes
@@ -3003,6 +3124,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				remove_idea = AUS_national_instability_2
 			}
 			AUS_subtract_five_collapse = yes
+			ALL_subtract_ten_collapse = yes
 			add_political_power = 50
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -3828,12 +3950,13 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			ALL_subtract_five_collapse = yes
+			AUS_upgrade_vienna_circle_small_effect = yes
 			swap_ideas = {
 				add_idea = AUS_others_idea_2
 				remove_idea = AUS_others_idea
 			}
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 	}
 	
 	focus = {
@@ -4205,10 +4328,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_kelchalpe_copper
 		}
 		completion_reward = {
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 			add_stability = 0.03
 			AUS_subtract_five_collapse = yes
 		}
@@ -4608,12 +4728,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_stability = 0.03
 			add_political_power = 50
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_one_random_dockyard = yes
 		}
@@ -4811,9 +4931,8 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			random_owned_controlled_state = {
-				limit = {
-					is_core_of = GAL
-				}
+				limit = { is_core_of = GAL }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
@@ -4821,14 +4940,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				}
 				add_resource = {
 					type = oil
-					amount = 36
+					amount = 18
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			random_owned_controlled_state = {
-				limit = {
-					is_core_of = GAL
-				}
+				limit = { is_core_of = GAL }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
@@ -4836,9 +4953,22 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				}
 				add_resource = {
 					type = oil
-					amount = 36
+					amount = 18
 				}
-				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = GAL }
+				add_resource = {
+					type = oil
+					amount = 18
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = GAL }
+				add_resource = {
+					type = oil
+					amount = 18
+				}
 			}
 			add_tech_bonus = {
 				category = synth_resources
@@ -5207,12 +5337,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			add_one_random_military_factory = yes
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_research_slot_until_six = yes
 			add_tech_bonus = {
@@ -5402,12 +5532,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			add_ideas = AUS_progressive_unions
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_tech_bonus = {
 				category = industry
@@ -5783,26 +5913,22 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_political_power = 40
 			increase_ruling_party_popularity_by_3 = yes
 			random_owned_controlled_state = {
-				limit = {
-					is_coastal = yes
-				}
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 2
 			}
 			random_owned_controlled_state = {
-				limit = {
-					is_coastal = yes
-				}
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 2
 			}
 			random_owned_controlled_state = {
 				add_resource = {
@@ -5865,10 +5991,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			army_experience = 15
 			navy_experience = 15
 			air_experience = 15
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -6047,17 +6170,27 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 12
+				}
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			random_owned_controlled_state = {
 				add_resource = {
 					type = oil
-					amount = 24
+					amount = 12
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
 				}
 			}
 			add_ideas = AUS_unbiased_judges
@@ -6127,10 +6260,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_political_power = 50
-			add_popularity = {
-				ideology = social_conservative
-				popularity = 0.05
-			}
+			increase_ruling_party_popularity_by_5 = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -6241,12 +6371,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			add_one_random_military_factory = yes
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 2
 			}
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
@@ -6323,10 +6453,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_research_slot_until_six = yes
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 			add_popularity = {
 				ideology = social_conservative
 				popularity = 0.025
@@ -6361,6 +6488,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -6371,7 +6499,6 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_tech_bonus = {
 				category = electronics
@@ -6409,7 +6536,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
 					level = 1
@@ -6680,12 +6807,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					type = aluminium
 					amount = 48
 				}
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_tech_bonus = {
 				category = excavation_tech
@@ -6724,12 +6851,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					type = steel
 					amount = 48
 				}
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 			add_tech_bonus = {
 				category = infantry_weapons
@@ -6852,6 +6979,14 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			AUS_subtract_three_collapse = yes
 			add_political_power = 40
 			increase_ruling_party_popularity_by_3 = yes
+			hidden_effect = {
+				country_event = {
+					id = bdeausflavor.190
+					days = 30
+					random_days = 14
+					random_hours = 24
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -7005,7 +7140,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			if = {
 				limit = { has_dlc_aat = yes }
 				mio:AUS_ganz_danubius_organisation = {
-					add_mio_funds = 500
+					add_mio_funds = 1500
 					add_mio_funds_gain_factor = 0.05
 					add_mio_research_bonus = 0.05
 				}
@@ -7059,12 +7194,12 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_manpower = 75000
 			add_one_random_military_factory = yes
 			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = synthetic_refinery
 					level = 1
 					instant_build = yes
 				}
-				add_extra_state_shared_building_slots = 1
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -7126,7 +7261,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					popularity = 0.03
 				}
 				add_stability = 0.05
-				add_ideas = AUS_VF_DBP_idea
+				add_ideas = AUS_VF_CS_idea
 				add_one_random_infrastructure = yes
 				add_one_random_infrastructure = yes
 			}
@@ -7838,10 +7973,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_research_slot_until_six = yes
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -7871,10 +8003,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_research_slot_until_six = yes
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -8202,10 +8331,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			add_research_slot_until_six = yes
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
-			swap_ideas = {
-				remove_idea = AUS_vienna_circle
-				add_idea = AUS_vienna_circle_2_idea
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -8295,7 +8421,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 	focus = {
 		id = AUS_der_letzte_atemzug
 		icon = GFX_goal_AUS_direct_rule_vienna
-		x = 56
+		x = 50
 		y = 0
 		cost = 0
 		ai_will_do = {
@@ -8426,6 +8552,20 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			AUS_change_revolt_progress_to_all_minorities = yes
 			HUN_add_five_collapse = yes
 			add_stability = 0.05
+			if = {
+				limit = { CRO = { AUS_is_constituent = yes }}
+				CRO_subtract_five_collapse = yes
+				CRO = {
+					add_popularity = {
+						ideology = social_democrat
+						popularity = 0.1
+					}
+					add_popularity = {
+						ideology = radical_socialist
+						popularity = 0.1
+					}
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -8767,12 +8907,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 					set_temp_variable = { revolt_progress_change = -0.075 }
 					BOTDE_add_collapse = yes
 				}
-				CRO = {
-					custom_override_tooltip = {
-						tooltip = AUS_subtract_1_extra_value_tt
-						add_to_variable = { CRO.extra_value = -0.01 }
-					}
-				}
+				CRO = { THIS_subtract_one_percent_to_extra_value = yes }
 				SKS = {
 					set_temp_variable = { revolt_progress_change = 0.15 }
 					BOTDE_add_collapse = yes
@@ -9295,7 +9430,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		dynamic = yes
 		x = 0
 		y = 2
-		cost = 10
+		cost = 5
 		ai_will_do = {
 			base = 2000
 		}
@@ -9303,18 +9438,8 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			has_country_flag = AUS_absolute_has_decided_on_democracy_or_monarchy
 		}
 		completion_reward = {
-			country_event = {
-				id = bdeausint.24
-				hours = 2
-			}
-			if = {
-				limit = { has_idea = AUS_bm_5 }
-				remove_ideas = AUS_bm_5
-			}
-			if = {
-				limit = { has_idea = AUS_national_instability_3 }
-				remove_ideas = AUS_national_instability_3
-			}
+			AUS_subtract_five_collapse = yes
+			ALL_subtract_ten_collapse = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AUS_FEDERALIZATION }
 	}
@@ -9557,10 +9682,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_monarchy_supremacy
 		}
 		completion_reward = {
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 			add_political_power = 30
 			add_popularity = {
 				ideology = market_liberal
@@ -10229,10 +10351,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		}
 		completion_reward = {
 			add_research_slot_until_six = yes
-			swap_ideas = {
-				add_idea = AUS_vienna_circle_2_idea
-				remove_idea = AUS_vienna_circle
-			}
+			AUS_upgrade_vienna_circle_effect = yes
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
@@ -12199,6 +12318,14 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			BOTDE_disable_collapse_system = yes
 			increase_ruling_party_popularity_by_10 = yes
 			custom_effect_tooltip = AUS_liebenfels_kill_free_consts_unlock_tt
+			hidden_effect = {
+				country_event = {
+					id = bdeausint.172
+					days = 120
+					random_days = 60
+					random_hours = 240
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AUS_FEDERALIZATION }
 	}
@@ -12209,7 +12336,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_children_of_the_gods
 		x = 0
 		y = 1
-		cost = 5.8
+		cost = 0
 		ai_will_do = {
 			factor = 100
 		}
@@ -12221,9 +12348,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_children_of_the_gods
 		}
 		completion_reward = {
-			add_political_power = 40
-			increase_ruling_party_popularity_by_5 = yes
-			add_stability = 0.1
+			custom_effect_tooltip = unlock_focuses
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -12246,6 +12371,8 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			focus = AUS_grand_templar_seyss_inquart
 		}
 		completion_reward = {
+			add_political_power = 40
+			increase_ruling_party_popularity_by_5 = yes
 			add_one_random_military_factory = yes
 			add_one_random_military_factory = yes
 		}
@@ -12272,6 +12399,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		completion_reward = {
 			increase_ruling_party_popularity_by_3 = yes
 			add_political_power = 40
+			add_stability = 0.1
 			add_one_random_infrastructure = yes
 			add_one_random_infrastructure = yes
 			ALL_subtract_three_collapse = yes
@@ -12717,7 +12845,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 0
 		y = 1
-		cost = 6
+		cost = 5.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12749,7 +12877,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -2
 		y = 1
-		cost = 4
+		cost = 3.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12781,7 +12909,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 2
 		y = 1
-		cost = 4
+		cost = 3.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12831,7 +12959,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 3
 		y = 2
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12869,7 +12997,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -3
 		y = 2
-		cost = 3
+		cost = 2
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12898,7 +13026,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -1
 		y = 2
-		cost = 3
+		cost = 2.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12946,7 +13074,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 1
 		y = 2
-		cost = 3
+		cost = 2.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -12988,7 +13116,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 0
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13040,7 +13168,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 1
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13078,7 +13206,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -1
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13122,7 +13250,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 0
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13166,7 +13294,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -1
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13204,7 +13332,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 1
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13234,7 +13362,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 0
 		y = 8
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13277,7 +13405,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 1
 		y = 9
-		cost = 8
+		cost = 7.3
 		ai_will_do = {
 			factor = 100
 		}
@@ -13314,7 +13442,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -1
 		y = 9
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			factor = 100
 		}
@@ -13344,7 +13472,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 4
 		y = 3
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13390,7 +13518,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 3
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13423,7 +13551,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 5
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13472,7 +13600,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 4
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13520,7 +13648,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 3
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13586,7 +13714,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 5
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13626,7 +13754,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 4
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13669,7 +13797,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 8
 		y = 3
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13713,7 +13841,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 7
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13748,7 +13876,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 9
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13787,7 +13915,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 8
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13829,7 +13957,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 7
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13868,7 +13996,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 9
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13900,7 +14028,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = 8
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -13934,7 +14062,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -4
 		y = 3
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14001,7 +14129,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -3
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14055,7 +14183,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -5
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14092,7 +14220,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -4
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14148,7 +14276,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -5
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14180,7 +14308,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -3
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14211,7 +14339,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -4
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14259,7 +14387,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -8
 		y = 3
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14303,7 +14431,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -9
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14340,7 +14468,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				}
 				add_tech_bonus = {
 					category = motorized_equipment
-					uses = 0.5
+					uses = 1
 					bonus = 1
 				}
 			}
@@ -14366,7 +14494,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -9
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14402,7 +14530,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -7
 		y = 4
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14442,7 +14570,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -7
 		y = 6
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14481,7 +14609,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -8
 		y = 5
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -14519,7 +14647,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 		relative_position_id = AUS_k_k_landwehr
 		x = -8
 		y = 7
-		cost = 5
+		cost = 4.3
 		ai_will_do = {
 			base = 100
 			modifier = {
@@ -16523,11 +16651,21 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			base = 100
 			modifier = {
 				factor = 2
-				threat > 0.2
+				OR = {
+					has_war = yes
+					threat > 0.2
+				}
 			}
 			modifier = {
 				factor = 2
-				threat > 0.5
+				OR = {
+					has_war = yes
+					threat > 0.5
+				}
+			}
+			modifier = {
+				factor = 2
+				date > 1939.01.01
 			}
 			modifier = {
 				factor = 100
@@ -16823,9 +16961,6 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				owns_state = 159
 			}
 		}
-		will_lead_to_war_with = ITA
-		will_lead_to_war_with = VNC
-		will_lead_to_war_with = LOM
 		bypass = {
 			OR = {
 				has_war_with = var:159.owner
@@ -16844,36 +16979,72 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			AUS_federalize_italy_effects = yes
 			if = {
 				limit = {
-					NOT = {
-						owns_state = 160
-						any_allied_country = {
-							owns_state = 160
-						}
+					ITA = {
+						has_government = paternal_autocrat
+						has_war = no
 					}
 				}
-				create_wargoal = {
-					target = 160.owner
-					type = annex_everything
+				custom_effect_tooltip = AUS_unlock_decision_italy
+				ITA = { set_country_flag = AUS_faction_invitee }
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							owns_state = 160
+							any_allied_country = {
+								owns_state = 160
+							}
+						}
+					}
+					create_wargoal = {
+						target = 160.owner
+						type = annex_everything
+					}
 				}
-				italy_break_balance = yes
+				if = {
+					limit = {
+						var:159.owner = { NOT = { owns_state = 160 } }
+						NOT = {
+							owns_state = 159
+							any_allied_country = {
+								owns_state = 159
+							}
+						}
+					}
+					create_wargoal = {
+						target = 159.owner
+						type = annex_everything
+					}
+				}
+				#Event for owner of LOM and VNC
 			}
 			if = {
 				limit = {
-					var:159.owner = { NOT = { owns_state = 160 } }
-					NOT = {
-						owns_state = 159
-						any_allied_country = {
-							owns_state = 159
+					OR = {
+						ITA = {
+							has_government = paternal_autocrat
+							has_war = no
+						}
+						NOT = {
+							owns_state = 160
+							any_allied_country = {
+								owns_state = 160
+							}
+						}
+						AND = {
+							var:159.owner = { NOT = { owns_state = 160 } }
+							NOT = {
+								owns_state = 159
+								any_allied_country = {
+									owns_state = 159
+								}
+							}
 						}
 					}
 				}
-				create_wargoal = {
-					target = 159.owner
-					type = annex_everything
-				}
 				italy_break_balance = yes
 			}
-			#Event for owner of LOM and VNC
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 	}
@@ -17015,11 +17186,21 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			base = 10
 			modifier = {
 				factor = 2
-				threat > 0.2
+				OR = {
+					has_war = yes
+					threat > 0.2
+				}
 			}
 			modifier = {
 				factor = 2
-				threat > 0.5
+				OR = {
+					has_war = yes
+					threat > 0.5
+				}
+			}
+			modifier = {
+				factor = 2
+				date > 1939.01.01
 			}
 			modifier = {
 				factor = 0.5
@@ -17423,11 +17604,21 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			base = 5
 			modifier = {
 				factor = 2
-				threat > 0.2
+				OR = {
+					has_war = yes
+					threat > 0.2
+				}
 			}
 			modifier = {
 				factor = 2
-				threat > 0.5
+				OR = {
+					has_war = yes
+					threat > 0.5
+				}
+			}
+			modifier = {
+				factor = 2
+				date > 1939.01.01
 			}
 			modifier = {
 				factor = 100
@@ -17769,11 +17960,21 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 			base = 5
 			modifier = {
 				factor = 2
-				threat > 0.2
+				OR = {
+					has_war = yes
+					threat > 0.2
+				}
 			}
 			modifier = {
 				factor = 2
-				threat > 0.5
+				OR = {
+					has_war = yes
+					threat > 0.5
+				}
+			}
+			modifier = {
+				factor = 2
+				date > 1939.01.01
 			}
 			modifier = {
 				factor = 100
@@ -18511,8 +18712,7 @@ focus_tree = { #Reminder to add some extra stuff making Austria really seem like
 				}
 				NOT = {
 					has_war_with = ROOT
-					is_in_faction_with = ROOT
-					is_puppet_of = ROOT
+					is_ally_with = ROOT
 				}
 			}
 			custom_override_tooltip = {

@@ -27,7 +27,7 @@ save_austria = {
 			}
 		}
 		priority = 100
-		days_mission_timeout = 60
+		days_mission_timeout = 30
 		timeout_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision timeout AUS_SER_revolt_mission"
 			custom_effect_tooltip = AUS_revolt_will_begin_war_with_serbia_maybe
@@ -45,7 +45,7 @@ save_austria = {
 		cancel_if_not_visible = yes
 		cost = 50
 		priority = 50
-		days_remove = 30
+		days_remove = 25
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision timeout AUS_SER_revolt_mission_delay"
 			effect_tooltip = {
@@ -89,10 +89,10 @@ save_austria = {
 			OR = {
 				AND = {
 					if = {
-						limit = { any_country = { has_event_target = BOTDE_backer_revolt_tag } }
+						limit = { any_country = { has_event_target = BOTDE_backer_revolt_tag_2 } }
 						OR = {
-							ROM = { owns_state = event_target:BOTDE_backer_revolt_tag.capital_scope }
-							NOT = { is_in_array = { global.bp_occupied_tag_array_ROM = event_target:BOTDE_backer_revolt_tag } }
+							ROM = { owns_state = event_target:BOTDE_backer_revolt_tag_2.capital_scope }
+							NOT = { is_in_array = { global.bp_occupied_tag_array_ROM = event_target:BOTDE_backer_revolt_tag_2 } }
 						}
 					}
 					else = { always = no }
@@ -103,7 +103,7 @@ save_austria = {
 			}
 		}
 		priority = 100
-		days_mission_timeout = 60
+		days_mission_timeout = 30
 		timeout_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision timeout AUS_ROM_revolt_mission"
 			custom_effect_tooltip = AUS_revolt_will_begin_war_with_romania_maybe
@@ -121,7 +121,7 @@ save_austria = {
 		cancel_if_not_visible = yes
 		cost = 50
 		priority = 50
-		days_remove = 30
+		days_remove = 25
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision timeout AUS_ROM_revolt_mission_delay"
 			effect_tooltip = {
@@ -150,6 +150,27 @@ save_austria = {
 		cancel_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision cancel AUS_ROM_revolt_mission_delay"
 			add_political_power = 50
+		}
+	}
+	SER_MCD_revolt_AUS = {
+		days_mission_timeout = 60
+		activation = {
+			always = no
+		}
+		icon = GFX_decision_generic_ignite_civil_war
+		available = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				has_global_flag = FIVEBW_BP_VICTORY
+				has_global_flag = fifth_balkan_war_ended
+				AUS = { is_subject = yes }
+			}
+		}
+		timeout_effect = {
+			log = "[GetDateText]: [Root.GetName]: Mission timeout SER_MCD_revolt_AUS"
+			effect_tooltip = { SER_MCD_revolt_mission_timeout_effect = yes }
 		}
 	}
 	CRO_serbia_delenda_est_decision = {
@@ -3363,15 +3384,8 @@ save_austria = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove AUS_blow_up_macedonia_decision"
 			custom_override_tooltip = {
 				tooltip = AUS_blow_up_macedonia_decision_tt
-				every_country = {
-					limit = {
-						OR = {
-							tag = AUS
-							tag = SER
-						}
-					}
-					activate_mission = SER_MCD_revolt
-				}
+				SER = { activate_mission = SER_MCD_revolt }
+				AUS = { activate_mission = SER_MCD_revolt_AUS }
 			}
 		}
 	}
@@ -3385,8 +3399,8 @@ save_austria = {
 			base = 1000
 		}
 		visible = {
-			#has_government = national_populist
-			#has_completed_focus = AUS_castrate_sodomite_apelings
+			has_government = national_populist
+			has_completed_focus = AUS_castrate_sodomite_apelings
 		}
 		available = { has_completed_focus = AUS_castrate_sodomite_apelings }
 		days_remove = 30
@@ -3419,11 +3433,17 @@ help_austria = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove FACTION_MEMBER_send_support_to_AUS"
 			if = {
-				limit = { AUS = { is_faction_leader = yes } }
+				limit = {
+					has_dlc_ncns = yes
+					AUS = { is_faction_leader = yes }
+				}
 				add_faction_influence_score = 5
 			}
 			if = {
-				limit = { is_ai = no }
+				limit = {
+					is_ai = no
+					AUS = { is_ai = yes }
+				}
 				AUS_subtract_seven_and_a_half_collapse = yes
 				AUS = { add_stability = 0.02 }
 			}
@@ -3459,13 +3479,19 @@ help_austria = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove FACTION_MEMBER_austrian_training"
 			if = {
-				limit = { AUS = { is_faction_leader = yes } }
+				limit = {
+					has_dlc_ncns = yes
+					AUS = { is_faction_leader = yes }
+				}
 				add_faction_influence_score = 15
 			}
 			army_experience = 5
 			add_war_support = 0.03
 			if = {
-				limit = { is_ai = no }
+				limit = {
+					is_ai = no
+					AUS = { is_ai = yes }
+				}
 				AUS_subtract_ten_collapse = yes
 				AUS = {
 					army_experience = 5
@@ -7459,22 +7485,41 @@ AUS_foreign_policy_category = {
 			}
 		}
 		target_root_trigger = {
-			spanish_civil_war = yes
 			has_completed_focus = AUS_revive_the_colonial_idea
 		}
 		available = {
-			OR = {
-				SPR = {
+			if = {
+				limit = { spanish_civil_war = yes }
+				AND = {
 					OR = {
-						has_war_with = CNT
-						has_war_with = CAR
+						SPR = {
+							OR = {
+								has_war_with = CNT
+								has_war_with = CAR
+							}
+						}
+						CAR = {
+							OR = {
+								has_war_with = CNT
+								has_war_with = SPR
+							}
+						}
+					}
+					FROM = {
+						OR = {
+							ROOT = { is_lend_leasing = PREV }
+							has_volunteers_amount_from = {
+								tag = ROOT
+								count > 0
+							}
+						}
 					}
 				}
-				CAR = {
-					OR = {
-						has_war_with = CNT
-						has_war_with = SPR
-					}
+			}
+			else = {
+				FROM = {
+					owns_state = 699
+					NOT = { has_war_with = ROOT }
 				}
 			}
 			OR = {
@@ -7489,21 +7534,10 @@ AUS_foreign_policy_category = {
 					has_idea = AUS_bm_5
 				}
 			}
-			FROM = {
-				OR = {
-					ROOT = {
-						is_lend_leasing = PREV
-					}
-					has_volunteers_amount_from = {
-						tag = ROOT
-						count > 0
-					}
-				}
-			}
 		}
 		fire_only_once = yes
 		ai_will_do = {
-			factor = 100
+			factor = 0
 		}
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove AUS_rio_del_oro_proposal target: [From.GetName]"

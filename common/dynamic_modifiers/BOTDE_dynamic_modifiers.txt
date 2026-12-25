@@ -9,6 +9,31 @@ AUS_recently_federalized_state = {
 	state_production_speed_arms_factory_factor = AUS.recently_federalized_state_state_production_speed_arms_factory_factor
 	state_production_speed_dockyard_factor = AUS.recently_federalized_state_state_production_speed_dockyard_factor
 }
+AUS_vienna_circle = {
+	icon = "GFX_idea_AUS_vienna_circle"
+	enable = { always = yes }
+	remove_trigger = {
+		OR = {
+			is_subject = yes
+			has_global_flag = AUS_collapsed
+		}
+	}
+	custom_modifier_tooltip = AUS_vienna_circle_leader_tooltip
+	custom_modifier_tooltip = tooltip_white_line
+	research_speed_factor = AUS.AUS_vienna_circle_research_speed_factor
+	scientist_breakthrough_bonus_factor = AUS.AUS_vienna_circle_scientist_breakthrough_bonus_factor
+	scientist_research_bonus_factor = AUS.AUS_vienna_circle_scientist_research_bonus_factor
+	nuclear_production_factor = AUS.AUS_vienna_circle_nuclear_production_factor
+	special_project_speed_factor = AUS.AUS_vienna_circle_special_project_speed_factor
+	factory_energy_consumption = AUS.AUS_vienna_circle_factory_energy_consumption
+	war_support_factor = AUS.AUS_vienna_circle_war_support_factor
+	army_fuel_consumption_factor = AUS.AUS_vienna_circle_army_fuel_consumption_factor
+	navy_fuel_consumption_factor = AUS.AUS_vienna_circle_navy_fuel_consumption_factor
+	air_fuel_consumption_factor = AUS.AUS_vienna_circle_air_fuel_consumption_factor
+	experience_gain_army_factor = AUS.AUS_vienna_circle_experience_gain_army_factor
+	experience_gain_navy_factor = AUS.AUS_vienna_circle_experience_gain_navy_factor
+	experience_gain_air_factor = AUS.AUS_vienna_circle_experience_gain_air_factor
+}
 AUS_liechtenstein_autonomy = {
 	icon = "GFX_dynamic_mod_AUS_liechtenstein"
 	enable = { always = yes }
@@ -372,6 +397,9 @@ LIC_princely_holdings_idea = {
 			has_government = totalist
 			has_government = national_populist
 		}
+		NOT = {
+			LIC_princes_in_power = yes
+		}
 	}
 	min_export = LIC.ph_min_export
 	production_lack_of_resource_penalty_factor = LIC.ph_production_resources
@@ -388,6 +416,45 @@ LIC_princely_holdings_idea = {
 	country_resource_coal = LIC.coal_var
 	
 	weekly_manpower = LIC.weekly_manpower_var
+}
+
+LIC_princely_holdings_idea_puppet = {
+	icon = "GFX_idea_LIC_prince_properties"
+	enable = { always = yes }
+	remove_trigger = {
+		LIC = {
+			OR = {
+				has_government = totalist
+				has_government = national_populist
+			}
+			NOT = {
+				LIC_princes_in_power = yes
+			}
+		}
+	}
+	min_export = LIC.ph_min_export
+	production_lack_of_resource_penalty_factor = LIC.ph_production_resources
+	local_resources_factor = LIC.ph_local_resources
+	research_speed_factor = LIC.ph_research_factor
+	consumer_goods_factor = LIC.ph_consumer_goods
+}
+
+LIC_landtag_bonus = {
+	icon = "GFX_idea_LIC_prince_properties"
+	enable = { always = yes }
+	monthly_population = LIC.mp_var
+	production_factory_efficiency_gain_factor = LIC.factory_efficiency_gain_var
+	production_factory_max_efficiency_factor = LIC.factory_efficiency_max_var
+	conscription = LIC.conscription_var
+	consumer_goods_expected_value = LIC.consumer_goods_var
+	production_speed_buildings_factor = LIC.construction_speed_var
+	line_change_production_efficiency_factor = LIC.factory_line_change_efficiency_var
+	research_speed_factor = LIC.research_speed_var
+	army_attack_factor = LIC.army_attack_var
+	army_defence_factor = LIC.army_defence_var
+	experience_gain_army_unit_factor = LIC.div_xp_gain_factor
+	industrial_capacity_factory = LIC.factory_output_var
+	global_building_slots_factor = LIC.building_slots_var
 }
 
 LIC_bm_1 = {
@@ -799,14 +866,28 @@ FIU_piracy_gains_modifier = {
 FIU_clean_gains_modifier = {
 	icon = GFX_idea_FIU_clean_gains_modifier
 	remove_trigger = { always = no }
+	political_power_gain = FIU.FIU_clean_political_power_gain_var
 	production_lack_of_resource_penalty_factor = FIU.FIU_piracy_gains_production_lack_of_resource_penalty_factor
-	country_resource_steel = FIU.FIU_steel_var
-	country_resource_rubber = FIU.FIU_rubber_var
-	country_resource_aluminium = FIU.FIU_aluminium_var
-	country_resource_oil = FIU.FIU_oil_var
-	country_resource_coal = FIU.FIU_coal_var
-	country_resource_chromium = FIU.FIU_chromium_var
-	country_resource_tungsten = FIU.FIU_tungsten_var
+	country_resource_steel = FIU.FIU_clean_steel_var
+	country_resource_rubber = FIU.FIU_clean_rubber_var
+	country_resource_aluminium = FIU.FIU_clean_aluminium_var
+	country_resource_oil = FIU.FIU_clean_oil_var
+	country_resource_coal = FIU.FIU_clean_coal_var
+	country_resource_chromium = FIU.FIU_clean_chromium_var
+	country_resource_tungsten = FIU.FIU_clean_tungsten_var
+}
+
+FIU_money_gains_modifier = {
+	icon = GFX_idea_FIU_dow_jones_modifier
+	remove_trigger = { always = no }
+	political_power_gain = 0.05
+	country_resource_steel = FIU.FIU_clean_steel_var
+	country_resource_rubber = FIU.FIU_clean_rubber_var
+	country_resource_aluminium = FIU.FIU_clean_aluminium_var
+	country_resource_oil = FIU.FIU_clean_oil_var
+	country_resource_coal = FIU.FIU_clean_coal_var
+	country_resource_chromium = FIU.FIU_clean_chromium_var
+	country_resource_tungsten = FIU.FIU_clean_tungsten_var
 }
 
 FIU_zadar_special_state_modifier = {
@@ -877,4 +958,17 @@ FIU_Sabini_Gang = {
 	local_factories	= -0.1
 	recruitable_population_factor = -0.05
 	local_factory_sabotage = 0.05
+}
+
+FIU_sea_route = {
+	icon = GFX_dynamic_mod_FIU_sea_route
+	remove_trigger = {
+		OR = {
+			FIU = { exists = no }
+			owner = { has_war_with = FIU }
+		}
+	}
+	local_building_slots_factor = 0.05
+	state_resources_factor = 0.05
+	local_factories	= 0.1
 }

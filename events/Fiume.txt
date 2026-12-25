@@ -2,1131 +2,88 @@
 # Horthy's Fiume events
 ###########################
 
+add_namespace = nufiudebug
 add_namespace = fiu
+add_namespace = nufiu
+add_namespace = nufiulore
+add_namespace = nufiupirate
+add_namespace = nufiucoup
+add_namespace = nufiuflavor
+add_namespace = nufiufor
 add_namespace = fiunews
+add_namespace = zdr
 
-country_event = { #Pirates!
-	id = fiu.1
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.1.t
-	desc = fiu.1.d
-	picture = GFX_FIU_destroyer
+country_event = { #Debug
+	id = nufiudebug.0
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiudebug.0"}
+	title = nufiudebug.0.t
+	desc = nufiudebug.0.d
+
+	picture = GFX_event_AUS_i_was_there_dude
 
 	is_triggered_only = yes
-	fire_only_once = yes
 
-	option = { #How annoying!
-		name = fiu.1.a
-		add_stability = -0.05
-		add_political_power = -25
-		add_ideas = {
-			FIU_getting_pirated
+	option = {
+		name = nufiudebug.0.a
+		create_country_leader = {
+			name = "Miklós Horthy"
+			desc = "FIU_HORTHY_DESC"
+			picture = "gfx/leaders/FIU/Portrait_HUN_Miklos_Horthy.png"
+			expire = "1.1.1"
+			ideology = free_market_capitalist_subtype
 		}
 	}
 }
 
-country_event = { #Pirating in Montenegro
-	id = fiu.2
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.2.t
-	desc = fiu.2.d
-	picture = GFX_FIU_blockade
+country_event = { #THERE BE TREASURE
+	id = nufiudebug.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiudebug.1"}
+	title = nufiudebug.1.t
+	desc = nufiudebug.1.d
+
+	picture = GFX_event_AUS_i_was_there_dude
 
 	is_triggered_only = yes
-	fire_only_once = yes
 
-	option = { #How annoying!
-		name = fiu.2.a
-		add_stability = -0.05
-		add_political_power = -50
-		set_country_flag = can_combat_pirate_influence
-		set_country_flag = pirates_montenegro
-	}
-}
+	hidden = yes
 
-country_event = { #GER, FRA, CAN - Fiume Offers a Deal
-	id = fiu.3
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.3.t
-	desc = fiu.3.d
-	picture = GFX_report_event_generic_diplomacy1
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #No!
-		name = fiu.3.a
-		ai_chance = { factor = 1 }
-		hidden_effect = {
-			FIU = {
-				country_event = {
-					id = fiu.9
-					days = 2
-				}
-			}
+	option = { #Oh no.
+		name = nufiudebug.1.a
+		set_variable_to_random = {
+			var = FIU.arrr
+			min = 1
+			max = 9
+			integer = yes
 		}
-	}
-	
-	option = { #oh yes!
-		name = fiu.3.b
-		add_to_faction = FIU
-		ai_chance = { factor = 0 }
-	}
-}
-
-country_event = { #AUS HISTORY FILE - Miklos Horthy To Move Illyria
-	id = fiu.4
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.4.t
-	desc = fiu.4.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Stay put, this seems fishy...
-		ai_chance = {
-			factor = 90
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = FIU_pirates
-					option = FIU_PIRATES_TAKE_CONTROL
-				}
-			}
-			modifier = {
-				factor = 100
-				has_game_rule = {
-					rule = FIU_pirates
-					option = FIU_NO_PIRATES
-				}
-			}
-		}
-		name = fiu.4.a
-		add_stability = -0.05
-		add_political_power = -50
-		navy_experience = 10
-	}
-	
-	option = { #Good luck!
-		name = fiu.4.b
-		ai_chance = {
-			factor = 10
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = FIU_pirates
-					option = FIU_NO_PIRATES
-				}
-			}
-		}
-		add_political_power = 20
-		every_unit_leader = {
-			limit = { has_id = 40000} #Horthy
-			set_nationality = CRO
-		}
-		CRO = {
-			navy_experience = 20
-		}
-		set_global_flag = FIU_horthy_in_illyria
-		
-		hidden_effect = {
-			country_event = {
-				id = fiu.27
-				days = 8
-			}
-			
-			country_event = {
-				id = fiu.37
-				days = 60
-			}
-			
-			CRO = {
-				country_event = {
-					id = fiu.28
-					days = 2
-				}
-			}
-		}
-	}
-}
-
-country_event = { #The Unveiling of the Battleship
-	id = fiu.5
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.5.t
-	desc = fiu.5.d
-	picture = GFX_FIU_battleship
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #It is great!
-		name = fiu.5.a
-	}
-}
-
-country_event = { #Pirates in Afyon
-	id = fiu.6
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.6.t
-	desc = fiu.6.d
-	picture = GFX_report_event_generic_scandal
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We'll do something eventually...
-		name = fiu.6.a
-		ai_chance = {
-			factor = 2
-		}
-	}
-	
-	option = { #Declare war immediately!
-		name = fiu.6.b
-		ai_chance = {
-			factor = 0.5
-		}
-		declare_war_on = {
-			target = FIU
-			type = annex_everything
-		}
-	}
-}
-
-country_event = { #Pola seized by Fiume!
-	id = fiu.7
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.7.t
-	desc = fiu.7.d
-	picture = GFX_FIU_helmet_soldiers
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We'll do something eventually...
-		name = fiu.7.a
-		ai_chance = {
-			factor = 2
-		}
-		add_stability = -0.03
-	}
-	
-	option = { #Declare war immediately!
-		name = fiu.7.b
-		ai_chance = {
-			factor = 0
-		}
-		declare_war_on = {
-			target = FIU
-			type = annex_everything
-		}
-	}
-}
-
-country_event = { #A Tale of the Mediterranean Blackbeard
-	id = fiu.8
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.8.t
-	desc = fiu.8.d
-	picture = GFX_FIU_blackbeard
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Yarr!
-		name = fiu.8.a
-		ai_chance = {
-			factor = 2
-		}
-	}
-}
-
-
-country_event = { #The Treaty of Capital.GetName
-	id = fiu.9
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.9.t
-	desc = fiu.9.d
-	picture = GFX_report_event_generic_diplomacy3
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We'll do something eventually...
-		name = fiu.9.a
-		ai_chance = {
-			factor = 2
-		}
-		FROM = {
-			add_to_faction = FIU
-		}
-	}
-}
-
-country_event = { #Oil Tanker Captured
-	id = fiu.10
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.10.t
-	desc = fiu.10.d
-	picture = GFX_FIU_tanker
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Mmm... smells like black gold!
-		name = fiu.10.a
-		ai_chance = {
-			factor = 2
-		}
-		add_tech_bonus = {
-			category = synth_resources
-			bonus = 1
-			uses = 2
-		}
-	}
-}
-
-
-country_event = { #Operations Open in the Gulf of Mexico
-	id = fiu.11
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.11.t
-	desc = fiu.11.d
-	picture = GFX_FIU_port_ships
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #And the money shall grow on trees in Fiume!
-		name = fiu.11.a
-		ai_chance = {
-			factor = 2
-		}
-		add_political_power = 20
-		custom_effect_tooltip = FIU_submarine_oob
-		hidden_effect = {
-			load_oob = FIU_submarines
-		}
-	}
-}
-
-country_event = { #The Professional Bribers
-	id = fiu.12
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.12.t
-	desc = fiu.12.d
-	picture = GFX_report_event_generic_diplomacy3
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Hire them.
-		name = fiu.12.a
-		add_political_power = -150
-		add_stability = -0.1
-		add_war_support = -0.1
-		custom_effect_tooltip = FIU_unlocks_bribery
-		set_country_flag = FIU_bribery_unlocked
-	}
-	
-	option = { #We can do without you.
-		name = fiu.12.b
-		add_political_power = 100
-	}
-}
-
-country_event = { #The Pirates Flock
-	id = fiu.13
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.13.t
-	desc = fiu.13.d
-	picture = GFX_report_event_BAN_parade
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #A pirate's life for us!
-		name = fiu.13.a
-		add_manpower = 20000
-	}
-}
-
-country_event = { #Pirates Blockade Malta
-	id = fiu.14
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.14"}
-	title = fiu.14.t
-	desc = fiu.14.d
-	picture = GFX_FIU_blockade
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Order the lifting of the blockade and apologize.
-		name = fiu.14.a
-		add_political_power = 80
-		add_stability = 0.1
-		
-		every_country = {
-			limit = {
-				owns_state = 116
-			}
-			country_event = fiu.15
-		}
-	}
-	
-	option = { #Continue it!
-		name = fiu.14.b
-		add_political_power = 50
-		add_stability = 0.1
-		custom_effect_tooltip = FIU_only_if_malta_exists
-		
-		every_country = {
-			limit = {
-				owns_state = 116
-			}
-			country_event = fiu.16
-		}
-	}
-}
-
-country_event = { #A Short Blockade of Malta
-	id = fiu.15
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.15.t
-	desc = fiu.15.d
-	picture = GFX_FIU_blockade
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Phew.
-		name = fiu.15.a
-		add_stability = 0.03
-	}
-}
-
-country_event = { #The Blockade Remains!
-	id = fiu.16
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.16.t
-	desc = fiu.16.d
-	picture = GFX_FIU_blockade
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Give up Malta, we can't risk the loss of so many in a naval war
-		name = fiu.16.a
-		ai_chance = {
-			factor = 3
-			modifier = {
-				factor = 2
-				tag = MLT
-			}
-		}
-		add_political_power = 10
-		add_stability = -0.03
-		FIU = {
-			transfer_state = 116
-			if = {
-				limit = {
-					has_completed_focus = FIU_integrate_pola
-				}
-				add_state_core = 116
-			}
-		}
-	}
-	
-	option = { #We will fight you!
-		name = fiu.16.b
-		ai_chance = {
-			factor = 1
-			modifier = {
-				factor = 0
-				tag = MLT
-			}
-		}
-		declare_war_on = {
-			target = FIU
-			type = annex_everything
-		}
-	}
-}
-
-country_event = { #Fiumean Pirates Blockade Malta
-	id = fiu.17
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.17.t
-	desc = fiu.17.d
-	picture = GFX_FIU_blockade
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Order the immediate lifting of the blockade!
-		name = fiu.17.a
-		FIU = {
-			country_event = {
-				id = fiu.14
-				hours = 8
-			}
-		}
-	}
-}
-
-country_event = { #Hiding Our Wealth
-	id = fiu.18
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.18.t
-	desc = fiu.18.d
-	picture = GFX_FIU_buried_treasure
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We'll hide it somewhere safe...
-		name = fiu.18.a
-		add_political_power = -20
-	}
-}
-
-country_event = { #Schonbrunn Palace Raid
-	id = fiu.19
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.19.t
-	desc = fiu.19.d
-	picture = GFX_FIU_schonbrunn_palace
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Order the immediate lifting of the blockade!
-		name = fiu.19.a
-		add_political_power = 20
-	}
-}
-
-country_event = { #Organized Looters Raid Schonbrunn Palace
-	id = fiu.20
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.8"}
-	title = fiu.20.t
-	desc = fiu.20.d
-	picture = GFX_FIU_schonbrunn_palace
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #This situation won't be getting much better...
-		name = fiu.20.a
-		add_stability = -0.05
-		add_political_power = -20
-	}
-}
-
-country_event = { #Our Choice
-	id = fiu.21
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.21"}
-	title = fiu.21.t
-	desc = fiu.21.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Restore the legacy of Maritime Venice!
-		name = fiu.21.a
-		every_country = {
-			limit = {
-				owns_state = 160
-			}
-			FIU = {
-				declare_war_on = {
-					target = PREV
-					type = annex_everything
-				}
-			}
-		}
-		set_country_flag = FIU_going_venice
-	}
-	
-	option = { #Resturn home to Hungary!
-		name = fiu.21.b
-		every_state = {
-				limit = { is_core_of = HUN }
-				add_claim_by = FIU
-			}
-			every_state = {
-				limit = { is_claimed_by = HUN }
-				add_claim_by = FIU
-			}
-			every_state = {
-				limit = { is_core_of = SVK }
-				add_claim_by = FIU
-			}
-			every_state = {
-				limit = { is_core_of = TRS }
-				add_claim_by = FIU
-			}
-		
+		set_country_flag = there_be_treasure
+		scoped_sound_effect = "there_be_treasure"
 		if = {
 			limit = {
-				country_exists = HUN
-			}
-			declare_war_on = {
-				target = HUN
-				type = annex_everything
-			}
-		}
-
-		every_country = {
-			limit = {
-				OR = {
-					owns_state = 109
-					owns_state = 1099
-					owns_state = 1142
-					owns_state = 794
-					owns_state = 1128
+				NOT = {
+					has_country_flag = FIU_poor
 				}
 			}
-			FIU = {
-				declare_war_on = {
-					target = PREV
-					type = annex_everything
-				}
-			}
-		}
-		
-		set_country_flag = FIU_going_hungary
-	}
-}
-
-country_event = { #Admiral Horthy's Strange Obsession (with money)
-	id = fiu.22
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.22"}
-	title = fiu.22.t
-	desc = fiu.22.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Perhaps it'll fetch us more money in the long run
-		name = fiu.22.a
-	}
-}
-
-country_event = { #Pirates in the Mediterranean
-	id = fiu.23
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.23"}
-	title = fiu.23.t
-	desc = fiu.23.d
-	picture = GFX_FIU_port_ships
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Ask Admiral Horthy to hunt them down.
-		name = fiu.23.a
-		country_event = {
-			id = fiu.24
-			hours = 3
-		}
-	}
-}
-
-country_event = { #The Pen is Mightier than the Sword
-	id = fiu.24
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.24"}
-	title = fiu.24.t
-	desc = fiu.24.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #If you say so...
-		name = fiu.24.a
-		add_political_power = -10
-	}
-}
-
-country_event = { #Horthy Constructs a Base in Fiume
-	id = fiu.25
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.25"}
-	title = fiu.25.t
-	desc = fiu.25.d
-	picture = GFX_FIU_fiume
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We'll see what happens
-		name = fiu.25.a
-		add_stability = -0.05
-		1206 = {
-			add_building_construction = {
-				type = naval_base
-				level = 1
-				instant_build = yes
-				province = 13826
-			}
-			add_extra_state_shared_building_slots = 1
-		}
-	}
-}
-
-
-country_event = { #Pirates Turn to Our Side
-	id = fiu.26
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.26"}
-	title = fiu.26.t
-	desc = fiu.26.d
-	picture = GFX_report_event_generic_diplomacy4
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #He did it, the mad man!
-		name = fiu.26.a
-		add_stability = 0.1
-		add_political_power = 100
-	}
-}
-
-country_event = { #Horthy Settles in Fiume
-	id = fiu.27
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.27"}
-	title = fiu.27.t
-	desc = fiu.27.d
-	picture = GFX_FIU_fiume
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #A great place for an admiral!
-		name = fiu.27.a
-	}
-}
-
-country_event = { #Admiral Horthy to Join Us
-	id = fiu.28
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.28"}
-	title = fiu.28.t
-	desc = fiu.28.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Welcome!
-		name = fiu.28.a
-		add_political_power = 10
-		navy_experience = 50
-	}
-}
-
-country_event = { #The Truth about the Pirates
-	id = fiu.29
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.29"}
-	title = fiu.29.t
-	desc = fiu.29.d
-	picture = GFX_FIU_cap_soldiers
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Horthy, you traitor!
-		name = fiu.29.a
-		add_stability = -0.1
-		add_political_power = -100
-	}
-}
-
-country_event = { #The Benefit of Money
-	id = fiu.30
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.30"}
-	title = fiu.30.t
-	desc = fiu.30.d
-	picture = GFX_FIU_tanker
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #There's nothing on earth like the feeling of greed!
-		name = fiu.30.a
-	}
-}
-
-country_event = { #The Streets of Gold
-	id = fiu.31
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.31"}
-	title = fiu.31.t
-	desc = fiu.31.d
-	picture = GFX_FIU_fiume
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Horthy really is liking this money, isn't he?
-		name = fiu.31.a
-	}
-}
-
-country_event = { #Horthy Orders Jolly Roger Flags
-	id = fiu.32
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.32"}
-	title = fiu.32.t
-	desc = fiu.32.d
-	picture = GFX_FIU_destroyer
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Something's different about him now
-		name = fiu.32.a
-	}
-}
-
-country_event = { #Horthy Asks About the Legend of Oak Island
-	id = fiu.33
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.33"}
-	title = fiu.33.t
-	desc = fiu.33.d
-	picture = GFX_FIU_oak_island
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Mount an expedition!
-		name = fiu.33.a
-		hidden_effect = {
-			random_list = {
-				50 = {
-					country_event = {
-						id = fiu.35 #Captain Kidd's Treasure!
-						days = 80
-					}
-				}
-				50 = {
-					country_event = {
-						id = fiu.36 #No sign of treasure
-						days = 80
-					}
-				}
-			}
-		}
-	}
-}
-
-country_event = { #Horthy Forms the Robber's Corps (A secret operations unit that robs buildings and steals artifacts)
-	id = fiu.34
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.34"}
-	title = fiu.34.t
-	desc = fiu.34.d
-	picture = GFX_report_event_generic_diplomacy1
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #We really are criminals...
-		name = fiu.34.a
-		add_political_power = -20
-		add_ideas = FIU_robber_corps
-		
-		hidden_effect = {
-			random_list = {
-				25 = {
-					set_country_flag = FIU_robbery_british_museum
-					news_event = {
-						id = fiunews.1 #The Great Heist of the British Museum
-						days = 30
-						random = 100
-					}
-				}
-				25 = {
-					set_country_flag = FIU_robbery_mona_lisa #In Memory of Vincenzo Peruggia
-					news_event = {
-						id = fiunews.2 #Vicenzo Peruggia Strikes Back
-						days = 30
-						random = 100
-					}
-				}
-				25 = {
-					news_event = {
-						id = fiunews.3 #Plunder of the Metropolitan Museum of Art
-						days = 30
-						random = 100
-					}
-				}
-				25 = {
-					set_country_flag = FIU_robbery_deutsche_bank
-					news_event = {
-						id = fiunews.4 #Cracking Deutsche Bank
-						days = 30
-						random = 100
-					}
-				}
-			}
-		}
-	}
-}
-
-country_event = { #Captain Kidd's Treasure Found!
-	id = fiu.35
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.35"}
-	title = fiu.35.t
-	desc = fiu.35.d
-	picture = GFX_FIU_oak_island
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Ha!
-		name = fiu.35.a
-		add_political_power = 150
-		hidden_effect = {
-			every_country = {
-				news_event = {
-					id = fiunews.5
-					days = 2
-				}
-			}
-		}
-	}
-}
-
-country_event = { #No sign of anything
-	id = fiu.36
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.36"}
-	title = fiu.36.t
-	desc = fiu.36.d
-	picture = GFX_FIU_oak_island
-
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = { #Too bad.
-		name = fiu.36.a
-	}
-}
-
-country_event = { #Suspicions of the Pirate Intentions
-	id = fiu.37
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.37"}
-	title = fiu.37.t
-	desc = fiu.37.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Order a coordinated naval strike on their navy while they are at sea
-		name = fiu.37.a
-		ai_chance = {
-			factor = 10
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = FIU_pirates
-					option = FIU_NO_PIRATES
-				}
-			}
-		}
-		add_stability = 0.05
-		custom_effect_tooltip = FIU_torpedo_incoming
-		hidden_effect = {
 			country_event = {
-				id = fiu.38
-				days = 10
-			}
-		}
-	}
-	
-	option = { #We can trust them.
-		name = fiu.37.b
-		ai_chance = {
-			factor = 90
-			modifier = {
-				factor = 0
-				has_game_rule = {
-					rule = FIU_pirates
-					option = FIU_PIRATES_TAKE_CONTROL
-				}
-			}
-		}
-		add_stability = -0.05
-	}
-
-}
-
-country_event = { #Defeat at sea!
-	id = fiu.38
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.37"}
-	title = fiu.38.t
-	desc = fiu.38.d
-	picture = GFX_FIU_destroyer
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Sounds like we underestimated them
-		name = fiu.38.a
-		custom_effect_tooltip = FIU_lulw
-		custom_effect_tooltip = FIU_siege_of_fiume
-		hidden_effect = {
-			country_event = {
-				id = fiu.39
-				days = 10
+				id = nufiudebug.1
+				days = 30
+				random = 4500
 			}
 		}
 	}
 }
-
-country_event = { #The Siege of Fiume
-	id = fiu.39
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.37"}
-	title = fiu.39.t
-	desc = fiu.39.d
-	picture = GFX_FIU_cap_soldiers
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Illyria...?
-		name = fiu.39.a
-		add_political_power = -20
-		hidden_effect = {
-			country_event = {
-				id = fiu.40
-				days = 3
-			}
-		}
-	}
-}
-
-country_event = { #Illyria Intervenes
-	id = fiu.40
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.37"}
-	title = fiu.40.t
-	desc = fiu.40.d
-	picture = GFX_FIU_helmet_soldiers
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Is it too late?
-		name = fiu.40.a
-		add_political_power = -20
-		hidden_effect = {
-			country_event = {
-				id = fiu.41
-				days = 8
-			}
-		}
-	}
-}
-
-country_event = { #The Free City of Fiume is declared
-	id = fiu.41
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.37"}
-	title = fiu.41.t
-	desc = fiu.41.d
-	picture = GFX_FIU_horthy
-
-	is_triggered_only = yes
-	fire_only_once = yes
-	
-	option = { #Against the Habsburg Menace we stand!
-		name = fiu.41.a
-		ai_chance = { factor = 100 }
-		add_political_power = -30
-		FIU = {
-			add_state_core = 1105
-			transfer_state = 1105
-			add_state_core = 1206
-			transfer_state = 1206
-			change_tag_from = AUS
-		}
-		hidden_effect = {
-			country_event = {
-				id = fiu.29
-				days = 7
-			}
-			FIU = {
-				load_oob = FIU_oob
-				load_oob = FIU_naval_oob
-			}
-			AUS = { FIU = { transfer_technology_without_doctrines = yes } }
-		}
-		CRO = {
-			random_unit_leader = {
-				limit = { has_id = 40000 }			
-				remove_unit_leader = yes
-			}
-			give_guarantee = FIU
-		}
-		HUN = {
-			random_unit_leader = {
-				limit = { has_trait = old_guard_navy }			
-				remove_unit_leader = yes
-			}
-		}
-	}
-	
-	option = { #We'll get them eventually.
-		name = fiu.41.b
-		ai_chance = { factor = 100 }
-		add_political_power = -30
-		FIU = {
-			add_state_core = 1105
-			transfer_state = 1105
-			add_state_core = 1206
-			transfer_state = 1206
-		}
-		hidden_effect = {
-			country_event = {
-				id = fiu.29
-				days = 7
-			}
-			FIU = {
-				load_oob = FIU_oob
-				load_oob = FIU_naval_oob
-			}
-			AUS = { FIU = { transfer_technology_without_doctrines = yes } }
-		}
-		CRO = {
-			random_unit_leader = {
-				limit = { has_id = 40000 }			
-				remove_unit_leader = yes
-			}
-			give_guarantee = FIU
-		}
-	}
-}
-
-
-
-
-
-
-
-
-
 
 country_event = { #debug - spawn all ships
-	id = fiu.100
-	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
-	title = fiu.100.t
-	desc = fiu.100.d
-	picture = GFX_report_event_soviet_soldiers_tank
+	id = nufiudebug.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.3" }
+	title = nufiudebug.3.t
+	desc = nufiudebug.3.d
+	
+	picture = GFX_event_AUS_i_was_there_dude
 
 	is_triggered_only = yes
-	fire_only_once = yes
 
-	option = { #kk
-		name = fiu.100.a
+	option = {
+		name = fiu.3.a
 		load_oob = FIU_one_superheavy_decision
 		load_oob = FIU_one_carrier_decision
 		load_oob = FIU_one_battleship_decision
@@ -1137,8 +94,3918 @@ country_event = { #debug - spawn all ships
 	}
 }
 
+country_event = { #Fleet compromised!
+	id = nufiupirate.0
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.0"}
+	title = nufiupirate.0.t
+	desc = nufiupirate.0.d
+
+	picture = GFX_event_AUS_i_was_there_dude
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	option = {
+		name = nufiupirate.0.a
+		add_to_variable = { RiskFailures = 1 }
+		if = {
+			limit = { check_variable = { RiskFailures = 1 } }
+			country_event = {
+				id = nufiupirate.2
+				days = 1
+			}
+		}
+		else_if = {
+			limit = { check_variable = { RiskFailures = 2 } }
+			country_event = {
+				id = nufiupirate.3
+				days = 1
+			}
+			AUS = {
+				country_event = {
+					id = nufiupirate.21
+					days = 7
+					random_hours = 72
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { RiskFailures = 3 } }
+			country_event = {
+				id = nufiupirate.4
+				days = 1
+			}
+		}
+		set_variable = { RiskFailures_Plus_One = RiskFailures }
+		add_to_variable = { RiskFailures_Plus_One = 1 }
+	}
+}
+
+country_event = { #Passive risk inflation
+	id = nufiupirate.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.1"}
+	title = nufiupirate.1.t
+	desc = nufiupirate.1.d
+
+	picture = GFX_event_AUS_i_was_there_dude
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	option = {
+		name = nufiupirate.1.a
+		set_temp_variable = { temp_FIU_risk = FIU.FIU_recent_plunders }
+		divide_temp_variable = { temp_FIU_risk = 100 }
+		if = {
+			limit = { check_variable = { FIU.FIU_recent_plunders = 0 } }
+			set_temp_variable = { temp_FIU_risk = -0.01 }
+		}
+		FIU_add_risk_effect = yes
+		set_variable = { RiskFailures_Plus_One = RiskFailures }
+		add_to_variable = { RiskFailures_Plus_One = 1 }
+		country_event = {
+			id = nufiupirate.1
+			days = 15
+		}
+	}
+}
+
+country_event = { #First risk failure
+	id = nufiupirate.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.2"}
+	title = nufiupirate.2.t
+	desc = nufiupirate.2.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiupirate.2.a
+	}
+}
+
+country_event = { #Second risk failure
+	id = nufiupirate.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3"}
+	title = nufiupirate.3.t
+	desc = nufiupirate.3.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiupirate.3.a
+	}
+}
+
+country_event = { #Final risk failure
+	id = nufiupirate.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.4"}
+	title = nufiupirate.4.t
+	desc = nufiupirate.4.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiupirate.4.a
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = -0.2
+		}
+		add_stability = -0.15
+		add_war_support = -0.15
+		set_global_flag = FIU_fleet_uncovered
+		add_timed_idea = {
+			idea = FIU_found_out
+			days = 180
+		}
+		hidden_effect = {
+			set_variable = { FIU.piracy_gains_var = 0 }
+			news_event = {
+				id = fiunews.6
+				days = 1
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_ally_with = HUN
+					is_ally_with = AUS
+				}
+			}
+			country_event = {
+				id = nufiupirate.5
+				days = 3
+			}
+		}
+	}
+}
+
+country_event = { #Joseph August Demands an Explanation
+	id = nufiupirate.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.5"}
+	title = nufiupirate.5.t
+	desc = nufiupirate.5.d
+
+	picture = GFX_event_FIU_joseph_august
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #We knew nothing of these avaricious sailors!
+		name = nufiupirate.5.a
+		ai_chance = {
+			base = 50
+		}
+		set_country_flag = FIU_no_pirates
+		add_stability = -0.075
+		add_political_power = -50
+		hidden_effect = {
+			if = {
+				limit = { is_subject_of = HUN }
+				HUN = {
+					country_event = {
+						id = nufiupirate.6
+						days = 1
+						random = 100
+					}
+				}
+			}
+		}
+	}
+	
+	option = { #We were merely trying to help Fiume-Zadar. You saw how well it works.
+		name = nufiupirate.5.b
+		ai_chance = {
+			base = 50
+		}
+		set_country_flag = FIU_truth
+		add_political_power = 25
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = -0.1
+		}
+	}
+}
+
+country_event = { #Horthy Denies Involvement in the Jolly Roger Fleet
+	id = nufiupirate.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.6"}
+	title = nufiupirate.6.t
+	desc = nufiupirate.6.d
+
+	picture = GFX_event_FIU_horthy_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Open an official investigation.
+		name = nufiupirate.6.a
+		add_political_power = -30
+		hidden_effect = {
+			FIU = {
+				country_event = {
+					id = nufiupirate.7
+					days = 3
+				}
+			}
+		}
+	}
+	
+	option = { #Why would he lie?
+		name = nufiupirate.6.b
+		add_stability = -0.03
+		hidden_effect = {
+			FIU = {
+				country_event = {
+					id = nufiu.6
+					days = 3
+				}
+			}
+		}
+	}
+}
+
+country_event = { #Budapest Opens an Investigation
+	id = nufiupirate.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.7"}
+	title = nufiupirate.7.t
+	desc = nufiupirate.7.d
+
+	picture = GFX_event_AUS_Orszaghaz_postcard
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	after = {
+		hidden_effect = {
+			HUN = {
+				country_event = {
+					id = nufiupirate.11
+					days = 30
+					random = 500
+				}
+			}
+		}
+	}
+
+	option = { #Get rid of the evidence!
+		name = nufiupirate.7.a
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = -50
+		add_stability = 0.03
+		set_global_flag = FIU_burned_evidence
+	}
+	
+	option = { #Let's hope they're too stupid to find us.
+		name = nufiupirate.7.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = -30
+		set_global_flag = FIU_did_not_burn_evidence
+	}
+}
+
+country_event = { #Hungary pressures us to do something
+	id = nufiupirate.8
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.8"}
+	title = nufiupirate.8.t
+	desc = nufiupirate.8.d
+
+	picture = GFX_event_AUS_Orszaghaz_postcard
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Time is ticking.
+		name = nufiupirate.8.a
+		add_stability = -0.03
+		hidden_effect = {
+			country_event = {
+				id = nufiupirate.9
+				days = 7
+			}
+		}
+		set_temp_variable = { temp_add_bm = 0.05 }
+		FIU_add_bm_effect = yes
+	}
+}
+
+country_event = { #Strikes Sweep the Dockyards
+	id = nufiupirate.9
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.9"}
+	title = nufiupirate.9.t
+	desc = nufiupirate.9.d
+
+	picture = GFX_event_FIU_italians_in_fiume
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Can they just let us work in peace?!
+		name = nufiupirate.9.a
+		add_stability = -0.075
+		add_timed_idea = {
+			idea = FIU_strikes
+			days = 90
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.01
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.03
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.06
+		}
+		activate_mission = FIU_call_election
+		set_temp_variable = { temp_add_bm = 0.1 }
+		FIU_add_bm_effect = yes
+	}
+}
+
+country_event = { #The Associazone Autonoma Asks to Be Included
+	id = nufiupirate.10
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.10"}
+	title = nufiupirate.10.t
+	desc = nufiupirate.10.d
+
+	picture = GFX_event_FIU_AA_logo
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	after = {
+		hidden_effect = {
+			country_event = {
+				id = nufiupirate.12 #The Election
+				days = 7
+			}
+		}
+	}
+
+	option = { #Only if you pledge loyalty to the Kaiser.
+		name = nufiupirate.10.a
+		ai_chance = {
+			base = 60
+		}
+		add_political_power = -10
+		set_temp_variable = { temp_add_bm = -0.02 }
+		FIU_add_bm_effect = yes
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.05
+		}
+		set_country_flag = FIU_allowed_AA
+		set_country_flag = FIU_loyalist_dalmatians
+	}
+	
+	option = { #No.
+		name = nufiupirate.10.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = 10
+		add_stability = -0.05
+		set_temp_variable = { temp_add_bm = -0.03 }
+		FIU_add_bm_effect = yes
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+		FIU_coup_raise = yes
+	}
+}
+
+country_event = { #Results of the Investigation
+	id = nufiupirate.11
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.11"}
+	title = nufiupirate.11.t
+	desc = nufiupirate.11.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Horthy must step down.
+		name = nufiupirate.11.a
+		trigger = {
+			has_global_flag = FIU_did_not_burn_evidence
+		}
+		FIU = {
+			country_event = {
+				id = nufiupirate.13
+				days = 7
+				random = 300
+			}
+		}
+	}
+	
+	option = { #Clear them of fault.
+		name = nufiupirate.11.b
+		trigger = {
+			has_global_flag = FIU_burned_evidence
+		}
+		FIU = {
+			country_event = {
+				id = nufiupirate.14
+				days = 7
+				random = 300
+			}
+		}
+	}
+}
+
+country_event = { #The Election
+	id = nufiupirate.12
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.12"}
+	title = nufiupirate.12.t
+	desc = nufiupirate.12.d
+
+	picture = GFX_event_FIU_horthy_jekelfalussy_and_zanella
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	after = {
+		hidden_effect = {
+			mark_focus_tree_layout_dirty = yes
+			country_event = {
+				id = nufiupirate.15
+				days = 1
+				random_hours = 24
+			}
+			country_event = {
+				id = nufiupirate.23
+				days = 1
+			}
+		}
+	}
+	
+	option = { #Zoltán Jekelfalussy wins.
+		name = nufiupirate.12.a
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_loyalists_stay
+		set_country_flag = FIU_jekelfalussy
+		set_politics = {
+			ruling_party = authoritarian_democrat
+		}
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = 0.1
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+			FIU_Zoltan_Jekelfalussy_hog_pau
+		}
+		add_marlib_to_coalition = yes
+		FIU_coup_raise = yes
+		hidden_effect = {
+			news_event = {
+				id = fiunews.8
+				days = 1
+			}
+		}
+	}
+	
+	option = { #Riccardo Zanella wins.
+		name = nufiupirate.12.b
+		ai_chance = {
+			base = 33
+		}
+		trigger = {
+			has_country_flag = FIU_allowed_AA
+		}
+		set_country_flag = FIU_dalmatianist_party
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.1
+		}
+		set_politics = {
+			ruling_party = social_conservative
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+			FIU_Riccardo_Zanella_hog_sco
+			FIU_Mario_Blasich_sec_sco
+		}
+		FIU_gain_italian_commanders = yes
+		hidden_effect = {
+			news_event = {
+				id = fiunews.7
+				days = 1
+			}
+		}
+	}
+
+	option = { #Andrea Ossoinack wins.
+		name = nufiupirate.12.c
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_loyalists_stay
+		set_country_flag = FIU_ossoinack
+		add_popularity = {
+			ideology = market_liberal
+			popularity = 0.1
+		}
+		set_politics = {
+			ruling_party = market_liberal
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+			FIU_Andrea_Ossoinack_hog_mli
+		}
+		add_authdem_to_coalition = yes
+		FIU_coup_raise = yes
+		hidden_effect = {
+			news_event = {
+				id = fiunews.8
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #Hungary Demands Horthy's Removal!
+	id = nufiupirate.13
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.13"}
+	title = nufiupirate.13.t
+	desc = nufiupirate.13.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Accept, and place Jekelfalussy back in charge.
+		name = nufiupirate.13.a
+		add_war_support = -0.1
+		add_stability = 0.1
+		if = {
+			limit = { has_country_flag = FIU_horthys_wild_ride }
+			clr_country_flag = FIU_horthys_wild_ride
+		}
+		set_country_flag = FIU_jekelfalussy
+		set_politics = {
+			ruling_party = authoritarian_democrat
+		}
+		HUN = {
+			country_event = {
+				id = nufiupirate.17
+				days = 3
+				random = 48
+			}
+		}
+	}
+	
+	option = { #Horthy Miklos katonaja vagyok!
+		name = nufiupirate.13.b
+		add_political_power = 30
+		add_war_support = 0.1
+		add_stability = -0.1
+		HUN = {
+			country_event = {
+				id = nufiupirate.18
+				days = 3
+				random = 48
+			}
+		}
+		FIU_coup_raise = yes
+		hidden_effect = {
+			country_event = {
+				id = nufiupirate.20
+				days = 30
+				random = 48
+			}
+		}
+	}
+}
+
+country_event = { #Hungary Clears Horthy of Fault
+	id = nufiupirate.14
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.14"}
+	title = nufiupirate.14.t
+	desc = nufiupirate.14.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Oh, good.
+		name = nufiupirate.14.a
+		add_stability = 0.1
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+	}
+	
+	option = { #Now, where were we..?
+		name = nufiupirate.14.b
+		set_country_flag = FIU_pirates
+		add_stability = 0.1
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = { #Bacci Calls Election Rigged
+	id = nufiupirate.15
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.15"}
+	title = nufiupirate.15.t
+	desc = nufiupirate.15.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Cope
+		name = nufiupirate.15.a
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = { #Bacci Contacts Zanella (to disobey Horthy's request)
+	id = nufiupirate.16
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.16"}
+	title = nufiupirate.16.t
+	desc = nufiupirate.16.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #We cannot do that.
+		name = nufiupirate.16.a
+		add_political_power = 30
+		set_country_flag = FIU_loyalist_dalmatians
+		FIU_coup_raise = yes
+	}
+	
+	option = { #I agree, but the time is not yet ripe.
+		name = nufiupirate.16.b
+		add_political_power = -10
+		set_country_flag = FIU_traitor_dalmatians_maybe
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = { #HUN - Horthy Steps Down
+	id = nufiupirate.17
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.17"}
+	title = nufiupirate.17.t
+	desc = nufiupirate.17.d
+
+	picture = GFX_event_FIU_horthy_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Excellent.
+		name = nufiupirate.17.a
+		add_political_power = 30
+	}
+}
+
+country_event = { #HUN - Horthy Refuses to Step Down
+	id = nufiupirate.18
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.18"}
+	title = nufiupirate.18.t
+	desc = nufiupirate.18.d
+
+	picture = GFX_event_FIU_horthy_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Well shit
+		name = nufiupirate.18.a
+	}
+}
+
+country_event = { #A Horthy Without Hungary
+	id = nufiupirate.20
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.20"}
+	title = nufiupirate.20.t
+	desc = nufiupirate.20.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #Amicability is still within our cards.
+		name = nufiupirate.20.a
+		set_country_flag = FIU_freestate
+	}
+	
+	option = { #If they have such weak spines, then why hold back?
+		name = nufiupirate.20.c
+		set_country_flag = FIU_pirates
+	}
+}
+
+country_event = { #AUS - Evidenzbureau links horthy to uskokenflotte
+	id = nufiupirate.21
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.21"}
+	title = nufiupirate.21.t
+	desc = nufiupirate.21.d
+
+	picture = GFX_CZE_evidenzbureau
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Do nothing, we don't want to poke the bear
+		name = nufiupirate.21.a
+		ai_chance = {
+			base = 33
+		}
+		add_stability = 0.05
+		ALL_subtract_one_collapse = yes
+	}
+
+	option = { #Forward the intel to Hungary
+		name = nufiupirate.21.b
+		trigger = {
+			FIU = {
+				is_ally_with = ROOT
+				is_subject_of = HUN
+			}
+		}
+		ai_chance = {
+			base = 33
+		}
+		add_stability = 0.03
+		HUN = {
+			country_event = {
+				id = nufiupirate.22
+				days = 1
+			}
+		}
+	}
+
+	option = { #Confront horthy
+		name = nufiupirate.21.c
+		ai_chance = {
+			base = 33
+		}
+		FIU = {
+			country_event = {
+				id = nufiupirate.5
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #HUN - horthy linked to uskokenflotte
+	id = nufiupirate.22
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.22"}
+	title = nufiupirate.22.t
+	desc = nufiupirate.22.d
+
+	picture = GFX_event_FIU_horthy_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Turn a blind eye
+		name = nufiupirate.22.a
+		ai_chance = {
+			base = 50
+		}
+		custom_override_tooltip = {
+			tooltip = FIU_were_fucked_if_this_comes_out
+			set_country_flag = HUN_turned_blind_eye_to_FIU_fleet
+			if = {
+				limit = { has_idea = HUN_fiume_economy }
+				swap_ideas = {
+					add_idea = HUN_fiume_economy_piracy
+					remove_idea = HUN_fiume_economy
+				}
+			}
+		}
+	}
+
+	option = { #confront horthy
+		name = nufiupirate.22.b
+		ai_chance = {
+			base = 50
+		}
+		FIU = {
+			country_event = {
+				id = nufiupirate.5
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #Zadar Election Results
+	id = nufiupirate.23
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.23"}
+	title = nufiupirate.23.t
+	desc = nufiupirate.23.d
+
+	picture = GFX_event_FIU_Zadar_Panorama
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	after = {
+		set_temp_variable = { temp_add_bm = -0.01 }
+		FIU_add_bm_effect = yes
+	}
+
+	option = { #SSI
+		name = nufiupirate.23.a
+		ai_chance = {
+			base = 33
+		}
+		add_popularity = {
+			ideology = social_democrat
+			popularity = 0.1
+		}
+	}
+
+	option = { #HPSS
+		name = nufiupirate.23.b
+		ai_chance = {
+			base = 33
+		}
+		add_popularity = {
+			ideology = social_liberal
+			popularity = 0.1
+		}
+		add_soclib_to_coalition = yes
+		if = {
+			limit = { has_idea = FIU_Zadar_Mayor_Vladimir_Velebit_socdem }
+			swap_ideas = {
+				remove_idea = FIU_Zadar_Mayor_Vladimir_Velebit_socdem
+				add_idea = FIU_Zadar_Mayor_Dinko_Suljak_soclib
+			}
+		}
+	}
+
+	option = { #AA
+		name = nufiupirate.23.c
+		ai_chance = {
+			base = 33
+		}
+		trigger = {
+			has_country_flag = FIU_allowed_AA
+		}
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.1
+		}
+		if = {
+			limit = { has_idea = FIU_Zadar_Mayor_Vladimir_Velebit_socdem }
+			swap_ideas = {
+				remove_idea = FIU_Zadar_Mayor_Vladimir_Velebit_socdem
+				add_idea = FIU_Zadar_Mayor_Luigi_Ziliotto_soccon
+			}
+		}
+	}
+}
+
+country_event = { #Raid success
+	id = nufiupirate.1000
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.1000"}
+	title = nufiupirate.1000.t
+	desc = nufiupirate.1000.d
+
+	picture = GFX_event_FIU_uskok_battle
+
+	is_triggered_only = yes
+
+	option = { #Excellent
+		name = nufiupirate.1000.a
+		add_command_power = 5
+	}
+}
+
+country_event = { #Raid failure
+	id = nufiupirate.2000
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.2000"}
+	title = nufiupirate.2000.t
+	desc = nufiupirate.2000.d
+
+	picture = GFX_event_FIU_pirate_ship_in_flame
+
+	is_triggered_only = yes
+
+	option = { #Damnit!
+		name = nufiupirate.2000.a
+		add_stability = -0.03
+		add_political_power = -30
+		add_command_power = -5
+		FIU_raise_risk_5 = yes
+	}
+}
+
+country_event = { #hidden raid check thing
+	id = nufiupirate.3000
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3000 FROM: [FROM.GetName]"}
+	title = nufiupirate.3000.t
+	desc = nufiupirate.3000.d
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	option = {
+		name = nufiupirate.3000.a
+		FIU_raid_effect = yes
+	}
+}
+
+country_event = { #hidden monthly decrease of piracy gains
+	id = nufiupirate.3001
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3001"}
+	title = nufiupirate.3001.t
+	desc = nufiupirate.3001.d
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	trigger = { has_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } }
+
+	option = {
+		name = nufiupirate.3001.a
+		add_to_variable = { FIU.piracy_gains_var = -0.01 }
+		set_temp_variable = { temp_clamp_min = FIU.pirate_level }
+		divide_temp_variable = { temp_clamp_min = 100 }
+		clamp_variable = {
+			var = FIU.piracy_gains_var
+			min = temp_clamp_min
+		}
+		country_event = {
+			id = nufiupirate.3001
+			days = 30
+		}
+	}
+}
+
+country_event = { #weekly econ check
+	id = nufiupirate.3002
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3002"}
+	title = nufiupirate.3002.t
+	desc = nufiupirate.3002.d
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	trigger = {
+		NOT = {
+			has_country_flag = FIU_cant_get_coffer_crisis
+			has_country_flag = FIU_coffer_crisis
+		}
+	}
+
+	option = {
+		name = nufiupirate.3002.a
+		FIU_calculate_money_effect = yes
+		country_event = {
+			id = nufiupirate.3002
+			days = 7
+		}
+	}
+}
+
+country_event = { #Economic Investment Event Chain
+	id = nufiupirate.3003
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3003"}
+	title = nufiupirate.3003.t
+	desc = nufiupirate.3003.d
+
+	picture = GFX_event_AUS_austrian_coins
+
+	is_triggered_only = yes
+
+	after = {
+		var:FIU_investment_state.owner = {
+			country_event = {
+				id = nufiupirate.3004
+				days = 1
+			}
+		}
+	}
+
+	option = { #Large
+		name = nufiupirate.3003.a
+		ai_chance = {
+			base = 33
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FIU_black_monday_modifier } }
+			set_temp_variable = { temp_add_bm = 0.025 }
+			FIU_add_bm_effect = yes
+		}
+		else = {
+			add_political_power = -30
+		}
+		set_country_flag = FIU_current_investment_is_large
+	}
+
+	option = { #Medium
+		name = nufiupirate.3003.b
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_current_investment_is_medium
+	}
+
+	option = { #Small
+		name = nufiupirate.3003.c
+		ai_chance = {
+			base = 33
+			modifier = {
+				var:FIU_investment_state.owner = { is_ally_with = ROOT }
+				factor = 0
+			}
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FIU_black_monday_modifier } }
+			set_temp_variable = { temp_add_bm = -0.01 }
+			FIU_add_bm_effect = yes
+		}
+		else = {
+			add_political_power = 10
+		}
+		set_country_flag = FIU_current_investment_is_small
+	}
+}
+
+country_event = { #Investment Offer From the [FIU.GetAdjective] Holdinggesellschaft
+	id = nufiupirate.3004
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3004"}
+	title = nufiupirate.3004.t
+	desc = nufiupirate.3004.d
+
+	is_triggered_only = yes
+
+	picture = GFX_event_FIU_coat_of_arms_thing
+
+	option = {
+		name = nufiupirate.3004.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				FROM = { has_country_flag = FIU_current_investment_is_small }
+				factor = 0.33
+			}
+		}
+		FROM = {
+			country_event = {
+				id = nufiupirate.3005
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = nufiupirate.3004.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				FROM = { is_ally_with = ROOT }
+				factor = 0.1
+			}
+			modifier = {
+				FROM = { has_country_flag = FIU_current_investment_is_large }
+				factor = 0
+			}
+		}
+		FROM = {
+			country_event = {
+				id = nufiupirate.3006
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #Investment Offer Accepted
+	id = nufiupirate.3005
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3005"}
+	title = nufiupirate.3005.t
+	desc = nufiupirate.3005.d
+
+	picture = GFX_event_FIU_fiume_street
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3005.a
+		add_political_power = 30
+		increase_ruling_party_popularity_by_2 = yes
+	}
+}
+
+country_event = { #Investment Offer Rejected
+	id = nufiupirate.3006
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3006"}
+	title = nufiupirate.3006.t
+	desc = nufiupirate.3006.d
+
+	picture = GFX_event_FIU_pirate_ship_in_flame
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3006.a
+		set_country_flag = FIU_current_investment_rejected
+		add_political_power = -15
+		decrease_ruling_party_popularity_by_2 = yes
+		set_temp_variable = { temp_add_bm = 0.05 }
+		FIU_add_bm_effect = yes
+	}
+}
+
+country_event = { #In the Hall of the Mountain King
+	id = nufiupirate.3007
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3007"}
+	title = nufiupirate.3007.t
+	desc = nufiupirate.3007.d
+
+	picture = GFX_event_FIU_saint_stephen_offering_his_crown
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3007.a
+		add_stability = -0.01
+		custom_override_tooltip = {
+			tooltip = FIU_we_get_booty_soon_tt
+			var:FIU_investment_state.owner = {
+				country_event = {
+					id = nufiupirate.3008
+					days = 10
+					random_days = 19
+				}
+			}
+		}
+		effect_tooltip = {
+			event_target:FIU_investment_state = {
+				FIU_add_one_of_every_resource_state_has_to_dynamic_mod = yes
+				add_dynamic_modifier = {
+					modifier = FIU_state_just_got_frauded_modifier
+					days = 90
+				}
+			}
+		}
+	}
+}
+
+country_event = { #Foreign Traders Flock to [FIU_investment_state.GetName]
+	id = nufiupirate.3008
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3008"}
+	title = nufiupirate.3008.t
+	desc = nufiupirate.3008.d
+
+	picture = GFX_event_FIU_trade_fleet
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3008.a
+		add_stability = -0.01
+		custom_override_tooltip = {
+			tooltip = FIU_add_inverse_of_just_got_frauded_idea_tt
+			event_target:FIU_investment_state = {
+				FIU_add_one_of_every_resource_state_has_to_dynamic_mod = yes
+				add_dynamic_modifier = {
+					modifier = FIU_state_just_got_frauded_modifier
+					days = 90
+				}
+			}
+		}
+	}
+}
+
+country_event = { #Fiume requests loan
+	id = nufiupirate.3009
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3009"}
+	title = nufiupirate.3009.t
+	desc = nufiupirate.3009.d
+
+	picture = GFX_event_FIU_trade_fleet
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3009.a
+		ai_chance = {
+			base = 95
+		}
+		set_country_flag = gave_FIU_a_loan
+		FROM = {
+			country_event = {
+				id = nufiupirate.3010
+				hours = 2
+			}
+		}
+		add_one_random_civilian_factory = yes
+		meta_effect = {
+			text = {
+				FIU = {
+					add_timed_idea = {
+						idea = FIU_[TAG]_loan_idea
+						days = 240
+					}
+				}
+			}
+			TAG = "[ROOT.GetTag]"
+		}
+		if = {
+			limit = { tag = GER }
+			add_to_variable = {
+				var = GER_mitteleuropa_investment_count
+				value = 1
+				tooltip = increase_investment_var_tt
+			}
+		}
+		else_if = {
+			limit = {
+				AUS_is_constituent = yes
+				is_ally_with = FIU
+			}
+			ROOT_subtract_three_collapse = yes
+		}
+	}
+
+	option = {
+		name = nufiupirate.3009.b
+		ai_chance = {
+			base = 5
+			modifier = {
+				FROM = { is_ally_with = ROOT }
+				factor = 0
+			}
+		}
+		set_country_flag = refused_FIU_loan
+		FROM = {
+			country_event = {
+				id = nufiupirate.3011
+				hours = 2
+			}
+		}
+	}
+}
+
+country_event = { #FROM gives loan
+	id = nufiupirate.3010
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3010"}
+	title = nufiupirate.3010.t
+	desc = nufiupirate.3010.d
+
+	picture = GFX_event_FIU_trade_fleet
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3010.a
+		increase_ruling_party_popularity_by_3 = yes
+		add_stability = 0.05
+		add_political_power = 20
+		set_temp_variable = { temp_add_bm = -0.05 }
+		FIU_add_bm_effect = yes
+		add_one_random_civilian_factory = yes
+	}
+}
+
+country_event = { #FROM refuses to give loan
+	id = nufiupirate.3011
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3011"}
+	title = nufiupirate.3011.t
+	desc = nufiupirate.3011.d
+
+	picture = GFX_event_FIU_trade_fleet
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiupirate.3011.a
+		add_stability = -0.05
+	}
+}
+
+country_event = { #Cleaning up the Uskokenflotte?
+	id = nufiupirate.3012
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiupirate.3012"}
+	title = nufiupirate.3012.t
+	desc = nufiupirate.3012.d
+
+	picture = GFX_event_FIU_trade_fleet
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #yeah
+		name = nufiupirate.3012.a
+		ai_chance = {
+			base = 50
+		}
+		add_stability = 0.05
+		FIU_clean_the_uskokenflotte_effect = yes
+	}
+
+	option = { #don't change it
+		name = nufiupirate.3012.b
+		ai_chance = {
+			base = 50
+		}
+		add_stability = -0.05
+	}
+}
+
+country_event = { #History of the Dual Guard of Fiume-Zadar
+	id = nufiulore.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiulore.1"}
+	title = nufiulore.1.t
+	desc = nufiulore.1.d
+
+	picture = GFX_event_FIU_Adria_Palace
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Megoszthatatlanul és elválaszthatatlanul.
+		name = nufiulore.1.a
+		hidden_effect = {
+			country_event = {
+				id = nufiulore.2
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #The [FIUGetFleetName]
+	id = nufiulore.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiulore.2"}
+	title = nufiulore.2.t
+	desc = nufiulore.2.d
+
+	picture = GFX_event_FIU_Uskoken_War
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #A kormányzóért!
+		name = nufiulore.2.a
+	}
+}
+
+country_event = { #Remove recent plunder
+	id = nufiu.0
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.0 FIU.FIU_recent_plunders: [?FIU.FIU_recent_plunders]"}
+	title = nufiu.0.t
+	desc = nufiu.0.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	hidden = yes
+
+	option = { #
+		name = nufiu.0.a
+		if = {
+			limit = { NOT = { has_country_flag = FIU_ongoing_raid } }
+			FIU_remove_one_recent_plunder = yes
+		}
+		country_event = {
+			id = nufiu.0
+			days = 30
+		}
+	}
+}
+
+country_event = { #Introduction
+	id = nufiu.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.1"}
+	title = nufiu.1.t
+	desc = nufiu.1.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #
+		name = nufiu.1.a
+		hidden_effect = {
+			if = {
+				limit = { is_any_meme_mode_flag_on = yes }
+				country_event = {
+					id = nufiudebug.1
+					days = 90
+					random = 3000
+				}
+			}
+			country_event = {
+				id = nufiulore.1
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #Black Monday strikes Fiume-Zadar!
+	id = nufiu.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.2"}
+	title = nufiu.2.t
+	desc = nufiu.2.d
+
+	picture = GFX_event_FIU_hotel_europa
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #And we were just starting to lean off the skull...
+		name = nufiu.2.a
+		add_stability = -0.2
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = -0.12
+		}
+		set_variable = { FIU.black_monday_var = 1 }
+		add_dynamic_modifier = { modifier = FIU_black_monday_modifier }
+		complete_national_focus = FIU_crash_at_vienna
+		activate_mission = FIU_fix_black_monday
+		custom_override_tooltip = {
+			tooltip = FIU_dow_jones_now_enabled_tt
+			set_country_flag = FIU_dow_jones_enabled
+			set_country_flag = FIU_is_a_smart_fella
+			if = {
+				limit = { is_ai = yes }
+				set_country_flag = FIU_is_a_fart_smella
+			}
+		}
+		hidden_effect = {
+			set_country_flag = FIU_black_monday_flag
+			country_event = nufiupirate.3002
+			country_event = {
+				id = nufiu.3
+				days = 7
+				random_hours = 120
+			}
+			country_event = {
+				id = nufiuflavor.2
+				days = 7
+				random_hours = 240
+			}
+			country_event = {
+				id = nufiuflavor.7
+				days = 14
+				random_hours = 72
+			}
+			country_event = {
+				id = nufiupirate.8
+				days = 9
+				random_hours = 72
+			}
+		}
+	}
+}
+
+country_event = { #Zanella Calls for Closer Ties with Italian Markets
+	id = nufiu.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.3"}
+	title = nufiu.3.t
+	desc = nufiu.3.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Little does he know...
+		name = nufiu.3.a
+		add_political_power = -5
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.02
+		}
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = 0.02
+		}
+	}
+}
+
+country_event = { #Bacci and Zanella, Foes or Friends? #Fires before the Ausgleich event
+	id = nufiu.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.4"}
+	title = nufiu.4.t
+	desc = nufiu.4.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Not good?
+		name = nufiu.4.a
+		add_stability = -0.05
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.02
+		}
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.02
+		}
+	}
+}
+
+country_event = { #The Ausgleich Looms
+	id = nufiu.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.5"}
+	title = nufiu.5.t
+	desc = nufiu.5.d
+
+	picture = GFX_event_AUS_Ausgleich_Poster
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #What does this mean for us?
+		name = nufiu.5.a
+		add_political_power = 25
+		add_stability = -0.05
+		set_temp_variable = { temp_add_bm = -0.01 }
+		FIU_add_bm_effect = yes
+	}
+}
+
+country_event = { #Crisis in the Coffers
+	id = nufiu.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.6"}
+	title = nufiu.6.t
+	desc = nufiu.6.d
+
+	picture = GFX_event_FIU_Uskoken_War
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = FIU_cant_get_coffer_crisis }
+	}
+
+	fire_only_once = yes
+
+	option = { #Desperate times call for desperate measures...
+		name = nufiu.6.a
+		hidden_effect = {
+			set_politics = {
+				ruling_party = paternal_autocrat
+				name = FIU_horthy_party
+				long_name = FIU_horthy_party_long
+			}
+			remove_ideas_with_trait = head_of_government
+			add_ideas = FIU_Karolyi_Gyula_hog_pau
+			FIU_remove_zadar_mayor_effect = yes
+			add_ideas = FIU_Zadar_Mayor_Purgly_Emil_pataut
+			set_country_flag = FIU_loyalists_stay
+			set_variable = { FIU.black_monday_var = 0 }
+			set_variable = { FIU.GUI_Background_Frame = 1 }
+		}
+		effect_tooltip = {
+			set_politics = {
+				ruling_party = paternal_autocrat
+			}
+		}
+		custom_effect_tooltip = FIU_further_pirating_minigame
+		complete_national_focus = FIU_crisis_in_the_coffers
+		set_country_flag = FIU_coffer_crisis
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FIU_black_monday_modifier } }
+			remove_dynamic_modifier = { modifier = FIU_black_monday_modifier }
+		}
+		add_ideas = FIU_crisis_in_the_coffers_idea
+	}
+}
+
+country_event = { #Arriving at the Ausgleich
+	id = nufiu.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.7"}
+	title = nufiu.7.t
+	desc = nufiu.7.d
+
+	picture = GFX_event_AUS_Ausgleich_Poster
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #What of Trieste?
+		name = nufiu.7.a
+	}
+}
+
+country_event = { #A Hungarian Revolution
+	id = nufiu.8
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.8"}
+	title = nufiu.8.t
+	desc = nufiu.8.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #What does this mean for us?
+		name = nufiu.8.a
+	}
+}
+
+country_event = { #Irredentists Wreaking Havoc
+	id = nufiu.9
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.9"}
+	title = nufiu.9.t
+	desc = nufiu.9.d
+
+	picture = GFX_report_event_SRI_green_flag
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #To think they're only a few thousand in number... such a minority.
+		name = nufiu.9.a
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = { #Revolutionaries Seize Zadar
+	id = nufiu.10
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.10"}
+	title = nufiu.10.t
+	desc = nufiu.10.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #The ports have turned red.
+		name = nufiu.10.a
+	}
+}
+
+country_event = { #Unrest Amongst the Guard
+	id = nufiu.11
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiu.11"}
+	title = nufiu.11.t
+	desc = nufiu.11.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Just great.
+		name = nufiu.11.a
+		add_war_support = -0.1
+		army_experience = -30
+	}
+}
+
+country_event = { #Tale of the Jolly Roger Fleet
+	id = nufiuflavor.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
+	title = nufiuflavor.1.t
+	desc = nufiuflavor.1.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Yarr-harr fiddle de dee...
+		name = nufiuflavor.1.a
+	}
+}
+
+country_event = { #City of the Evening (After Black Monday, prostitution and drugs that sort of thing)
+	id = nufiuflavor.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.2"}
+	title = nufiuflavor.2.t
+	desc = nufiuflavor.2.d
+
+	picture = GFX_event_FIU_Trsat_Castle_At_Night
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Such is the fate of a prosperous, desired, and down-trodden city.
+		name = nufiuflavor.2.a
+		add_political_power = -10
+		add_stability = -0.02
+	}
+}
+
+country_event = { #City of the Night (After pirates, prostitution and drugs that sort of thing)
+	id = nufiuflavor.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.3"}
+	title = nufiuflavor.3.t
+	desc = nufiuflavor.3.d
+
+	picture = GFX_FIU_primavera
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Such is the fate of a prosperous, desired, and down-trodden city.
+		name = nufiuflavor.3.a
+		add_political_power = 25
+		increase_ruling_party_popularity_by_5 = yes
+	}
+}
+
+country_event = { #MAS-15 (boat that sunk SMS Szent Istvan) Captured
+	id = nufiuflavor.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.4"}
+	title = nufiuflavor.4.t
+	desc = {
+        text = nufiuflavor.4.d.a #Not Italian or Revolutionary
+        trigger = {
+			NOT = {
+				has_socialist_government = yes
+				has_country_flag = FIU_irredentist_party
+				has_country_flag = FIU_dalmatianist_party
+			}
+        }
+    }
+	desc = {
+        text = nufiuflavor.4.d.b #Italian, revolutionary
+        trigger = {
+			OR = {
+				has_socialist_government = yes
+				has_country_flag = FIU_irredentist_party
+				has_country_flag = FIU_dalmatianist_party
+			}
+        }
+    }
+	picture = GFX_FIU_MAS15
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Hurrah!
+		name = nufiuflavor.4.a
+		add_war_support = 0.05
+		navy_experience = 25
+		increase_ruling_party_popularity_by_5 = yes
+	}
+}
+
+country_event = { #The First Fiumanka Regatta (Dalmatianists do it as a race up the Dalmatian coast & back)
+	id = nufiuflavor.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.5"}
+	title = nufiuflavor.5.t
+	desc = nufiuflavor.5.d
+
+	picture = GFX_FIU_MAS15
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Hurrah!
+		name = nufiuflavor.5.a
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.02
+		}
+		navy_experience = 3
+	}
+}
+
+country_event = { #Death of Alfred Krauss
+	id = nufiuflavor.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.6"}
+	title = nufiuflavor.6.t
+	desc = nufiuflavor.6.d
+	picture = GFX_FIU_MAS15
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #Ah, his quiet retirement has ended
+		name = nufiuflavor.6.a
+		every_unit_leader = { limit = { has_id = 223202 } set_nationality = NSW }
+	}
+}
+
+country_event = { #Jekelfalussy Breaks with Horthy!
+	id = nufiuflavor.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.7"}
+	title = nufiuflavor.7.t
+	desc = nufiuflavor.7.d
+
+	picture = GFX_event_FIU_Jekelfalussy_Portrait
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #The ship is sinking.
+		name = nufiuflavor.7.a
+		add_political_power = -40
+		set_temp_variable = { temp_add_bm = 0.075 }
+		FIU_add_bm_effect = yes
+		if = {
+			limit = { is_in_coalition_with_authoritarian_democrat = yes }
+			remove_authdem_from_coalition = yes
+		}
+		if = {
+			limit = { is_in_coalition_with_market_liberal = yes }
+			remove_marlib_from_coalition = yes
+		}
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = 0.1
+		}
+		add_popularity = {
+			ideology = market_liberal
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = { #The Horthyist Coup
+	id = nufiuflavor.8
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.8"}
+	title = nufiuflavor.8.t
+	desc = nufiuflavor.8.d
+
+	picture = GFX_event_FIU_three_horthyists_enter_a_room
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Horthy's vision shall march unopposed
+		name = nufiuflavor.8.a
+		add_political_power = 30
+		remove_ideas_with_trait = head_of_government
+		add_ideas = FIU_Karolyi_Gyula_hog_pau
+		FIU_remove_zadar_mayor_effect = yes
+		add_ideas = FIU_Zadar_Mayor_Purgly_Emil_pataut
+		set_country_flag = FIU_loyalists_stay
+		complete_national_focus = FIU_age_of_new_stability
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = -0.05
+		}
+		hidden_effect = {
+			news_event = {
+				id = fiunews.9
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #ANI elected in Italy
+	id = nufiuflavor.9
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.9"}
+	title = nufiuflavor.9.t
+	desc = nufiuflavor.9.d
+
+	picture = GFX_report_event_ITA_unitary_republic
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #
+		name = nufiuflavor.9.a
+		FIU_coup_raise = yes
+		add_stability = -0.05
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.08
+		}
+	}
+}
+
+country_event = { #Austria helps us
+	id = nufiuflavor.10
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.10"}
+	title = nufiuflavor.10.t
+	desc = nufiuflavor.10.d
+
+	picture = GFX_event_AUS_legislature
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Great
+		name = nufiuflavor.10.a
+		add_stability = 0.05
+		add_political_power = 40
+		if = {
+			limit = { has_country_flag = FIU_coffer_crisis }
+			FIU_lower_risk_10 = yes
+		}
+		if = {
+			limit = { FIU_has_any_black_monday_idea = yes }
+			set_temp_variable = { temp_add_bm = -0.1 }
+			FIU_add_bm_effect = yes
+		}
+	}
+}
+
+country_event = { #Jekelfalussy's Fiume
+	id = nufiuflavor.11
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.11"}
+	title = nufiuflavor.11.t
+	desc = nufiuflavor.11.d
+
+	picture = GFX_event_FIU_Jekelfalussy_Portrait
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #cool
+		name = nufiuflavor.11.a
+		add_stability = 0.02
+		add_political_power = 20
+		complete_national_focus = FIU_a_return_to_form
+	}
+}
+
+country_event = { #Bacci's Fiume
+	id = nufiuflavor.12
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.12"}
+	title = nufiuflavor.12.t
+	desc = nufiuflavor.12.d
+
+	picture = GFX_event_FIU_fiume_italy_yuri
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #cool
+		name = nufiuflavor.12.a
+		add_political_power = 30
+		add_stability = -0.05
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+		complete_national_focus = FIU_forced_overturn
+	}
+}
+
+country_event = { #Zanella's Fiume
+	id = nufiuflavor.13
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.13"}
+	title = nufiuflavor.13.t
+	desc = nufiuflavor.13.d
+
+	picture = GFX_event_FIU_AA_logo
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #cool
+		name = nufiuflavor.13.a
+		add_political_power = 15
+		add_popularity = {
+			ideology = social_conservative
+			popularity = 0.08
+		}
+		complete_national_focus = FIU_a_fair_win
+	}
+}
+
+country_event = { #Launch of the SMS Horthy
+	id = nufiuflavor.14
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.14"}
+	title = nufiuflavor.14.t
+	desc = nufiuflavor.14.d
+
+	picture = GFX_event_FIU_horthy_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Hail to the Grand Admiral!
+		name = nufiuflavor.14.a
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 15
+		create_equipment_variant = {
+		    name = "Horthy Class"								
+		    type = ship_hull_carrier_2
+		    role_icon_index = 1
+			name_group = AUS_HH_Theme
+		    modules = {
+		        fixed_ship_deck_slot_1 = ship_deck_space
+				fixed_ship_deck_slot_2 = ship_armor_carrier_deck
+				fixed_ship_anti_air_slot = ship_anti_air_3
+				fixed_ship_engine_slot = carrier_ship_engine_3
+				fixed_ship_secondaries_slot = ship_secondaries_2
+				front_1_custom_slot = ship_deck_space
+		    }
+		}
+		add_equipment_production = {
+		    equipment = {
+		        type = ship_hull_carrier_2
+				version_name = "Horthy Class"
+		    }
+			name = "SMS Horthy"
+		    requested_factories = 5
+		    progress = 0.6
+			efficiency = 0.25
+		    amount = 1
+		}
+	}
+
+	option = { #Oversee the construction, we must make sure it is laid down with the cutting-edge technology!
+		name = nufiuflavor.14.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 15
+		create_equipment_variant = {
+		    name = "Horthy Class"								
+		    type = ship_hull_carrier_2
+		    role_icon_index = 1
+			name_group = AUS_HH_Theme
+		    modules = {
+		        fixed_ship_deck_slot_1 = ship_deck_space
+				fixed_ship_deck_slot_2 = ship_armor_carrier_deck
+				fixed_ship_anti_air_slot = ship_anti_air_3
+				fixed_ship_engine_slot = carrier_ship_engine_3
+				fixed_ship_secondaries_slot = ship_secondaries_2
+				front_1_custom_slot = ship_deck_space
+		    }
+		}
+		add_equipment_production = {
+		    equipment = {
+		        type = ship_hull_carrier_2
+				version_name = "Horthy Class"
+		    }
+			name = "SMS Horthy"
+		    requested_factories = 5
+		    progress = 0.3
+			efficiency = 0.5
+		    amount = 1
+		}
+		add_equipment_bonus = {
+			bonus = {
+				ship_hull_carrier_2 = {
+					build_cost_ic = -0.15
+					reliability = 0.1
+					instant = yes
+				}
+			}
+		}
+	}
+}
+
+country_event = { #Pola Strike
+	id = nufiuflavor.15
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.15"}
+	title = nufiuflavor.15.t
+	desc = nufiuflavor.15.d
+
+	picture = GFX_event_AUS_pola_navy
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #fuck
+		name = nufiuflavor.15.a
+		add_stability = -0.1
+		set_temp_variable = { temp_add_bm = 0.1 }
+		FIU_add_bm_effect = yes
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.03
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.03
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = { #Launch of the NSM Paolo Thaon
+	id = nufiuflavor.16
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.16"}
+	title = nufiuflavor.16.t
+	desc = nufiuflavor.16.d
+
+	picture = GFX_event_FIU_di_revel_portrait_color
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Hail to the Grand Admiral!
+		name = nufiuflavor.16.a
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 15
+		create_equipment_variant = {
+		    name = "Paolo Thaon Class"								
+		    type = ship_hull_cruiser_2
+		    role_icon_index = 1
+			name_group = AUS_HH_Theme
+		    modules = {
+		        fixed_ship_battery_slot = ship_light_medium_battery_2
+				fixed_ship_anti_air_slot = ship_anti_air_2
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = cruiser_ship_engine_2
+				fixed_ship_secondaries_slot = empty
+				fixed_ship_armor_slot = ship_armor_cruiser_2
+				mid_1_custom_slot = ship_light_medium_battery_2
+				mid_2_custom_slot = empty
+				rear_1_custom_slot = ship_airplane_launcher_2
+		    }
+		}
+		add_equipment_production = {
+		    equipment = {
+		        type = ship_hull_cruiser_2
+				version_name = "Paolo Thaon Class"
+		    }
+			name = "NSM Paolo Thaon Horthy"
+		    requested_factories = 5
+		    progress = 0.6
+			efficiency = 0.25
+		    amount = 1
+		}
+	}
+
+	option = { #Oversee the construction, we must make sure it is laid down with the cutting-edge technology!
+		name = nufiuflavor.16.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 15
+		create_equipment_variant = {
+		    name = "Paolo Thaon Class"								
+		    type = ship_hull_cruiser_2
+		    role_icon_index = 1
+			name_group = AUS_HH_Theme
+		    modules = {
+		        fixed_ship_battery_slot = ship_light_medium_battery_2
+				fixed_ship_anti_air_slot = ship_anti_air_2
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = cruiser_ship_engine_2
+				fixed_ship_secondaries_slot = empty
+				fixed_ship_armor_slot = ship_armor_cruiser_2
+				mid_1_custom_slot = ship_light_medium_battery_2
+				mid_2_custom_slot = empty
+				rear_1_custom_slot = ship_airplane_launcher_2
+		    }
+		}
+		add_equipment_production = {
+		    equipment = {
+		        type = ship_hull_cruiser_2
+				version_name = "Paolo Thaon Class"
+		    }
+			name = "NSM Paolo Thaon"
+		    requested_factories = 5
+		    progress = 0.3
+			efficiency = 0.5
+		    amount = 1
+		}
+		add_equipment_bonus = {
+			bonus = {
+				ship_hull_cruiser_2 = {
+					build_cost_ic = -0.15
+					reliability = 0.1
+					instant = yes
+				}
+			}
+		}
+	}
+}
+
+country_event = { #The French Connection
+	id = nufiuflavor.17
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.17"}
+	title = nufiuflavor.17.t
+	desc = nufiuflavor.17.d
+
+	picture = GFX_event_FIU_french_connection
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #
+		name = nufiuflavor.17.a
+		FIU_increase_fraud = yes
+		set_global_flag = french_connection_exists
+		add_ideas = FIU_french_connection_idea
+		every_state = {
+			limit = {
+				OR = {
+					state = 1
+					state = 21
+					state = 184
+					state = 342
+					state = 358
+					state = 359
+					state = 395
+					state = 930
+					state = 932
+					state = 1206
+				}
+				owner = {
+					OR = {
+						is_ai = yes
+						tag = FRA
+						tag = NFA
+						tag = FIU
+						tag = TUR
+					}
+				}
+			}
+			add_dynamic_modifier = { modifier = FIU_french_connection_modifier }
+		}
+	}
+}
+
+country_event = { #Unternehmen Charlamage
+	id = nufiuflavor.18
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.18"}
+	title = nufiuflavor.18.t
+	desc = nufiuflavor.18.d
+
+	picture = GFX_report_event_NFA_event_AFFlavorMarianne
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Syndicalism has made enemies in the criminal underworld.
+		name = nufiuflavor.18.a
+		FIU_increase_fraud = yes
+		add_opinion_modifier = { target = NFA modifier = KR_friendly }
+		reverse_add_opinion_modifier = { target = NFA modifier = KR_friendly }
+		every_country = {
+			limit = {
+				OR = {
+					tag = FIU
+					tag = NFA
+				}
+			}
+			add_ideas = FIU_mass_genocide_against_the_communard_world
+		}
+		if = {
+			limit = { FIU = { is_ai = no } }
+			every_state = {
+				limit = {
+					OR = {
+						state = 21
+						state = 763
+					}
+				}
+				add_dynamic_modifier = { modifier = FIU_fucking_up_france_modifier }
+			}
+		}
+	}
+}
+
+country_event = { #Calling on Count Carandini
+	id = nufiuflavor.19
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.19"}
+	title = nufiuflavor.19.t
+	desc = nufiuflavor.19.d
+
+	picture = GFX_event_FIU_Carandini_coat_of_arms
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Admiral to Count, Count to action.
+		name = nufiuflavor.19.a
+		add_ideas = FIU_were_killing_the_ANI
+		ITA = {
+			add_stability = -0.1
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.1
+			}
+		}
+	}
+}
+
+country_event = { #The Pirate Capitalist
+	id = nufiuflavor.20
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.20"}
+	title = nufiuflavor.20.t
+	desc = nufiuflavor.20.d
+
+	picture = GFX_event_FIU_Juan_March
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Returning a favor for something more?
+		name = nufiuflavor.20.a
+		FIU_increase_fraud = yes
+		add_ideas = FIU_juan_march_maxxing
+	}
+}
+
+country_event = { #Rise of le Milieu
+	id = nufiuflavor.21
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.21"}
+	title = nufiuflavor.21.t
+	desc = nufiuflavor.21.d
+
+	picture = GFX_event_FIU_le_milieu_thing
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Actibus immensis urbs fulget massiliensis - in art and crime.
+		name = nufiuflavor.21.a
+		FIU_increase_fraud = yes
+		if = {
+			limit = { FIU = { is_ai = no } }
+			every_state = {
+				limit = {
+					OR = {
+						state = 20
+						state = 21
+						state = 22
+						state = 32
+						state = 763
+						state = 782
+					}
+				}
+				add_dynamic_modifier = { modifier = FIU_fucking_up_france_milieu_style }
+			}
+		}
+	}
+}
+
+country_event = { #London's Own Italian Mafia
+	id = nufiuflavor.22
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.22"}
+	title = nufiuflavor.22.t
+	desc = nufiuflavor.22.d
+
+	picture = GFX_event_FIU_Griffin_London
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #From an Italian port to an Italian sanctuary.
+		name = nufiuflavor.22.a
+		FIU_increase_fraud = yes
+		every_state = {
+			limit = {
+				OR = {
+					state = 126
+				}
+			}
+			add_dynamic_modifier = { modifier = FIU_Sabini_Gang }
+		}
+		add_ideas = FIU_never_go_to_london_worst_mistake_of_my_life
+	}
+}
+
+country_event = { #Ossoinack's Fiume
+	id = nufiuflavor.23
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiuflavor.23"}
+	title = nufiuflavor.23.t
+	desc = nufiuflavor.23.d
+
+	picture = GFX_event_FIU_ossoinack_boat_poster_thing
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #cool
+		name = nufiuflavor.23.a
+		add_stability = 0.05
+		add_offsite_building = {
+			type = industrial_complex
+			level = 2
+		}
+		complete_national_focus = FIU_a_return_to_form
+	}
+}
+
+country_event = { #Collapse - Dalmatia Emptied
+	id = nufiufor.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.1"}
+	title = nufiufor.1.t
+	desc = nufiufor.1.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #Demand Dalmatia
+		name = nufiufor.1.a
+		CRO = {
+			country_event = {
+				id = nufiufor.2
+				days = 8
+				random = 72
+			}
+		}
+	}
+	
+	option = { #This may empower the Dalmatianists too much
+		name = nufiufor.1.b
+		add_political_power = 60
+	}
+}
+
+country_event = { #CRO - Fiume Demands Dalmatia
+	id = nufiufor.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.2"}
+	title = nufiufor.2.t
+	desc = nufiufor.2.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #We don't have a choice
+		name = nufiufor.2.a
+		FIU = {
+			transfer_state = 103
+			transfer_state = 163
+			transfer_state = 1098
+		}
+	}
+	
+	option = { #We do have a choice - say no
+		name = nufiufor.2.b
+		custom_effect_tooltip = CRO_dalmatia_subject_tt
+	}
+	
+}
+
+country_event = { #Hungary Demands Restoration of Order
+	id = nufiufor.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.3"}
+	title = nufiufor.3.t
+	desc = nufiufor.3.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #We accept
+		name = nufiufor.3.a
+		add_stability = 0.1
+		get_current_government_type = yes
+		HUN = {
+			puppet = FIU
+			country_event = {
+				id = nufiufor.4
+				days = 1
+				random = 72
+			}
+		}
+		restore_previous_government_type = yes
+	}
+	
+	option = { #We're free now - no!
+		name = nufiufor.3.b
+		add_war_support = 0.1
+		HUN = {
+			country_event = {
+				id = nufiufor.5
+				days = 1
+				random = 72
+			}
+		}
+	}
+	
+}
+
+country_event = { #Restoration of Order in the Dual Cities
+	id = nufiufor.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.4"}
+	title = nufiufor.4.t
+	desc = nufiufor.4.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #We accept
+		name = nufiufor.4.a
+		add_stability = 0.1
+		get_current_government_type = yes
+		HUN = {
+			puppet = FIU
+		}
+		restore_previous_government_type = yes
+	}
+	
+	option = { #We're free now - no!
+		name = nufiufor.4.b
+		add_war_support = 0.1
+	}
+	
+}
+
+country_event = { #HUN - Fiume Denies
+	id = nufiufor.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.5"}
+	title = nufiufor.5.t
+	desc = nufiufor.5.d
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { #A shame
+		name = nufiufor.5.a
+		add_political_power = -20
+	}
+	
+	option = { #Attack!
+		name = nufiufor.5.b
+		trigger = {
+			OR = {
+				is_neighbor_of = FIU
+				any_allied_country = {
+					is_neighbor_of = FIU
+				}
+				any_subject_country = {
+					is_neighbor_of = FIU
+				}
+			}
+			NOT = {
+				is_in_faction_with = FIU
+			}
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FIU
+		}
+	}
+}
+
+country_event = { #HUN/AUS - Fiume moves to declare the free state
+	id = nufiufor.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.6"}
+	title = nufiufor.6.t
+	desc = nufiufor.6.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #No
+		name = nufiufor.6.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				FIU = { is_ai = no }
+				factor = 0
+			}
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.8
+				days = 1
+			}
+		}
+	}
+	
+	option = { #Sure
+		name = nufiufor.6.b
+		ai_chance = {
+			base = 50
+		}
+		if = {
+			limit = {
+				has_global_flag = AUS_annexed_fiume
+				is_ally_with = AUS
+			}
+			AUS = {
+				country_event = {
+					id = nufiufor.18
+					days = 1
+				}
+			}
+		}
+		else = {
+			FROM = {
+				country_event = {
+					id = nufiufor.7
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+country_event = { #FIU - FROM agrees to free state
+	id = nufiufor.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.7"}
+	title = nufiufor.7.t
+	desc = nufiufor.7.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #yay
+		name = nufiufor.7.a
+		set_cosmetic_tag = FIU_free_state
+		if = {
+			limit = { is_subject = yes }
+			OVERLORD = { end_puppet = ROOT }
+		}
+		complete_national_focus = FIU_a_free_state
+	}
+}
+
+country_event = { #FIU - FROM rejects the free state
+	id = nufiufor.8
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.8"}
+	title = nufiufor.8.t
+	desc = nufiufor.8.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #fuck
+		name = nufiufor.8.a
+		FIU_coup_raise = yes
+		set_country_flag = FIU_free_state_denied
+		uncomplete_national_focus = {
+			focus = FIU_a_free_state
+		}
+	}
+}
+
+country_event = { #HUN/AUS - Zanella meets with joseph august
+	id = nufiufor.9
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.9"}
+	title = nufiufor.9.t
+	desc = nufiufor.9.d
+
+	picture = GFX_event_FIU_joseph_august
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #No
+		name = nufiufor.9.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				FIU = { is_ai = no }
+				factor = 0.5
+			}
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.11
+				days = 1
+			}
+		}
+	}
+	
+	option = { #Sure
+		name = nufiufor.9.b
+		ai_chance = {
+			base = 50
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.10
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #FIU - Joseph August agrees to give autonomy
+	id = nufiufor.10
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.10"}
+	title = nufiufor.10.t
+	desc = nufiufor.10.d
+
+	picture = GFX_event_FIU_joseph_august
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #yay
+		name = nufiufor.10.a
+		if = {
+			limit = { is_subject = yes }
+			OVERLORD = { end_puppet = ROOT }
+		}
+		complete_national_focus = FIU_agreement_with_joseph_august
+	}
+}
+
+country_event = { #FIU - Joseph August refuses to give autonomy
+	id = nufiufor.11
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.11"}
+	title = nufiufor.11.t
+	desc = nufiufor.11.d
+
+	picture = GFX_event_FIU_joseph_august
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #damn
+		name = nufiufor.11.a
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = -50
+	}
+
+	option = { #why are we even loyal anyway?
+		name = nufiufor.11.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 50
+		add_stability = -0.1
+		if = {
+			limit = { has_country_flag = FIU_loyalist_dalmatians }
+			clr_country_flag = FIU_loyalist_dalmatians
+		}
+		uncomplete_national_focus = {
+			focus = FIU_agreement_with_joseph_august
+		}
+	}
+}
+
+country_event = { #FIU wants to join our faction
+	id = nufiufor.12
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.12"}
+	title = nufiufor.12.t
+	desc = nufiufor.12.d
+
+	picture = GFX_event_FIU_coat_of_arms_thing
+
+	is_triggered_only = yes
+
+	option = { #sure
+		name = nufiufor.12.a
+		ai_chance = {
+			base = 100
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.13
+				days = 1
+			}
+		}
+		effect_tooltip = {
+			add_to_faction = FIU
+		}
+	}
+
+	option = { #no
+		name = nufiufor.12.b
+		ai_chance = {
+			base = 0
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.14
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #FROM allows us into faction
+	id = nufiufor.13
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.13"}
+	title = nufiufor.13.t
+	desc = nufiufor.13.d
+
+	picture = GFX_event_FIU_coat_of_arms_thing
+
+	is_triggered_only = yes
+
+	option = { #yay
+		name = nufiufor.13.a
+		FROM = {
+			add_to_faction = ROOT
+			hidden_effect = {
+				if = {
+					limit = { tag = AUS }
+					ROOT = {
+						country_event = {
+							id = bdeausint.20
+							days = 1
+							random_hours = 48
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = { #FROM doesn't let us into faction
+	id = nufiufor.14
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.14"}
+	title = nufiufor.14.t
+	desc = nufiufor.14.d
+
+	picture = GFX_event_FIU_coat_of_arms_thing
+
+	is_triggered_only = yes
+
+	option = { #damn
+		name = nufiufor.14.a
+	}
+}
+
+country_event = { #FROM asks for the Littoral
+	id = nufiufor.15
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.15"}
+	title = nufiufor.15.t
+	desc = nufiufor.15.d
+
+	picture = GFX_event_FIU_austrian_littoral_map
+
+	is_triggered_only = yes
+
+	option = { #sure
+		name = nufiufor.15.a
+		ai_chance = {
+			base = 20
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 736
+					state = 1100
+					state = 1105
+					state = 1144
+				}
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			add_core_of = FROM
+			transfer_state_to = FROM
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.16
+				days = 1
+			}
+		}
+	}
+
+	option = { #no
+		name = nufiufor.15.b
+		ai_chance = {
+			base = 80
+			modifier = {
+				ROOT = {
+					tag = AUS
+					has_global_flag = AUS_federalized
+				}
+				factor = 0.5
+			}
+			modifier = {
+				FIU = { is_ai = no }
+				factor = 0
+			}
+		}
+		FROM = {
+			country_event = {
+				id = nufiufor.17
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #FROM lets us have the Littoral
+	id = nufiufor.16
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.16"}
+	title = nufiufor.16.t
+	desc = nufiufor.16.d
+
+	picture = GFX_event_FIU_austrian_littoral_map
+
+	is_triggered_only = yes
+
+	option = { #yay
+		name = nufiufor.16.a
+		add_political_power = 100
+		set_cosmetic_tag = FIU_austrian_littoral
+	}
+}
+
+country_event = { #FROM doesn't let us have the Littoral
+	id = nufiufor.17
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.17"}
+	title = nufiufor.17.t
+	desc = nufiufor.17.d
+
+	picture = GFX_event_FIU_austrian_littoral_map
+
+	is_triggered_only = yes
+
+	option = { #damn
+		name = nufiufor.17.a
+	}
+}
+
+country_event = { #The Fate of the 'Free State'
+	id = nufiufor.18
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.18"}
+	title = nufiufor.18.t
+	desc = nufiufor.18.d
+
+	picture = GFX_event_FIU_coat_of_arms_thing
+
+	is_triggered_only = yes
+
+	option = { #What? We already agreed to the Dual Ports' fate in the Ausgleich!
+		name = nufiufor.18.a
+		ai_chance = {
+			base = 70
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = HUN
+					tag = FIU
+				}
+			}
+			country_event = {
+				id = nufiufor.19
+				days = 1
+			}
+		}
+	}
+
+	option = { #As long as they're our ally, we'll allow it.
+		name = nufiufor.18.b
+		ai_chance = {
+			base = 30
+		}
+		FIU = {
+			country_event = {
+				id = nufiufor.7
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #Austria denies the free state
+	id = nufiufor.19
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.19"}
+	title = nufiufor.19.t
+	desc = nufiufor.19.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	option = { #damn
+		name = nufiufor.19.a
+		if = {
+			limit = { tag = FIU }
+			FIU_coup_raise = yes
+			set_country_flag = FIU_free_state_denied
+			uncomplete_national_focus = {
+				focus = FIU_a_free_state
+			}
+		}
+	}
+}
+
+country_event = { #Fiume eyes southern illyria
+	id = nufiufor.20
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiufor.20"}
+	title = nufiufor.20.t
+	desc = nufiufor.20.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	option = { #nothing we can do
+		name = nufiufor.20.a
+		ai_chance = {
+			base = 50
+		}
+		add_stability = -0.2
+		add_political_power = -100
+	}
+
+	option = { #we will fight must however we must
+		name = nufiufor.20.b
+		ai_chance = {
+			base = 50
+			modifier = {
+				OR = {
+					FIU = { is_ai = no }
+					var:1099.owner = { is_ai = no }
+				}
+			}
+		}
+		create_wargoal = {
+            target = FIU
+            type = annex_everything
+        }
+		create_wargoal = {
+            target = var:1099.owner
+            type = annex_everything
+        }
+	}
+}
+
+country_event = {
+	id = nufiucoup.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.1"}
+	title = nufiucoup.1.t
+	desc = nufiucoup.1.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.1.a
+		add_political_power = -5
+		add_stability = -0.01
+		add_popularity = {
+			ideology = national_populist
+			popularity = -0.01
+		}
+	}
+}
+
+country_event = {
+	id = nufiucoup.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.2"}
+	title = nufiucoup.2.t
+	desc = nufiucoup.2.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.2.a
+		add_stability = -0.03
+		FIU_raise_risk_1 = yes
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.03
+		}
+	}
+}
+
+country_event = {
+	id = nufiucoup.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.3"}
+	title = nufiucoup.3.t
+	desc = nufiucoup.3.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.3.a
+		add_political_power = -10
+		add_stability = -0.05
+		FIU_raise_risk_3 = yes
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = {
+	id = nufiucoup.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.4"}
+	title = nufiucoup.4.t
+	desc = nufiucoup.4.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.4.a
+		add_political_power = -20
+		add_stability = -0.075
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = {
+	id = nufiucoup.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.5"}
+	title = nufiucoup.5.t
+	desc = nufiucoup.5.d
+
+	picture = GFX_FIU_city_view
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.5.a
+		add_political_power = -30
+		add_stability = -0.1
+		navy_experience = -30
+		add_popularity = {
+			ideology = national_populist
+			popularity = 0.05
+		}
+	}
+}
+
+country_event = {
+	id = nufiucoup.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.6"}
+	title = nufiucoup.6.t
+	desc = nufiucoup.6.d
+
+	picture = GFX_event_AUS_booba
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.6.a
+		FIU_ANI_coup_effect = yes
+		set_political_power = 0
+		add_war_support = 0.1
+	}
+}
+
+country_event = { #AUS - ANI Coups the Fiumeian Government
+	id = nufiucoup.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.7"}
+	title = nufiucoup.7.t
+	desc = nufiucoup.7.d
+
+	picture = GFX_event_AUS_booba
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiucoup.7.a
+		ai_chance = {
+			base = 90
+			modifier = {
+				FIU = { is_ai = no }
+				add = -40
+			}
+		}
+		declare_war_on = {
+			target = FIU
+			type = annex_everything
+		}
+		if = {
+			limit = {
+				tag = AUS
+				HUN = { AUS_is_constituent = yes }
+			}
+			HUN = {
+				declare_war_on = {
+					target = FIU
+					type = annex_everything
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = AUS
+				CRO = { AUS_is_constituent = yes }
+			}
+			CRO = {
+				declare_war_on = {
+					target = FIU
+					type = annex_everything
+				}
+			}
+		}
+	}
+
+	option = {
+		name = nufiucoup.7.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				FIU = { is_ai = no }
+				add = 40
+			}
+		}
+		add_stability = -0.3
+		ALL_add_ten_collapse = yes
+	}
+}
+
+country_event = { #The Strikes Resparked
+	id = nufiucoup.14
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.14"}
+	title = nufiucoup.14.t
+	desc = nufiucoup.14.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	option = {
+		name = nufiucoup.14.a
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.03
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.04
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.03
+		}
+		activate_mission = FIU_strike_countdown
+	}
+}
+
+country_event = { #The Legacy of Cattaro Haunts Once More
+	id = nufiucoup.15
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.15"}
+	title = nufiucoup.15.t
+	desc = nufiucoup.15.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		tag = FIU
+		owns_state = 1144
+		has_socialist_government = no
+	}
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.15.a
+		set_country_flag = FIU_has_socialists
+		custom_effect_tooltip = FIU_socialism_is_now_real_tt
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.1
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.1
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.1
+		}
+		add_stability = -0.2
+		add_ideas = FIU_socialists_are_coming_hide_your_kids
+		activate_mission = FIU_strike_countdown
+	}
+}
+
+country_event = { #Red Star Shines on Pola
+	id = nufiucoup.16
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.16"}
+	title = nufiucoup.16.t
+	desc = nufiucoup.16.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.16.a
+		add_stability = -0.05
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.05
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.05
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.05
+		}
+		random_owned_state = {
+			prioritize = { 1144 }
+			add_dynamic_modifier = {
+				modifier = AUS_strike
+				days = 60
+			}
+		}
+		custom_override_tooltip = {
+			tooltip = FIU_socialists_gain_power_tt
+			add_to_variable = { FIU.socialist_power = 1 }
+			activate_mission = FIU_strike_countdown
+		}
+	}
+}
+
+country_event = { #Rumours in [FIUGetFleetNameDef]
+	id = nufiucoup.17
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.17"}
+	title = nufiucoup.17.t
+	desc = nufiucoup.17.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.17.a
+		add_stability = -0.05
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.05
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.075
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.05
+		}
+		random_owned_state = {
+			add_dynamic_modifier = {
+				modifier = AUS_strike
+				days = 60
+			}
+		}
+		custom_override_tooltip = {
+			tooltip = FIU_socialists_gain_power_tt
+			add_to_variable = { FIU.socialist_power = 1 }
+			activate_mission = FIU_strike_countdown
+		}
+	}
+}
+
+country_event = { #Two-and-a-Half
+	id = nufiucoup.18
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.18"}
+	title = nufiucoup.18.t
+	desc = nufiucoup.18.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.18.a
+		add_stability = -0.05
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.05
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.075
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.05
+		}
+		random_owned_state = {
+			add_dynamic_modifier = {
+				modifier = AUS_strike
+				days = 90
+			}
+		}
+		custom_override_tooltip = {
+			tooltip = FIU_socialists_gain_power_tt
+			add_to_variable = { FIU.socialist_power = 1 }
+			activate_mission = FIU_strike_countdown
+		}
+	}
+}
+
+country_event = { #Tinted Red
+	id = nufiucoup.19
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.19"}
+	title = nufiucoup.19.t
+	desc = nufiucoup.19.d
+
+	picture = GFX_event_FIU_cattaro_guys
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.19.a
+		add_stability = -0.1
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.1
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = 0.1
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = 0.1
+		}
+		every_owned_state = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = AUS_strike } } }
+			add_dynamic_modifier = {
+				modifier = AUS_strike
+				days = 90
+			}
+		}
+		custom_override_tooltip = {
+			tooltip = FIU_socialists_gain_power_tt
+			add_to_variable = { FIU.socialist_power = 1 }
+			activate_mission = FIU_strike_countdown
+		}
+	}
+}
+
+country_event = { #A Very Istrian Revolution
+	id = nufiucoup.20
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.20"}
+	title = nufiucoup.20.t
+	desc = nufiucoup.20.d
+
+	picture = GFX_event_AUS_KPO_badge
+
+	trigger = {
+		has_country_flag = FIU_has_socialists
+		has_socialist_government = no
+	}
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.20.a
+		ai_chance = {
+			base = 50
+		}
+		FIU_istrian_revolution_effect = yes
+		set_political_power = 0
+		add_war_support = 0.1
+	}
+
+	option = {
+		name = nufiucoup.20.b
+		ai_chance = {
+			base = 50
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = -0.2
+		}
+		add_popularity = {
+			ideology = syndicalist
+			popularity = -0.2
+		}
+		add_popularity = {
+			ideology = radical_socialist
+			popularity = -0.2
+		}
+		increase_ruling_party_popularity_by_10 = yes
+		add_stability = -0.2
+		set_variable = { FIU.socialist_power = 0 }
+		if = {
+			limit = { has_country_flag = FIU_has_socialists }
+			clr_country_flag = FIU_has_socialists
+		}
+		if = {
+			limit = { has_idea = FIU_socialists_are_coming_hide_your_kids }
+			remove_ideas = FIU_socialists_are_coming_hide_your_kids
+		}
+	}
+}
+
+country_event = { #The Direction of the Red Ports
+	id = nufiucoup.21
+	immediate = {log = "[GetDateText]: [Root.GetName]: event nufiucoup.21"}
+	title = nufiucoup.21.t
+	desc = nufiucoup.21.d
+
+	picture = GFX_event_AUS_KPO_badge
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = nufiucoup.21.a #Da Gioz
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_red_guard_flag
+		create_country_leader = {
+			name = "Francesco Da Gioz"
+			desc = "FIU_DA_GIOZ_DESC"
+			expire = "1.1.1"
+			picture = "gfx/leaders/FIU/FIU_Francesco_Da_Gioz.png"
+			ideology = hardliner_bolshevism_subtype
+		}
+		custom_effect_tooltip = tot_hardliner_bolshevism_subtype_swap_tt
+		set_politics = {
+			ruling_party = totalist
+			name = FIU_totalist_da_gioz_party
+			long_name = FIU_totalist_da_gioz_party_long
+			elections_allowed = no
+		}
+		add_synd_to_coalition = yes
+		add_radsoc_to_coalition = yes
+		add_socdem_to_coalition = yes
+	}
+
+	option = {
+		name = nufiucoup.21.b #Pipan
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_miners_flag
+		create_country_leader = {
+			name = "Giovanni Pipan"
+			desc = "FIU_PIPAN_DESC"
+			expire = "1.1.1"
+			picture = "gfx/leaders/FIU/FIU_Giovanni_Pipan.png"
+			ideology = democratic_syndicalism_subtype
+		}
+		custom_effect_tooltip = syn_democratic_syndicalism_subtype_swap_tt
+		set_politics = {
+			ruling_party = syndicalist
+			elections_allowed = no
+		}
+		add_tot_to_coalition = yes
+		add_radsoc_to_coalition = yes
+		add_socdem_to_coalition = yes
+	}
+
+	option = {
+		name = nufiucoup.21.c #Ciliga
+		ai_chance = {
+			base = 33
+		}
+		set_country_flag = FIU_ciliga_flag
+		create_country_leader = {
+			name = "Ante Ciliga"
+			desc = "FIU_CILIGA_DESC"
+			expire = "1.1.1"
+			picture = "gfx/leaders/FIU/FIU_Ante_Ciliga.png"
+			ideology = red_ustase_subtype
+		}
+		custom_effect_tooltip = tot_red_ustase_subtype_swap_tt
+		set_cosmetic_tag = FIU_Ciliga
+		set_politics = {
+			ruling_party = totalist
+			name = FIU_totalist_ciliga_party
+			long_name = FIU_totalist_ciliga_party_long
+			elections_allowed = no
+		}
+		add_synd_to_coalition = yes
+		add_radsoc_to_coalition = yes
+		add_socdem_to_coalition = yes
+	}
+}
+
+country_event = { #New Sea Routes?
+	id = fiu.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.1"}
+	title = fiu.1.t
+	desc = fiu.1.d
+
+	picture = GFX_FIU_city_view_2
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	after = {
+		set_temp_variable = { temp_add_bm = -0.05 }
+		FIU_add_bm_effect = yes
+	}
+
+	option = { #Taranto is close and has long been of interest.
+		name = fiu.1.a
+		ai_chance = {
+			base = 33
+			modifier = {
+				OR = {
+					has_country_flag = FIU_irredentist_party
+					has_country_flag = FIU_dalmatianist_party
+				}
+				factor = 1.5
+			}
+		}
+		837 = {
+			owner = {
+				add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+				reverse_add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+			}
+			add_dynamic_modifier = { modifier = FIU_sea_route }
+			add_extra_state_shared_building_slots = 2
+			FIU_add_one_of_every_resource_state_has = yes
+		}
+	}
+
+	option = { #Malta's crucial position is what the Dual Ports need.
+		name = fiu.1.b
+		ai_chance = {
+			base = 33
+		}
+		116 = {
+			owner = {
+				add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+				reverse_add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+			}
+			add_dynamic_modifier = { modifier = FIU_sea_route }
+			add_extra_state_shared_building_slots = 2
+			FIU_add_one_of_every_resource_state_has = yes
+		}
+	}
+
+	option = { #Benghazi's untapped resources could give us the upper hand.
+		name = fiu.1.c
+		ai_chance = {
+			base = 33
+		}
+		450 = {
+			owner = {
+				add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+				reverse_add_opinion_modifier = { target = ROOT modifier = KR_friendly }
+			}
+			add_dynamic_modifier = { modifier = FIU_sea_route }
+			add_extra_state_shared_building_slots = 2
+			FIU_add_one_of_every_resource_state_has = yes
+		}
+	}
+}
+
+country_event = { #Fiume Assists with the Südbahn-Gesellschaft
+	id = fiu.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.2"}
+	title = fiu.2.t
+	desc = fiu.2.d
+
+	picture = GFX_FIU_city_view_2
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Great news!
+		name = fiu.2.a
+		if = {
+			limit = { has_idea = AUS_sudbahn_gesellschaft }
+			swap_ideas = {
+				remove_idea = AUS_sudbahn_gesellschaft
+				add_idea = AUS_sudbahn_gesellschaft_2
+			}
+		}
+		else = {
+			add_ideas = AUS_sudbahn_gesellschaft
+		}
+	}
+}
+
+country_event = { #Fiume Offers Trade Deal
+	id = fiu.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.3"}
+	title = fiu.3.t
+	desc = fiu.3.d
+
+	picture = GFX_FIU_city_view_2
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = { #Interesting, accept the deal.
+		name = fiu.3.a
+		add_opinion_modifier = { target = FROM modifier = KR_friendly }
+		reverse_add_opinion_modifier = { target = FROM modifier = KR_friendly }
+		random_owned_state = {
+			prioritize = { 117 }
+			add_dynamic_modifier = { modifier = FIU_sea_route }
+			add_extra_state_shared_building_slots = 2
+			FIU_add_one_of_every_resource_state_has = yes
+		}
+	}
+}
+
+country_event = { #AUS/HUN - Fiume reports large gains (fires soon after any plunder)
+	id = fiu.42
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiu.42"}
+	title = fiu.42.t
+	desc = fiu.42.d
+
+	picture = GFX_FIU_city_view_2
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = FIU_got_large_gains_event }
+	}
+	
+	option = { #How do they keep managing these gains?
+		name = fiu.42.a
+		trigger = { tag = AUS }
+		navy_experience = 2
+		add_political_power = 10
+		add_stability = 0.01
+		AUS_subtract_one_collapse = yes
+		ALL_subtract_one_collapse = yes
+	}
+
+	option = { #A stronger Fiume means a stronger Hungary!
+		name = fiu.42.b
+		trigger = { tag = HUN }
+		navy_experience = 5
+		add_political_power = 20
+		add_stability = 0.02
+	}
+}
+
 news_event = {  #The Great Heist of the British Museum
 	id = fiunews.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.1" }
 	title = fiunews.1.t
 	desc = fiunews.1.d
 	
@@ -1146,9 +4013,15 @@ news_event = {  #The Great Heist of the British Museum
 	
 	major = yes
 	
-	is_triggered_only = yes
+	show_major = {
+		regional_europe_news = yes
+	}
 	
-	fire_only_once = yes
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
 	
 	option = {
 		name = fiunews.1.a
@@ -1177,6 +4050,7 @@ news_event = {  #The Great Heist of the British Museum
 
 news_event = {  #Vincenzo Peruggia Strikes Back
 	id = fiunews.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.2" }
 	title = fiunews.2.t
 	desc = fiunews.2.d
 	
@@ -1184,9 +4058,15 @@ news_event = {  #Vincenzo Peruggia Strikes Back
 	
 	major = yes
 	
-	is_triggered_only = yes
+	show_major = {
+		regional_europe_news = yes
+	}
 	
-	fire_only_once = yes
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
 	
 	option = {
 		name = fiunews.2.a
@@ -1215,6 +4095,7 @@ news_event = {  #Vincenzo Peruggia Strikes Back
 
 news_event = {  #Plunder of the Metropolitan Museum
 	id = fiunews.3
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.3" }
 	title = fiunews.3.t
 	desc = fiunews.3.d
 	
@@ -1222,9 +4103,15 @@ news_event = {  #Plunder of the Metropolitan Museum
 	
 	major = yes
 	
-	is_triggered_only = yes
+	show_major = {
+		regional_europe_news = yes
+	}
 	
-	fire_only_once = yes
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
 	
 	option = {
 		name = fiunews.3.a
@@ -1259,8 +4146,9 @@ news_event = {  #Plunder of the Metropolitan Museum
 	}
 }
 
-news_event = {  #Plunder of the Metropolitan Museum
+news_event = {  #Deutsche Bank Cracked
 	id = fiunews.4
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.4" }
 	title = fiunews.4.t
 	desc = fiunews.4.d
 	
@@ -1268,9 +4156,15 @@ news_event = {  #Plunder of the Metropolitan Museum
 	
 	major = yes
 	
-	is_triggered_only = yes
+	show_major = {
+		regional_europe_news = yes
+	}
 	
-	fire_only_once = yes
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
 	
 	option = {
 		name = fiunews.4.a
@@ -1299,18 +4193,290 @@ news_event = {  #Plunder of the Metropolitan Museum
 
 news_event = {  #The Legend of Oak Island Uncovered!
 	id = fiunews.5
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.5" }
 	title = fiunews.5.t
 	desc = fiunews.5.d
 	
-	picture = GFX_news_event_ITA_big_crowd
+	picture = GFX_news_FIU_oak_island
 	
 	major = yes
 	
-	is_triggered_only = yes
+	show_major = {
+		OR = {
+			regional_europe_news = yes
+			regional_north_america_news = yes
+		}
+	}
 	
-	fire_only_once = yes
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
 	
 	option = {
 		name = fiunews.5.a
+	}
+}
+
+news_event = {  #The Jolly Roger Fleet Unmasked!
+	id = fiunews.6
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.6" }
+	title = fiunews.6.t
+	desc = fiunews.6.d
+	
+	picture = GFX_news_FIU_jolly_roger
+	
+	major = yes
+	
+	show_major = {
+		regional_europe_news = yes
+	}
+	
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
+	
+	option = {
+		name = fiunews.6.a
+	}
+}
+
+news_event = {  #Zanella Wins
+	id = fiunews.7
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.7" }
+	title = fiunews.7.t
+	desc = fiunews.7.d
+	
+	picture = GFX_news_FIU_zanella
+	
+	major = yes
+	
+	show_major = {
+		regional_europe_news = yes
+	}
+	
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
+	
+	option = {
+		name = fiunews.7.a
+	}
+}
+
+news_event = {  #Jekelfalussy/Ossoinack Elected in the Dual Ports
+	id = fiunews.8
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.8" }
+	title = {
+		text = fiunews.8.t.ossoinack
+		trigger = { FIU = { has_country_flag = FIU_ossoinack } }
+	}
+	title = {
+		text = fiunews.8.t.jekelfalussy
+		trigger = { NOT = { FIU = { has_country_flag = FIU_ossoinack } } }
+	}
+	desc = {
+		text = fiunews.8.d.ossoinack
+		trigger = { FIU = { has_country_flag = FIU_ossoinack } }
+	}
+	desc = {
+		text = fiunews.8.d.jekelfalussy
+		trigger = { NOT = { FIU = { has_country_flag = FIU_ossoinack } } }
+	}
+	
+	picture = GFX_news_FIU_jekelfalussy
+	
+	major = yes
+	
+	show_major = {
+		regional_europe_news = yes
+	}
+	
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
+	
+	option = {
+		name = fiunews.8.a
+	}
+}
+
+news_event = {  #Horthy Wins
+	id = fiunews.9
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.9" }
+	title = fiunews.9.t
+	desc = fiunews.9.d
+	
+	picture = GFX_news_FIU_horthy
+	
+	major = yes
+	
+	show_major = {
+		regional_europe_news = yes
+	}
+	
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
+	
+	option = {
+		name = fiunews.9.a
+	}
+}
+
+news_event = {  #ANI Coup
+	id = fiunews.10
+	immediate = {log = "[GetDateText]: [Root.GetName]: event fiunews.10" }
+	title = fiunews.10.t
+	desc = fiunews.10.d
+	
+	picture = GFX_news_ANI_flag
+	
+	major = yes
+	
+	show_major = {
+		regional_europe_news = yes
+	}
+	
+	trigger = {
+		wants_world_news = yes
+	}
+
+	is_triggered_only = yes
+	
+	option = {
+		name = fiunews.10.a
+	}
+}
+
+### Zadar
+
+country_event = { #The Calls of Many Causes
+	id = zdr.1
+	immediate = {log = "[GetDateText]: [Root.GetName]: event zdr.1"}
+	title = zdr.1.t
+	desc = zdr.1.desc
+
+	picture = GFX_event_FIU_Zadar_Panorama
+
+	is_triggered_only = yes
+
+	option = { #Let us join our Italian brothers.
+		name = zdr.1.a
+		ai_chance = {
+			base = 33
+		}
+		if = {
+			limit = {
+				has_socialist_government = yes
+				country_exists = SRI
+			}
+			SRI = {
+				country_event = {
+					id = zdr.2
+					hours = 3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				AND = {
+					OR = {
+						has_socialist_government = yes
+						NOT = { country_exists = SRI }
+					}
+					has_socialist_government = no
+					country_exists = ITA
+				}
+			}
+			ITA = {
+				country_event = {
+					id = zdr.2
+					hours = 3
+				}
+			}
+		}
+	}
+
+	option = { #Let us join our Illyrian brothers.
+		name = zdr.1.b
+		ai_chance = {
+			base = 33
+			modifier = {
+				CRO = { has_government = national_populist }
+				factor = 0
+
+			}
+		}
+		CRO = {
+			country_event = {
+				id = zdr.2
+				hours = 3
+			}
+		}
+	}
+
+	option = { #Let us reform the Dual Ports.
+		name = zdr.1.c
+		ai_chance = {
+			base = 33
+		}
+		trigger = { country_exists = FIU }
+		FIU = {
+			country_event = {
+				id = zdr.2
+				hours = 3
+			}
+		}
+	}
+
+	option = { #We're better off alone.
+		name = zdr.1.d
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = { #[FROM.GetNameDefCap] Requests Annexation
+	id = zdr.2
+	immediate = {log = "[GetDateText]: [Root.GetName]: event zdr.2"}
+	title = zdr.2.t
+	desc = zdr.2.d
+
+	picture = GFX_event_FIU_Zadar_Panorama
+
+	is_triggered_only = yes
+
+	option = { #Welcome brothers of [ROOT.GetNameDef]!
+		name = zdr.2.a
+		ai_chance = {
+			base = 100
+		}
+		FROM = {
+			every_core_state = { add_core_of = ROOT }
+			every_unit_leader = { set_nationality = ROOT }
+			every_scientist = { set_nationality = ROOT }
+		}
+		annex_country = {
+			target = FROM
+			transfer_troops = yes
+		}
+	}
+
+	option = { #They're not worth the trouble.
+		name = zdr.2.b
+		ai_chance = {
+			base = 0
+		}
 	}
 }

@@ -95,7 +95,8 @@ ideas = {
 			picture = AUS_renewed_army
 			allowed = { always = no }
 			modifier = {
-				conscription_factor = 0.05
+				conscription = 0.05
+				army_core_defence_factor = 0.05
 				experience_gain_army_factor = 0.05
 			}
 		}
@@ -1513,8 +1514,8 @@ ideas = {
 				political_power_factor = 0.1
 				monthly_population = 0.1
 				global_building_slots_factor = 0.1
-				stability_weekly = 0.01
-				war_support_weekly = 0.006
+				stability_weekly = 0.005
+				war_support_weekly = 0.005
 			}
 		}
 		
@@ -1557,11 +1558,26 @@ ideas = {
 		
 		AUS_VF_DBP_idea = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_VF_DBP_idea" }
-			picture = x
+			picture = AUS_VF_DBP_idea
 			allowed = { always = no }
 			modifier = {
 				global_building_slots_factor = 0.1
 				production_factory_efficiency_gain_factor = 0.05
+				paternal_autocrat_drift = 0.02
+				social_liberal_drift = 0.02
+			}
+		}
+
+		AUS_VF_CS_idea = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_VF_CS_idea" }
+			picture = AUS_VF_CS_idea
+			allowed = { always = no }
+			modifier = {
+				global_building_slots_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.1
+				paternal_autocrat_drift = 0.02
+				authoritarian_democrat_drift = 0.02
+				social_conservative_drift = 0.02
 			}
 		}
 		
@@ -1574,39 +1590,6 @@ ideas = {
 				production_factory_max_efficiency_factor = 0.05
 				industrial_capacity_factory = 0.05
 				conscription = 0.01
-			}
-		}
-		
-		AUS_vienna_circle = {
-			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_vienna_circle" }
-			allowed = { always = no }
-			picture = AUS_vienna_circle
-			modifier = {
-				research_speed_factor = 0.02
-				scientist_breakthrough_bonus_factor = 0.075
-				scientist_research_bonus_factor = 0.075
-			}
-		}
-
-		AUS_vienna_circle-1 = {
-			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_vienna_circle-1" }
-			allowed = { always = no }
-			name = AUS_vienna_circle
-			picture = AUS_vienna_circle
-			modifier = {
-				research_speed_factor = 0.03
-			}
-		}
-		
-		AUS_vienna_circle_2_idea = {
-			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_vienna_circle_2_idea" }
-			name = AUS_vienna_circle
-			picture = AUS_vienna_circle
-			allowed = { always = no }
-			modifier = {
-				research_speed_factor = 0.075
-				scientist_breakthrough_bonus_factor = 0.075
-				scientist_research_bonus_factor = 0.075
 			}
 		}
 		
@@ -1821,6 +1804,21 @@ ideas = {
 				production_speed_supply_node_factor = 0.1
 				production_cost_supply_node_factor = -0.1
 				production_lack_of_resource_penalty_factor = -0.05
+			}
+		}
+
+		AUS_sudbahn_gesellschaft_2 = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea AUS_sudbahn_gesellschaft_2" }
+			picture = AUS_sudbahn_gesellschaft
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = -0.1
+				production_speed_infrastructure_factor = 0.2
+				production_speed_rail_way_factor = 0.2
+				production_cost_rail_way_factor = -0.2
+				production_speed_supply_node_factor = 0.2
+				production_cost_supply_node_factor = -0.2
+				production_lack_of_resource_penalty_factor = -0.15
 			}
 		}
 		
@@ -5079,9 +5077,7 @@ ideas = {
 				modifier_army_sub_unit_militia_attack_factor = 1
 				modifier_army_sub_unit_militia_defence_factor = 1
 				modifier_army_sub_unit_militia_speed_factor = 0.2
-				
-				army_core_defence_factor = 0.05
-				
+				army_core_defence_factor = 0.05	
 				conscription = 0.015
 				training_time_factor = -0.15
 			}
@@ -5196,7 +5192,10 @@ ideas = {
 			allowed = { always = no }
 			cancel = {
 				OR = {
-					NOT = { is_ally_with = HUN }
+					AND = {
+						is_ally_with = AUS
+						HUN = { AUS_is_constituent = no }
+					}
 					has_global_flag = AUS_collapsed
 				}
 			}
@@ -5218,7 +5217,10 @@ ideas = {
 			allowed = { always = no }
 			cancel = {
 				OR = {
-					NOT = { is_ally_with = HUN }
+					AND = {
+						is_ally_with = AUS
+						HUN = { AUS_is_constituent = no }
+					}
 					has_global_flag = AUS_collapsed
 				}
 			}
@@ -5322,6 +5324,52 @@ ideas = {
 			}
 		}
 
+		BOTDE_delenda_est_ai = {
+			on_add = { log = "[GetDateText]: [Root.GetName]: add idea BOTDE_delenda_est_ai" }
+			name = BOTDE_delenda_est
+			picture = BOTDE_delenda_est
+			allowed = { always = no }
+			cancel = {
+				OR = {
+					is_ally_with = AUS
+					NOT = { has_war_with = AUS }
+					is_ai = no
+				}
+			}
+			modifier = {
+				army_morale_factor = 0.15
+				army_org_factor = 0.15
+				army_core_attack_factor	= 0.2
+				army_core_defence_factor = 0.2
+				ai_focus_aggressive_factor = 0.5
+			}
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+			targeted_modifier = {
+				tag = HUN
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+			targeted_modifier = {
+				tag = CRO
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+			targeted_modifier = {
+				tag = CZE
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+			targeted_modifier = {
+				tag = GAL
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+
 		BOTDE_death_only_comes_in_the_pyriphlegethon = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea BOTDE_death_only_comes_in_the_pyriphlegethon" }
 			picture = BOTDE_death_only_comes_in_the_pyriphlegethon
@@ -5369,8 +5417,9 @@ ideas = {
 				production_factory_max_efficiency_factor = -0.1
 				production_speed_buildings_factor = -0.2
 				industrial_capacity_factory = -0.2
-				BOTDE_revolt_rate_modifier = 0.005
-				radical_socialist_drift = 0.01
+				BOTDE_revolt_rate_modifier = 0.0033
+				social_democrat_drift = 0.02
+				radical_socialist_drift = 0.02
 				syndicalist_drift = 0.01
 				totalist_drift = 0.01
 			}
@@ -5387,8 +5436,8 @@ ideas = {
 				army_attack_factor = -0.1
 				army_defence_factor = -0.1
 				army_speed_factor = -0.1
-				conscription = -0.05
-				BOTDE_revolt_rate_modifier = 0.005
+				conscription_factor = -0.05
+				BOTDE_revolt_rate_modifier = 0.0033
 			}
 		}
 		
@@ -5401,7 +5450,7 @@ ideas = {
 				political_power_factor = -0.25
 				stability_factor = -0.15
 				war_support_factor = -0.15
-				BOTDE_revolt_rate_modifier = 0.005
+				BOTDE_revolt_rate_modifier = 0.0033
 			}
 		}
 		
@@ -5452,7 +5501,6 @@ ideas = {
 			modifier = {
 				stability_weekly = -0.005
 				party_popularity_stability_factor = -0.05
-				political_power_gain = -0.1
 				BOTDE_revolt_rate_modifier = 0.02
 			}
 		}
@@ -5627,6 +5675,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.01
 				industrial_capacity_factory = 0.02
@@ -5638,6 +5692,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.015
 				industrial_capacity_factory = 0.02
@@ -5653,6 +5713,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.015
 				industrial_capacity_factory = 0.03
@@ -5670,6 +5736,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.02
 				industrial_capacity_factory = 0.05
@@ -5688,6 +5760,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.02
 				industrial_capacity_factory = 0.05
@@ -5708,6 +5786,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.03
 				industrial_capacity_factory = 0.05
@@ -6107,6 +6191,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.01
 				industrial_capacity_factory = 0.03
@@ -6120,6 +6210,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.015
 				industrial_capacity_factory = 0.03
@@ -6135,6 +6231,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.025
 				industrial_capacity_factory = 0.05
@@ -6152,6 +6254,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.05
 				industrial_capacity_factory = 0.05
@@ -6170,6 +6278,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.075
 				industrial_capacity_factory = 0.05
@@ -6190,6 +6304,12 @@ ideas = {
 			name = AUS_DWV
 			picture = AUS_DWV
 			allowed = { always = no }
+			cancel = {
+				OR = {
+					AUS = { exists = no }
+					has_war_with = AUS
+				}
+			}
 			modifier = {
 				consumer_goods_factor = -0.1
 				industrial_capacity_factory = 0.1

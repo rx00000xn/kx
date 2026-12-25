@@ -75,6 +75,18 @@ focus_tree = {
 			set_temp_variable = { temp_add_bm = -0.1 }
 			FIU_add_bm_effect = yes
 		}
+		bypass_effect = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 15
+			add_stability = -0.05
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	
@@ -124,6 +136,18 @@ focus_tree = {
 			}
 			else = {
 				add_political_power = 100
+			}
+		}
+		bypass_effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = hrvatska_elektroprivreda }
+					is_ally_with = var:109.owner
+				}
+				add_ideas = hrvatska_elektroprivreda
+			}
+			else = {
+				add_political_power = 25
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -190,6 +214,37 @@ focus_tree = {
 				}
 			}
 		}
+		bypass_effect = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { has_dlc_aat = yes }
+				mio:AUS_ganz_danubius_organisation = {
+					add_mio_funds = 250
+					add_mio_funds_gain_factor = 0.025
+					add_mio_research_bonus = 0.025
+				}
+				add_tech_bonus = {
+					category = naval_equipment
+					uses = 1
+					bonus = 0.25
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					category = naval_equipment
+					uses = 1
+					bonus = 0.5
+				}
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	
@@ -221,12 +276,17 @@ focus_tree = {
 			focus = FIU_austrian_assistance
 		}
 		completion_reward = {
-			#Event here
-			random_owned_state = {
-				add_extra_state_shared_building_slots = 1
+			country_event = {
+				id = fiu.1
+				days = 1
 			}
 			random_owned_state = {
 				add_extra_state_shared_building_slots = 1
+				FIU_add_one_of_every_resource_state_has = yes
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				FIU_add_one_of_every_resource_state_has = yes
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -301,6 +361,34 @@ focus_tree = {
 			set_temp_variable = { temp_add_bm = -0.05 }
 			FIU_add_bm_effect = yes
 		}
+		bypass_effect = {
+			random_owned_state = {
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+				add_resource = {
+					type = aluminium
+					amount = 4
+				}
+			}
+			random_owned_state = {
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+				add_resource = {
+					type = aluminium
+					amount = 4
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	
@@ -374,19 +462,57 @@ focus_tree = {
 		completion_reward = {
 			#Event here
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
-				}	
-				add_extra_state_shared_building_slots = 1
+				}
 			}
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 3000
-				producer = AUS
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = FIU_irredentist_party
+						has_country_flag = FIU_dalmatianist_party
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 3000
+					producer = ITA
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 3000
+					producer = AUS
+				}
 			}
 			add_manpower = 10000
+		}
+		bypass_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = FIU_irredentist_party
+						has_country_flag = FIU_dalmatianist_party
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = ITA
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = AUS
+				}
+			}
+			add_manpower = 5000
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -425,7 +551,28 @@ focus_tree = {
 			FIU_has_any_black_monday_idea = no
 		}
 		completion_reward = {
-			#Event here for Austria
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = FIU_irredentist_party
+						has_country_flag = FIU_dalmatianist_party
+					}
+				}
+				var:117.owner = {
+					country_event = {
+						id = fiu.3
+						days = 1
+					}
+				}
+			}
+			else = {
+				AUS = {
+					country_event = {
+						id = fiu.2
+						days = 1
+					}
+				}
+			}
 			increase_ruling_party_popularity_by_5 = yes
 			random_owned_state = {
 				add_resource = {
@@ -439,6 +586,18 @@ focus_tree = {
 			}
 			set_temp_variable = { temp_add_bm = -0.05 }
 			FIU_add_bm_effect = yes
+		}
+		bypass_effect = {
+			random_owned_state = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+				add_resource = {
+					type = tungsten
+					amount = 8
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -481,6 +640,9 @@ focus_tree = {
 			}
 			#Event here between asking for another loan or turning the Police Pirates official
 		}
+		bypass_effect = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	
@@ -507,9 +669,6 @@ focus_tree = {
 				tooltip = FIU_black_monday_is_less_than_30_percent_tt
 				check_variable = { FIU.black_monday_var < 0.3 }
 			}
-		}
-		bypass = {
-			FIU_has_any_black_monday_idea = no
 		}
 		mutually_exclusive = {
 			focus = FIU_relax_tax
@@ -584,6 +743,20 @@ focus_tree = {
 				}
 			}
 			add_manpower = 5000
+			add_ideas = FIU_tax_haven
+		}
+		bypass_effect = {
+			add_political_power = 15
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_manpower = 2500
+			add_ideas = FIU_tax_haven
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -612,9 +785,6 @@ focus_tree = {
 				check_variable = { FIU.black_monday_var < 0.3 }
 			}
 		}
-		bypass = {
-			FIU_has_any_black_monday_idea = no
-		}
 		mutually_exclusive = {
 			focus = FIU_relax_tax
 			focus = FIU_official_police_pirates
@@ -628,10 +798,10 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			modify_building_resources = {
-			    building = dockyard
-			    resource = oil
-			    amount = 1
+			add_dynamic_modifier = { modifier = FIU_money_gains_modifier }
+			custom_override_tooltip = {
+				tooltip = FIU_upgrade_investing_tt
+				set_country_flag = FIU_buffed_investment
 			}
 			add_ideas = FIU_lazarus_port
 			add_war_support = 0.05
@@ -667,6 +837,7 @@ focus_tree = {
 			FIU_has_any_black_monday_idea = no
 		}
 		bypass_effect = {
+			add_stability = 0.05
 			set_country_flag = FIU_cant_get_coffer_crisis
 		}
 		mutually_exclusive = {
@@ -709,6 +880,7 @@ focus_tree = {
 			FIU_has_any_black_monday_idea = no
 		}
 		bypass_effect = {
+			add_stability = 0.05
 			set_country_flag = FIU_cant_get_coffer_crisis
 		}
 		mutually_exclusive = {
@@ -779,6 +951,13 @@ focus_tree = {
 				}
 			}
 			else_if = {
+				limit = { has_country_flag = FIU_ossoinack }
+				country_event = {
+					id = nufiuflavor.23
+					days = 1
+				}
+			}
+			else_if = {
 				limit = { has_country_flag = FIU_irredentist_party }
 				country_event = {
 					id = nufiuflavor.12
@@ -826,7 +1005,13 @@ focus_tree = {
 	
 	focus = {
 		id = FIU_a_return_to_form
-		icon = GFX_goal_FIU_return_to_form
+		icon = {
+			GFX_goal_FIU_return_to_form_ossoinack = {
+				has_country_flag = FIU_ossoinack
+			}
+			GFX_goal_FIU_return_to_form = yes
+		}
+		dynamic = yes
 		relative_position_id = FIU_age_of_new_stability
 		x = 2
 		y = 0
@@ -838,8 +1023,15 @@ focus_tree = {
 			focus = FIU_dual_ports_dual_monarchy
 		}
 		available = {
-			has_country_flag = FIU_loyalists_stay
-			has_country_flag = FIU_jekelfalussy
+			if = {
+				limit = { has_country_flag = FIU_ossoinack }
+				has_country_flag = FIU_loyalists_stay
+				has_country_flag = FIU_ossoinack
+			}
+			else = {
+				has_country_flag = FIU_loyalists_stay
+				has_country_flag = FIU_jekelfalussy
+			}
 			hidden_trigger = { always = no }
 		}
 		completion_reward = {
@@ -871,12 +1063,12 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
 					level = 2
 					instant_build = yes
-				}	
-				add_extra_state_shared_building_slots = 2
+				}
 				add_resource = {
 					type = chromium
 					amount = 24
@@ -929,32 +1121,42 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 50
-			add_stability = 0.075
-			add_war_support = 0.075
-			add_popularity = {
-				ideology = paternal_autocrat
-				popularity = 0.05
-			}
+			add_stability = 0.08
+			increase_ruling_party_popularity_by_5 = yes
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = dockyard
 					level = 1
 					instant_build = yes
-				}	
-				add_extra_state_shared_building_slots = 1
+				}
 			}
 			random_owned_state = {
 				add_resource = {
 					type = tungsten
-					amount = 8
+					amount = 4
 				}
 				add_resource = {
 					type = aluminium
-					amount = 8
+					amount = 4
 				}
 				add_resource = {
 					type = chromium
-					amount = 8
+					amount = 4
+				}
+			}
+			random_owned_state = {
+				add_resource = {
+					type = tungsten
+					amount = 4
+				}
+				add_resource = {
+					type = aluminium
+					amount = 4
+				}
+				add_resource = {
+					type = chromium
+					amount = 4
 				}
 			}
 		}
@@ -963,7 +1165,12 @@ focus_tree = {
 	
 	focus = {
 		id = FIU_trieste_fiume_montenegro_port_cooperation
-		icon = GFX_goal_FIU_three_ports_accord
+		icon = {
+			GFX_goal_FIU_three_ports_accord_ossoinack = {
+				has_country_flag = FIU_ossoinack
+			}
+			GFX_goal_FIU_three_ports_accord = yes
+		}
 		relative_position_id = FIU_age_of_new_stability
 		x = 1
 		y = 2
@@ -979,20 +1186,38 @@ focus_tree = {
 			has_country_flag = FIU_loyalists_stay
 		}
 		completion_reward = {
-			#Event to Montenegro
-			add_tech_bonus = {
-				category = naval_equipment
-				bonus = 1
-				uses = 1
+			if = {
+				limit = { has_country_flag = FIU_ossoinack }
+				increase_ruling_party_popularity_by_10 = yes
+				add_offsite_building = { type = industrial_complex level = 2 }
+				add_offsite_building = { type = synthetic_refinery level = 2 }
+				modify_building_resources = {
+				    building = synthetic_refinery
+				    resource = oil
+				    amount = 1
+				}
+				modify_building_resources = {
+				    building = synthetic_refinery
+				    resource = rubber
+				    amount = 1
+				}
 			}
-			add_equipment_to_stockpile = {
-				type = convoy
-				amount = 50
-				producer = FIU
-			}
-			add_victory_points = {
-				province = 13826
-				value = 2
+			else = {
+				#Event to Montenegro
+				add_tech_bonus = {
+					category = naval_equipment
+					bonus = 1
+					uses = 1
+				}
+				add_equipment_to_stockpile = {
+					type = convoy
+					amount = 50
+					producer = FIU
+				}
+				add_victory_points = {
+					province = 13826
+					value = 2
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1942,25 +2167,23 @@ focus_tree = {
 		icon = GFX_goal_FIU_city_on_the_coast
 		x = -13
 		y = 1
-		cost = 5.8
+		cost = 2
 		ai_will_do = {
 			factor = 100
 		}
 		available = {
-			NOT = {
-				has_idea = FIU_italian_problem
-			}
+			FIU_has_any_italian_idea = no
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_city_on_the_coast"
 			add_political_power = 50
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
 					instant_build = yes
-				}	
-				add_extra_state_shared_building_slots = 1
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2237,6 +2460,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_the_empire_shall_survive"
 			add_manpower = 50000
+			add_ideas = FIU_empire_eternal
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -2255,7 +2479,7 @@ focus_tree = {
 			focus = FIU_city_on_the_coast
 		}
 		available = {
-			NOT = { has_idea = FIU_italian_problem }
+			FIU_has_any_italian_idea = no
 		}
 		mutually_exclusive = {
 			focus = FIU_new_risorgimento_competitor
@@ -2284,7 +2508,7 @@ focus_tree = {
 			focus = FIU_spare_from_raids
 		}
 		available = {
-			NOT = { has_idea = FIU_italian_problem }
+			FIU_has_any_italian_idea = no
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_claim_austrian_littoral"
@@ -2347,7 +2571,7 @@ focus_tree = {
 			focus = FIU_claim_austrian_littoral
 		}
 		available = {
-			NOT = { has_idea = FIU_italian_problem }
+			FIU_has_any_italian_idea = no
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_italo_austro_hungarian_fusion"
@@ -2375,8 +2599,8 @@ focus_tree = {
 			focus = FIU_we_love_austria
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = AUS
 				is_in_faction_with = ITA
 			}
@@ -2413,8 +2637,8 @@ focus_tree = {
 			focus = FIU_reassert_claims
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = AUS
 			}
 		}
@@ -2453,8 +2677,8 @@ focus_tree = {
 			focus = FIU_dalmatian_idea
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = AUS
 			}
 		}
@@ -2501,8 +2725,8 @@ focus_tree = {
 			focus = FIU_dalmatian_idea
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = AUS
 			}
 			has_country_flag = FIU_wants_venice
@@ -2541,9 +2765,7 @@ focus_tree = {
 			focus = FIU_dalmatian_idea
 		}
 		available = {
-			NOT = {
-				has_idea = FIU_italian_problem
-			}
+			FIU_has_any_italian_idea = no
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_reassert_claims"
@@ -2584,14 +2806,15 @@ focus_tree = {
 			focus = FIU_reassert_claims
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = AUS
 				is_in_faction_with = ITA
 			}
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_deal_with_dannunzio"
+			add_ideas = FIU_quis_contra_nos
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 	}
@@ -2604,14 +2827,14 @@ focus_tree = {
 		y = 1
 		cost = 5.8
 		ai_will_do = {
-			factor = 200
+			factor = 0
 		}
 		prerequisite = {
 			focus = FIU_reassert_claims
 		}
 		available = {
+			FIU_has_any_italian_idea = no
 			NOT = {
-				has_idea = FIU_italian_problem
 				is_in_faction_with = ITA
 			}
 		}
@@ -2638,16 +2861,14 @@ focus_tree = {
 		y = 2
 		cost = 5.8
 		ai_will_do = {
-			factor = 200
+			factor = 0
 		}
 		prerequisite = {
 			focus = FIU_reassert_claims
 			focus = FIU_dalmatian_idea
 		}
 		available = {
-			NOT = {
-				has_idea = FIU_italian_problem
-			}
+			FIU_has_any_italian_idea = no
 			has_war = no
 		}
 		bypass = {
@@ -2717,6 +2938,7 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_secure_a_loan"
 			#Unlock decisions to ask for loans/bailouts from: Austria, Hungary, Illyria, Germany, Canada
+			custom_effect_tooltip = FIU_uskokenflotte_legal_tt
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -2742,8 +2964,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_crackdown_on_the_italians"
+			add_popularity = {
+				ideology = national_populist
+				popularity = -0.1
+			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = -0.03
+			}
 			FIU_upgrade_crisis_in_the_coffers_idea_effect = yes
-			#Unlock decisions to ask for loans/bailouts from: Austria, Hungary, Illyria, Germany, Canada
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -2771,6 +3000,10 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_detente_with_zanella"
 			increase_ruling_party_popularity_by_5 = yes
 			FIU_upgrade_crisis_in_the_coffers_idea_effect = yes
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.1
+			}
 			#event here
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2798,6 +3031,15 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_a_deal_with_the_devil"
 			add_stability = 0.075
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.1
+			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.05
+			}
+			custom_effect_tooltip = FIU_guard_legal_tt
 			#Event for CRO
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2824,12 +3066,12 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_scrounging_for_investors"
 			#Unlock decisions
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
 					instant_build = yes
-				}	
-				add_extra_state_shared_building_slots = 3
+				}
 			}
 			add_tech_bonus = {
 				category = industry
@@ -2864,6 +3106,28 @@ focus_tree = {
 			add_stability = -0.05
 			add_political_power = 20
 			add_one_random_military_factory = yes
+			if = {
+				limit = { has_dlc_aat = yes }
+				if = {
+					limit = { has_country_flag = FIU_has_uskokenflotte_mio_unlocked }
+					mio:FIU_uskokenflotte_organisation = {
+						add_mio_funds = 1000
+						add_mio_funds_gain_factor = 0.05
+						add_mio_research_bonus = 0.05
+						add_mio_task_capacity = 1
+					}
+				}
+				else = {
+					set_country_flag = FIU_has_uskokenflotte_mio_unlocked
+					unlock_military_industrial_organization_tooltip = mio:FIU_uskokenflotte_organisation
+				}
+			}
+			else = {
+				add_one_random_military_factory = yes
+				add_one_random_dockyard = yes
+				add_one_random_dockyard = yes
+			}
+			custom_effect_tooltip = FIU_uskokenflotte_illicit_tt
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -2886,6 +3150,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_unfurl_black_banner"
+			if = {
+				limit = { NOT = { has_country_flag = FIU_mafia_flag } }
+				set_cosmetic_tag = FIU_pirates_tag
+				set_country_leader_ideology = pirate_republic_subtype
+				custom_effect_tooltip = pataut_pirate_republic_subtype_swap_tt
+				custom_effect_tooltip = {
+					localization_key = FIU_doing_another_focus_nerfs_this_focus_tt
+					FOCUS = FIU_paper_monarchy
+				}
+			}
+			else = {
+				increase_ruling_party_popualrity_by_10 = yes
+			}
 			set_country_flag = FIU_pirate
 			add_war_support = 0.1
 			#Unlock tons of decisions
@@ -2915,6 +3192,7 @@ focus_tree = {
 			add_war_support = 0.05
 			add_political_power = 20
 			random_owned_state = {
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = dockyard
 					level = 2
@@ -2922,9 +3200,14 @@ focus_tree = {
 				}
 				add_resource = {
 					type = steel
-					amount = 16
+					amount = 8
 				}
-				add_extra_state_shared_building_slots = 3
+			}
+			random_owned_state = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3103,7 +3386,29 @@ focus_tree = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_cave_to_the_guard"
 			add_one_random_civilian_factory = yes
 			add_political_power = -50
-			add_ideas = FIU_illicit_work
+			if = {
+				limit = { NOT = { has_completed_focus = FIU_official_police_pirates } }
+				custom_override_tooltip = {
+					tooltip = FIU_upgrade_looting_tt
+					add_to_variable = { FIU.resource_add_amount = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = FIU_crime_boss } }
+				custom_override_tooltip = {
+					tooltip = FIU_criminal_gang_warfare_tt
+					set_country_flag = FIU_crime_boss
+				}
+			}
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } } }
+				add_dynamic_modifier = { modifier = FIU_piracy_gains_modifier }
+			}
+			custom_override_tooltip = {
+				tooltip = FIU_official_police_pirates_resource_factor_tt
+				add_to_variable = { FIU.FIU_piracy_gains_production_lack_of_resource_penalty_factor = -0.1 }
+			}
+			custom_effect_tooltip = FIU_guard_illicit_tt
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -3127,6 +3432,20 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_paper_monarchy"
 			#Event here
+			set_country_flag = FIU_mafia_flag
+			if = {
+				limit = { NOT = { has_country_flag = FIU_pirate } }
+				set_cosmetic_tag = FIU_mafia_tag
+				set_country_leader_ideology = crime_syndicate_subtype
+				custom_effect_tooltip = pataut_crime_syndicate_subtype_swap_tt
+				custom_effect_tooltip = {
+					localization_key = FIU_doing_another_focus_nerfs_this_focus_tt
+					FOCUS = FIU_unfurl_black_banner
+				}
+			}
+			else = {
+				increase_ruling_party_popualrity_by_10 = yes
+			}
 			add_political_power = 20
 			add_offsite_building = { type = dockyard level = 1 }
 			add_offsite_building = { type = arms_factory level = 1 }
@@ -3334,9 +3653,51 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_reinforce_zadar"
-			
+			random_owned_state = {
+				prioritize = { 1367 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_override_tooltip = {
+				tooltip = FIU_raise_3_spezialpolizeieinheit_division_tt
+				if = {
+					limit = { NOT = { has_template = "Spezialpolizeieinheit" } }
+					division_template = {
+    					name = "Spezialpolizeieinheit"
+						division_names_group = FIU_INF_02
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+						}
+						support = {
+							military_police = { x = 0 y = 0 }
+						}
+					}
+				}
+				random_owned_state = {
+					prioritize = { 1367 }
+					create_unit = {
+					    division = "name = \"1. Spezialpolizeieinheit\" division_template = \"Spezialpolizeieinheit\" start_experience_factor = 0.5"
+						count = 3
+					    owner = ROOT
+					}
+				}
+			}
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_BONUS }
 	}
 	
 	focus = {
@@ -3357,6 +3718,9 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_four_knights_of_the_governor"
+			set_country_flag = FIU_has_knights
+			set_variable = { FIU.FIU_Knight_Var = 1 }
+			add_dynamic_modifier = { modifier = FIU_four_knights }
 			FIU_upgrade_crisis_in_the_coffers_idea_effect = yes
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3380,7 +3744,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_imperial_splendor_and_backalley_attitudes"
-			
+			add_ideas = FIU_illicit_work
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -3461,6 +3825,24 @@ focus_tree = {
 			add_stability = 0.025
 			add_political_power = 60
 			add_one_random_civilian_factory = yes
+			if = {
+				limit = { NOT = { has_idea = free_trade } }
+				add_ideas = free_trade
+			}
+			else = {
+				add_one_random_civilian_factory = yes
+				add_one_random_civilian_factory = yes
+			}
+			if = {
+				limit = { has_idea = FIU_tax_haven }
+				swap_ideas = {
+					add_idea = FIU_tax_haven_2
+					remove_idea = FIU_tax_haven
+				}
+			}
+			else = {
+				add_ideas = FIU_tax_haven
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -3483,7 +3865,38 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_a_metropolis_of_smoke_and_steam"
-			
+			add_victory_points = {
+				province = 13826
+				value = 10
+			}
+			random_owned_state = {
+				prioritize = { 1206 }
+				increase_state_category_by_one_level = yes
+				add_manpower = 150000
+				add_resource = {
+				    type = oil
+				    amount = 10
+				}
+				add_resource = {
+				    type = coal
+				    amount = 10
+				}
+				add_resource = {
+				    type = steel
+				    amount = 5
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -3558,7 +3971,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_rebuild_our_adriatic_city_network"
-			
+			add_offsite_building = {
+				type = dockyard
+				level = 4
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -3612,9 +4028,9 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FIU_pirate_mercenaries"
-			
+			add_ideas = FIU_wagner_group
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_BONUS }
 	}
 	
 	focus = {
@@ -4151,7 +4567,7 @@ focus_tree = {
 			}
 			random_owned_state = {
 				prioritize = { 1206 }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				construct_building_in_random_province = {
 					naval_facility = 1
 				}
@@ -4821,7 +5237,7 @@ focus_tree = {
 	
 	focus = {
 		id = FIU_unblockaded
-		icon = GFX_goal_AUS_CNT
+		icon = GFX_goal_FIU_unblockaded
 		relative_position_id = FIU_a_citys_best_defence
 		x = 0
 		y = 3
@@ -4892,7 +5308,7 @@ focus_tree = {
 	
 	focus = {
 		id = FIU_found_the_dual_air_workshop
-		icon = GFX_goal_CZE_air_industry
+		icon = GFX_goal_FIU_found_the_dual_air_workshop
 		relative_position_id = FIU_a_citys_best_defence
 		x = 1
 		y = 4

@@ -52,15 +52,10 @@ SER_serb_uprising = {
 						add = opps
 					}
 					FROM = { AUS_change_minority_paramilitary_serbian = yes }
+					custom_effect_tooltip = BOTDE_paramilitary_goodstuff
 					set_variable = { FROM.success_value_opp = 0 }
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_pacified"
-						FROM = {
-							state_event = {
-								id = sksbts.0
-								days = 60
-							}
-						}
 						if = {
 							limit = { SKS = { NOT = { has_country_flag = BP_5BW_met } } }
 							SKS = {
@@ -79,7 +74,7 @@ SER_serb_uprising = {
 					add_to_variable = { FROM.success_value_opp = 1 }
 					custom_effect_tooltip = SKS_more_likely_to_succeed
 					army_experience = -2
-					add_political_power = -5
+					
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_fail"
 					}
@@ -127,9 +122,7 @@ SER_serb_uprising = {
 				tag = SER
 				tag = MNT
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			has_capitulated = no
@@ -178,9 +171,7 @@ SER_serb_uprising = {
 				tag = SER
 				tag = MNT
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			has_capitulated = no
@@ -226,7 +217,6 @@ SER_serb_uprising = {
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision SER_seek_chetnik_ties"
 			hidden_effect = {
-				add_political_power = -50
 				add_equipment_to_stockpile = {
 					type = infantry_equipment
 					amount = -500
@@ -332,6 +322,7 @@ SER_serb_uprising = {
 		days_remove = 25
 		visible = {
 			tag = SER
+			ITA = { has_government = national_populist }
 			NOT = {
 				has_global_flag = AUS_fifth_balkan_war_begun
 				has_war_with = ITA
@@ -344,6 +335,7 @@ SER_serb_uprising = {
 					has_war_with = VNC
 				}
 			}
+			fourth_balkan_war_ended_or_bulgaria_gave_in = yes
 		}
 		cancel_if_not_visible = yes
 		complete_effect = {
@@ -375,23 +367,21 @@ SER_serb_uprising = {
 	
 	SER_dalmatian_connections = {
 		cost = 25
-		
 		icon = GFX_decision_generic_flags
 		fire_only_once = yes
 		days_remove = 7
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_completed_focus = SER_claim_dalmatia
-			FIU = { NOT = { is_in_faction_with = AUS } }
+			FIU = { NOT = { is_ally_with = AUS } }
+			fourth_balkan_war_ended_or_bulgaria_gave_in = yes
 		}
 		available = {
 			FIU = {
 				has_cosmetic_tag = FIU_dalmatian_republic_tag
 				NOT = {
-					is_in_faction_with = AUS
+					is_ally_with = AUS
 					has_war_with = SER
 				}
 			}
@@ -418,16 +408,13 @@ SER_serb_uprising = {
 	
 	SER_supplement_panslav_attitude = {
 		cost = 25
-		
 		icon = GFX_decision_trumpet
 		fire_only_once = no
 		days_remove = 15
 		days_re_enable = 10
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_country_flag = SER_funded_seppies
 		}
 		available = {
@@ -488,16 +475,12 @@ SER_serb_uprising = {
 	SER_litter_leaflets = {
 		ai_hint_pp_cost = 40
 		cost = 20
-		
 		icon = GFX_decision_eng_trade_unions_support
-		fire_only_once = no
 		days_remove = 12
 		days_re_enable = 20
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_country_flag = SER_funded_seppies
 		}
 		available = {
@@ -606,9 +589,7 @@ SER_serb_uprising = {
 		days_re_enable = 45
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_country_flag = SER_funded_seppies
 			has_dlc_lar = yes
 		}
@@ -710,9 +691,7 @@ SER_serb_uprising = {
 		days_re_enable = 30
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_country_flag = SER_funded_seppies
 		}
 		available = {
@@ -759,24 +738,19 @@ SER_serb_uprising = {
 							}
 						}
 					}
-					else_if = {
-						limit = {
-							arms_factory > 0
-						}
-						damage_building = {
-							type = arms_factory
-							damage = 0.75
-						}
-						else_if = {
-							limit = {
-								industrial_complex > 0
-							}
-							damage_building = {
-								type = industrial_complex
-								damage = 0.75
-							}
-							
-						}
+				}
+				else_if = {
+					limit = { arms_factory > 0 }
+					damage_building = {
+						type = arms_factory
+						damage = 0.75
+					}
+				}
+				else_if = {
+					limit = { industrial_complex > 0 }
+					damage_building = {
+						type = industrial_complex
+						damage = 0.75
 					}
 				}
 			}
@@ -812,7 +786,7 @@ SER_serb_uprising = {
 		visible = {
 			tag = SER
 			NOT = {
-				is_in_faction_with = AUS
+				is_ally_with = AUS
 				country_exists = SKS
 			}
 			is_in_array = { global.bp_occupied_tag_array_SER = SKS }
@@ -857,7 +831,7 @@ SER_serb_uprising = {
 		visible = {
 			tag = SER
 			NOT = {
-				is_in_faction_with = AUS
+				is_ally_with = AUS
 				country_exists = BOS
 			}
 			is_in_array = { global.bp_occupied_tag_array_SER = BOS }
@@ -902,7 +876,7 @@ SER_serb_uprising = {
 		visible = {
 			tag = SER
 			NOT = {
-				is_in_faction_with = AUS
+				is_ally_with = AUS
 				country_exists = MNT
 			}
 			is_in_array = { global.bp_occupied_tag_array_SER = MNT }
@@ -942,7 +916,7 @@ SER_serb_uprising = {
 		visible = {
 			tag = SER
 			NOT = {
-				is_in_faction_with = AUS
+				is_ally_with = AUS
 				country_exists = SLO
 			}
 			is_in_array = { global.bp_occupied_tag_array_SER = SLO }
@@ -998,9 +972,7 @@ SER_serb_uprising = {
 				tag = SER
 				tag = MNT
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		target_trigger = {
 			FROM = {
@@ -1039,7 +1011,6 @@ SER_serb_uprising = {
 						compare = greater_than_or_equals
 					}
 				}
-				
 			}
 			has_army_experience > 15
 		}
@@ -1130,9 +1101,12 @@ SER_serb_uprising = {
 				scoped_sound_effect = "BOTDE_incoming_backer_revolt"
 				activate_mission = AUS_SER_revolt_mission
 			}
-			CRO = {
-				scoped_sound_effect = "BOTDE_incoming_backer_revolt"
-				activate_mission = AUS_SER_revolt_mission
+			if = {
+				limit = { FROM = { NOT = { tag = SLO } } }
+				CRO = {
+					scoped_sound_effect = "BOTDE_incoming_backer_revolt"
+					activate_mission = AUS_SER_revolt_mission
+				}
 			}
 		}
 		ai_will_do = {
@@ -1145,7 +1119,7 @@ SER_serb_uprising = {
 	}
 	
 	SER_revolt_mission = {
-		days_mission_timeout = 60
+		days_mission_timeout = 30
 		activation = { always = no }
 		icon = GFX_decision_revolt
 		war_with_on_timeout = AUS
@@ -1186,9 +1160,7 @@ SER_serb_uprising = {
 		fire_only_once = yes
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 			has_war_with = AUS
 			has_variable = THIS.extra_divs
 		}
@@ -1281,7 +1253,7 @@ SER_serb_uprising = {
 		visible = {
 			tag = SER
 			NOT = {
-				is_in_faction_with = AUS
+				is_ally_with = AUS
 				is_in_faction_with = FROM
 			}
 		}
@@ -1317,9 +1289,7 @@ SER_serb_uprising = {
 		fire_only_once = yes
 		visible = {
 			tag = SER
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			NOT = { has_global_flag = no_backers_allowed }
@@ -1489,6 +1459,37 @@ ROM_romanian_uprising = {
 		}
 	}
 	
+	#ROM_highlight_states_paramilitary = {
+	#	allowed = { tag = ROM }
+	#	fire_only_once = no
+	#	visible = {
+	#		has_country_flag = ROM_funded_seppies
+	#	}
+	#	icon = GFX_decision_SWI_focus_on_swiss_unity
+	#	available = {
+	#		always = no
+	#	}
+	#	highlight_states = {
+	#		highlight_state_trigger = {
+	#			OR = {
+	#				has_dynamic_modifier = {
+	#					modifier = HUN_cross_brotherhood_presence
+	#				}
+	#				has_dynamic_modifier = {
+	#					modifier = HUN_indrazneti_presence
+	#				}
+	#				has_dynamic_modifier = {
+	#					modifier = GAL_lancieri_presence
+	#				}
+	#			}
+	#		}
+	#	}
+	#	on_map_mode = decision_view_only
+	#	complete_effect = {
+	#		
+	#	}
+	#}
+	
 	ROM_influence_bukovina = {
 		cost = 20
 		available = {
@@ -1505,9 +1506,7 @@ ROM_romanian_uprising = {
 		days_remove = 15
 		visible = {
 			tag = ROM
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			is_subject = no
@@ -1533,7 +1532,7 @@ ROM_romanian_uprising = {
 				}
 				else = {
 					if = {
-						limit = { has_country_flag = AUS_evidenzbureau_minority_focus }
+						limit = { has_country_flag = AUS_evidenzbureau_focus }
 						custom_effect_tooltip = SER_minority_has_evidenzbureau_malus_tt
 						THIS_add_three_collapse = yes
 						every_core_state = {
@@ -1565,7 +1564,6 @@ ROM_romanian_uprising = {
 		}
 		ai_will_do = {
 			base = 300
-			#factor = 300
 		}
 	}
 	
@@ -1585,9 +1583,7 @@ ROM_romanian_uprising = {
 		days_remove = 15
 		visible = {
 			tag = ROM
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			is_subject = no
@@ -1613,7 +1609,7 @@ ROM_romanian_uprising = {
 				}
 				else = {
 					if = {
-						limit = { has_country_flag = AUS_evidenzbureau_minority_focus }
+						limit = { has_country_flag = AUS_evidenzbureau_focus }
 						custom_effect_tooltip = SER_minority_has_evidenzbureau_malus_tt
 						THIS_add_three_collapse = yes
 						every_core_state = {
@@ -1664,9 +1660,7 @@ ROM_romanian_uprising = {
 		days_remove = 15
 		visible = {
 			tag = ROM
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			is_subject = no
@@ -1692,7 +1686,7 @@ ROM_romanian_uprising = {
 				}
 				else = {
 					if = {
-						limit = { has_country_flag = AUS_evidenzbureau_minority_focus }
+						limit = { has_country_flag = AUS_evidenzbureau_focus }
 						custom_effect_tooltip = SER_minority_has_evidenzbureau_malus_tt
 						THIS_add_two_collapse = yes
 						every_core_state = {
@@ -1735,9 +1729,7 @@ ROM_romanian_uprising = {
 		days_remove = 15
 		visible = {
 			tag = ROM
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			is_subject = no
@@ -1853,7 +1845,7 @@ ROM_romanian_uprising = {
 			set_global_flag = no_4_months
 			FROM = {
 				set_country_flag = BPTROLL_revolt_start
-				save_global_event_target_as = BOTDE_backer_revolt_tag
+				save_global_event_target_as = BOTDE_backer_revolt_tag_2
 				set_global_flag = BPTROLL_revolt_incoming
 				THIS_add_ten_collapse = yes
 				set_variable_to_random = {
@@ -1871,11 +1863,7 @@ ROM_romanian_uprising = {
 				activate_mission = AUS_ROM_revolt_mission
 			}
 			if = {
-				limit = {
-					FROM = {
-						tag = BUK
-					}
-				}
+				limit = { FROM = { tag = BUK } }
 				var:80.owner = {
 					scoped_sound_effect = "BOTDE_incoming_backer_revolt"
 					activate_mission = AUS_ROM_revolt_mission
@@ -1894,7 +1882,7 @@ ROM_romanian_uprising = {
 	}
 	
 	ROM_revolt_mission = {
-		days_mission_timeout = 60
+		days_mission_timeout = 30
 		activation = { always = no }
 		icon = GFX_decision_revolt
 		war_with_on_timeout = AUS
@@ -1905,10 +1893,10 @@ ROM_romanian_uprising = {
 			OR = {
 				AND = {
 					if = {
-						limit = { any_country = { has_event_target = BOTDE_backer_revolt_tag } }
+						limit = { any_country = { has_event_target = BOTDE_backer_revolt_tag_2 } }
 						OR = {
-							ROM = { owns_state = event_target:BOTDE_backer_revolt_tag.capital_scope }
-							NOT = { is_in_array = { global.bp_occupied_tag_array_ROM = event_target:BOTDE_backer_revolt_tag } }
+							ROM = { owns_state = event_target:BOTDE_backer_revolt_tag_2.capital_scope }
+							NOT = { is_in_array = { global.bp_occupied_tag_array_ROM = event_target:BOTDE_backer_revolt_tag_2 } }
 						}
 					}
 					else = { always = no }
@@ -1940,9 +1928,7 @@ ROM_romanian_uprising = {
 		days_remove = 25
 		visible = {
 			tag = ROM
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		state_target = yes
 		target_trigger = {
@@ -1952,45 +1938,48 @@ ROM_romanian_uprising = {
 						tag = AUS
 						tag = HUN
 						tag = GAL
+						AND = {
+							OR = {
+								tag = WSU
+								tag = UKR
+							}
+							is_ally_with = AUS
+						}
 					}
 				}
-				#any_owned_state = {
-					OR = {
-						AND = {
-							OR = {
-								is_claimed_by = TRS
-								is_core_of = TRS
-							}
-							has_dynamic_modifier = {
-								modifier = HUN_cross_brotherhood_presence
-							}
+				OR = {
+					AND = {
+						OR = {
+							is_claimed_by = TRS
+							is_core_of = TRS
 						}
-						
-						AND = {
-							OR = {
-								is_claimed_by = BAN
-								is_core_of = BAN
-							}
-							has_dynamic_modifier = {
-								modifier = HUN_indrazneti_presence
-							}
-						}
-						
-						AND = {
-							OR = {
-								is_claimed_by = BUK
-								is_core_of = BUK
-							}
-							has_dynamic_modifier = {
-								modifier = GAL_lancieri_presence
-							}
+						has_dynamic_modifier = {
+							modifier = HUN_cross_brotherhood_presence
 						}
 					}
-					NOT = {
-						has_state_flag = BOTDE_resistance_recruited
+					AND = {
+						OR = {
+							is_claimed_by = BAN
+							is_core_of = BAN
+						}
+						has_dynamic_modifier = {
+							modifier = HUN_indrazneti_presence
+						}
 					}
-					resistance > 0.5
-				#}
+					AND = {
+						OR = {
+							is_claimed_by = BUK
+							is_core_of = BUK
+						}
+						has_dynamic_modifier = {
+							modifier = GAL_lancieri_presence
+						}
+					}
+				}
+				NOT = {
+					has_state_flag = BOTDE_resistance_recruited
+				}
+				resistance > 0.5
 			}
 		}
 		available = {
@@ -2017,7 +2006,6 @@ ROM_romanian_uprising = {
 						}
 					}
 				}
-				
 				BAN = {
 					custom_trigger_tooltip = {
 						tooltip = BAN_revolt_req
@@ -2036,7 +2024,6 @@ ROM_romanian_uprising = {
 						}
 					}
 				}
-				
 				BUK = {
 					custom_trigger_tooltip = {
 						tooltip = BUK_revolt_req
@@ -2068,16 +2055,7 @@ ROM_romanian_uprising = {
 		remove_effect = {
 			custom_effect_tooltip = ROM_extra_revolt_division
 			if = {
-				limit = {
-					TRS = {
-						is_claim_or_core_of_PREV = yes
-					}
-					NOT = {
-						BAN = {
-							is_claim_or_core_of_PREV = yes
-						}
-					}
-				}
+				limit = { 84 = { is_claim_or_core_of_PREV = yes } }
 				TRS = {
 					random_core_state = {
 						limit = {
@@ -2094,13 +2072,8 @@ ROM_romanian_uprising = {
 					THIS_add_three_collapse = yes
 				}
 			}
-			
 			if = {
-				limit = {
-					BAN = {
-						is_claim_or_core_of_PREV = yes
-					}
-				}
+				limit = { 82 = { is_claim_or_core_of_PREV = yes } }
 				BAN = {
 					random_core_state = {
 						limit = {
@@ -2117,13 +2090,8 @@ ROM_romanian_uprising = {
 					THIS_add_three_collapse = yes
 				}
 			}
-			
 			if = {
-				limit = {
-					BUK = {
-						is_claim_or_core_of_PREV = yes
-					}
-				}
+				limit = { 713 = { is_claim_or_core_of_PREV = yes } }
 				BUK = {
 					random_core_state = {
 						limit = {
@@ -2180,9 +2148,7 @@ ROM_romanian_uprising = {
 				tag = ROM
 				tag = RRM
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			NOT = {
@@ -2234,15 +2200,10 @@ ROM_romanian_uprising = {
 					FROM = {
 						AUS_change_minority_paramilitary_transylvanian = yes
 					}
+					custom_effect_tooltip = BOTDE_paramilitary_goodstuff
 					set_variable = { FROM.success_value_opp = 0 }
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_pacified"
-						FROM = {
-							state_event = {
-								id = sksbts.0
-								days = 45
-							}
-						}
 						if = {
 							limit = {
 								TRS = {
@@ -2256,9 +2217,7 @@ ROM_romanian_uprising = {
 								set_country_flag = BP_5BW_meeting
 							}
 							ROM = {
-								country_event = {
-									id = botdepact.1
-								}
+								country_event = botdepact.1
 							}
 						}
 					}
@@ -2268,7 +2227,6 @@ ROM_romanian_uprising = {
 					add_to_variable = { FROM.success_value_opp = 1 }
 					custom_effect_tooltip = SKS_more_likely_to_succeed
 					army_experience = -2
-					add_political_power = -5
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_fail"
 					}
@@ -2311,9 +2269,7 @@ ROM_romanian_uprising = {
 				tag = ROM
 				tag = RRM
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			NOT = {
@@ -2366,14 +2322,9 @@ ROM_romanian_uprising = {
 						AUS_change_minority_paramilitary_banatian = yes
 					}
 					set_variable = { FROM.success_value_opp = 0 }
+					custom_effect_tooltip = BOTDE_paramilitary_goodstuff
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_pacified"
-						FROM = {
-							state_event = {
-								id = sksbts.0
-								days = 45
-							}
-						}
 						if = {
 							limit = {
 								BAN = {
@@ -2387,22 +2338,16 @@ ROM_romanian_uprising = {
 								set_country_flag = BP_5BW_meeting
 							}
 							ROM = {
-								country_event = {
-									id = botdepact.1
-								}
+								country_event = botdepact.1
 							}
 						}
 					}
 					FROM = { add_resistance = -5 }
 				}
 				65 = {
-					add_to_variable = {
-						var = FROM.success_value_opp
-						value = 1
-					}
+					add_to_variable = { FROM.success_value_opp = 1 }
 					custom_effect_tooltip = SKS_more_likely_to_succeed
 					army_experience = -2
-					add_political_power = -5
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_fail"
 					}
@@ -2445,9 +2390,7 @@ ROM_romanian_uprising = {
 				tag = ROM
 				tag = RRM
 			}
-			NOT = {
-				is_in_faction_with = AUS
-			}
+			NOT = { is_ally_with = AUS }
 		}
 		available = {
 			NOT = {
@@ -2500,30 +2443,17 @@ ROM_romanian_uprising = {
 						AUS_change_minority_paramilitary_bukovinian = yes
 					}
 					set_variable = { FROM.success_value_opp = 0 }
+					custom_effect_tooltip = BOTDE_paramilitary_goodstuff
 					hidden_effect = {
 						scoped_sound_effect = "AUS_paramilitary_pacified"
-						FROM = {
-							state_event = {
-								id = sksbts.0
-								days = 45
-							}
-						}
 						if = {
-							limit = {
-								BUK = {
-									NOT = {
-										has_country_flag = BP_5BW_met
-									}
-								}
-							}
+							limit = { BUK = { NOT = { has_country_flag = BP_5BW_met } } }
 							BUK = {
 								save_global_event_target_as = BP_meetant
 								set_country_flag = BP_5BW_meeting
 							}
 							ROM = {
-								country_event = {
-									id = botdepact.1
-								}
+								country_event = botdepact.1
 							}
 						}
 					}
@@ -2631,11 +2561,11 @@ ROM_romanian_uprising = {
 							tag = AUS
 							tag = HUN
 						}
-						is_in_faction_with = HUN
+						is_ally_with = HUN
 					}
 					country_event = {
 						id = botdepact.22
-						days = 5
+						days = 18
 					}
 				}
 			}
@@ -2991,7 +2921,7 @@ foreign_politics = {
 				has_country_flag = SER_funded_seppies
 				has_country_flag = ROM_funded_seppies
 			}
-			has_global_flag = balkan_war_ended
+			fourth_balkan_war_ended_or_bulgaria_gave_in = yes
 		}
 		available = {
 			NOT = {
@@ -3087,7 +3017,43 @@ foreign_politics = {
 			}
 		}
 		ai_will_do = {
-			factor = 100
+			base = 100
+		}
+	}
+
+	SER_demand_vojvodina_decision = {
+		icon = infiltrate_state
+		cost = 50
+		days_remove = 24
+		visible = {
+			tag = SER
+			has_completed_focus = SER_conquer_vojvodina
+		}
+		available = {
+			any_state_of  = {
+				target = { 45 875 }
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove SER_demand_vojvodina_decision"
+			create_wargoal = {
+				target = 45.owner
+				type = annex_everything
+			}
+			if = {
+				limit = {
+					var:45.owner = { NOT = { owns_state = 875 } }
+					var:875.owner = { NOT = { is_ally_with = ROOT } }
+				}
+				create_wargoal = {
+					target = 875.owner
+					type = annex_everything
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
 		}
 	}
 	
@@ -3107,6 +3073,8 @@ foreign_politics = {
 					AND = {
 						tag = UKR
 						NOT = { has_war_with = RUS }
+						UKR_vasyl_in_power = no
+						UKR_vasyl_president_in_power = no
 					}
 					AND = {
 						tag = POL

@@ -158,11 +158,19 @@ FIU_coup_raise = {
 					country_event = {
 						id = nufiucoup.[COUP_EVENT_NUMBER]
 						days = 3
-						random_days = 10
-						random_hours = 240
+						random_days = 2
+						random_hours = 48
 					}
 				}
 				COUP_EVENT_NUMBER = "[?FIU_coup_value]"
+			}
+			if = {
+				limit = { check_variable = { FIU_coup_value = 5 } }
+				country_event = {
+					id = nufiu.9
+					days = 8
+					random_days = 4
+				}
 			}
 		}
 	}
@@ -730,6 +738,24 @@ FIU_gain_italian_commanders = {
 				limit = { has_trait = FIU_pro_italy_trait }
 				set_nationality = FIU
 			}
+			every_scientist = {
+				limit = { has_trait = FIU_pro_italy_trait_scientist }
+				set_nationality = FIU
+			}
+		}
+	}
+}
+
+FIU_lose_italian_commanders = {
+	custom_override_tooltip = {
+		tooltip = FIU_italian_unit_leaders_lose
+		every_unit_leader = {
+			limit = { has_trait = FIU_pro_italy_trait }
+			set_nationality = NSW
+		}
+		every_scientist = {
+			limit = { has_trait = FIU_pro_italy_trait_scientist }
+			set_nationality = NSW
 		}
 	}
 }
@@ -902,48 +928,183 @@ FIU_add_one_of_every_resource_state_has_to_dynamic_mod = {
 				oil > 0
 			}
 		}
-		custom_effect_tooltip = FIU_add_one_of_every_resource_state_has_to_dynamic_mod_tt
+		if = {
+			limit = { check_variable = { dynamic_mod_is_econ_mod > 0 } }
+			custom_effect_tooltip = FIU_add_one_of_every_resource_state_has_to_money_dynamic_mod_tt
+		}
+		else_if = {
+			limit = { check_variable = { dynamic_mod_is_clean_mod > 0 } }
+			custom_effect_tooltip = FIU_add_one_of_every_resource_state_has_to_clean_dynamic_mod_tt
+		}
+		else = {
+			custom_effect_tooltip = FIU_add_one_of_every_resource_state_has_to_dynamic_mod_tt
+		}
 		if = {
 			limit = { steel > 0 }
-			add_to_variable = { FIU.FIU_steel_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_steel_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_steel_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_steel_tt
 		}
 		if = {
 			limit = { aluminium > 0 }
-			add_to_variable = { FIU.FIU_aluminium_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_aluminium_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_aluminium_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_aluminium_tt
 		}
 		if = {
 			limit = { rubber > 0 }
-			add_to_variable = { FIU.FIU_rubber_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_rubber_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_rubber_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_rubber_tt
 		}
 		if = {
 			limit = { tungsten > 0 }
-			add_to_variable = { FIU.FIU_tungsten_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_tungsten_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_tungsten_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_tungsten_tt
 		}
 		if = {
 			limit = { chromium > 0 }
-			add_to_variable = { FIU.FIU_chromium_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_chromium_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_chromium_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_chromium_tt
 		}
 		if = {
 			limit = { coal > 0 }
-			add_to_variable = { FIU.FIU_coal_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_coal_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_coal_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_coal_tt
 		}
 		if = {
 			limit = { oil > 0 }
-			add_to_variable = { FIU.FIU_oil_var = FIU.resource_add_amount }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { dynamic_mod_is_econ_mod > 0 }
+						check_variable = { dynamic_mod_is_clean_mod > 0 }
+					}
+				}
+				add_to_variable = { FIU.FIU_clean_oil_var = FIU.resource_add_amount }
+			}
+			else = {
+				add_to_variable = { FIU.FIU_oil_var = FIU.resource_add_amount }
+			}
 			custom_effect_tooltip = FIU_add_one_oil_tt
 		}
 		if = {
-			limit = { FIU = { NOT = { has_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } } } }
-			custom_effect_tooltip = tooltip_white_line
-			FIU = { add_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } }
+			limit = { check_variable = { dynamic_mod_is_econ_mod > 0 } }
+			if = {
+				limit = { FIU = { NOT = { has_dynamic_modifier = { modifier = FIU_money_gains_modifier } } } }
+				custom_effect_tooltip = tooltip_white_line
+				FIU = { add_dynamic_modifier = { modifier = FIU_money_gains_modifier } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { dynamic_mod_is_clean_mod > 0 } }
+			if = {
+				limit = { FIU = { NOT = { has_dynamic_modifier = { modifier = FIU_clean_gains_modifier } } } }
+				custom_effect_tooltip = tooltip_white_line
+				FIU = { add_dynamic_modifier = { modifier = FIU_clean_gains_modifier } }
+			}
+		}
+		else = {
+			if = {
+				limit = { FIU = { NOT = { has_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } } } }
+				custom_effect_tooltip = tooltip_white_line
+				FIU = { add_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } }
+			}
 		}
 		custom_effect_tooltip = tooltip_white_line
+	}
+}
+
+FIU_clean_the_uskokenflotte_effect = {
+	custom_override_tooltip = {
+		tooltip = FIU_cleaning_the_uskokenflotte_tt
+		set_global_flag = FIU_clean_uskokenflotte
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FIU_piracy_gains_modifier } }
+			remove_dynamic_modifier = { modifier = FIU_piracy_gains_modifier }
+			add_dynamic_modifier = { modifier = FIU_clean_gains_modifier }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FIU_money_gains_modifier } }
+			remove_dynamic_modifier = { modifier = FIU_money_gains_modifier }
+			add_to_variable = { FIU.FIU_clean_political_power_gain_var = 0.05 }
+		}
+		add_to_variable = { FIU.FIU_clean_steel_var = FIU.FIU_steel_var }
+		add_to_variable = { FIU.FIU_clean_aluminium_var = FIU.FIU_aluminium_var }
+		add_to_variable = { FIU.FIU_clean_rubber_var = FIU.FIU_rubber_var }
+		add_to_variable = { FIU.FIU_clean_tungsten_var = FIU.FIU_tungsten_var }
+		add_to_variable = { FIU.FIU_clean_chromium_var = FIU.FIU_chromium_var }
+		add_to_variable = { FIU.FIU_clean_coal_var = FIU.FIU_coal_var }
+		add_to_variable = { FIU.FIU_clean_oil_var = FIU.FIU_oil_var }
+		if = {
+			limit = { has_country_flag = FIU_is_a_fart_smella }
+			set_variable = { FIU.fart_smella_frame_var = 1 }
+			set_country_flag = FIU_is_a_smart_fella
+			clr_country_flag = FIU_is_a_fart_smella
+		}
 	}
 }
 
@@ -971,6 +1132,20 @@ FIU_remove_zadar_mayor_effect = {
 }
 
 FIU_no_more_governor_setup = {
+	create_country_leader = {
+		name = "Nedjeljko Dinko Šuljak"
+		desc = "FIU_SULJAK_DESC"
+		picture = "gfx/leaders/FIU/FIU_Dinko_Suljak.png"
+		expire = "1.1.1"
+		ideology = soclib_agrarianism_subtype
+	}
+	create_country_leader = {
+		name = "Andrea Ossoinack"
+		desc = "FIU_OSSOINACK_DESC"
+		picture = "gfx/leaders/FIU/FIU_Andrea_Ossoinack.png"
+		expire = "1.1.1"
+		ideology = free_market_capitalist_subtype
+	}
 	create_country_leader = {
 		name = "Riccardo Zanella"
 		desc = "FIU_ZANELLA_DESC"
@@ -1068,6 +1243,10 @@ FIU_clear_all_path_flags = {
 	if = {
 		limit = { has_country_flag = FIU_coffer_crisis }
 		clr_country_flag = FIU_coffer_crisis
+	}
+	if = {
+		limit = { has_country_flag = FIU_ossoinack }
+		clr_country_flag = FIU_ossoinack
 	}
 }
 
@@ -1189,6 +1368,11 @@ FIU_istrian_revolution_effect = {
 		country_event = {
 			id = nufiucoup.21
 			days = 7
+		}
+		country_event = {
+			id = nufiu.10
+			days = 10
+			random_days = 4
 		}
 	}
 }

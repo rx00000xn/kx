@@ -17,8 +17,8 @@ country_event = { #debug
 
 	option = { #Egads!
 		name = licdebug.0.a
-		LIC_vibe_check_famine = yes
-		log = "[?govt_readiness_neg_max]"
+		set_variable = { LIC.ARZ_CHANCE = LIC.ph_min_export }
+			multiply_variable = { ARZ_CHANCE = -100 }
 	}
 }
 
@@ -35,12 +35,7 @@ country_event = { #debug
 
 	option = { #Egads!
 		name = licdebug.1.a
-		remove_dynamic_modifier = {
-				modifier = LIC_shadow_empire_dynmod
-			}
-			#add_dynamic_modifier = {
-			#	modifier = LIC_shadow_empire_dynmod
-			#}
+		LIC_add_hh = yes
 	}
 }
 
@@ -120,15 +115,15 @@ country_event = { #Death of Franz I
 	title = lic.3.t
 	desc = lic.3.d
 	
-	picture = GFX_event_LIC_franz_i
+	picture = GFX_event_LIC_franz_i_death
 
 	fire_only_once = yes
 
 	is_triggered_only = yes
 
-	option = { #Egads!
+	option = { #Hail to thee, Franz Joseph II!
 		name = lic.3.a
-		add_political_power = -100
+		add_political_power = -50
 		add_stability = -0.15
 		set_country_flag = LIC_franz_josef_ii_flag
 		create_country_leader = {
@@ -187,6 +182,25 @@ country_event = { #Death of Franz I
 			expire = "1.1.1"
 			ideology = liberalized_syndicalism_subtype
 		}
+		if = {
+			limit = {
+				ALA = {
+					has_country_leader = {
+						name = "Franz Joseph I"
+						ruling_only = yes
+					}
+				}
+			}
+			ALA = {
+				create_country_leader = {
+					name = "Franz Joseph II"
+					desc = "LIC_FRANZ_II_DESC"
+					picture = "gfx/leaders/ALA/Portrait_ALA_Franz_Joseph_II.png"
+					expire = "1.1.1"
+					ideology = absolute_monarchy_subtype
+				}
+			}
+		}
 		hidden_effect = {
 			country_event = {
 				id = licflavor.8
@@ -195,7 +209,7 @@ country_event = { #Death of Franz I
 			}
 			news_event = {
 				id = licnews.1
-				days = 1
+				hours = 4
 			}
 			random_unit_leader = {
 				limit = { has_id = 811870 }
@@ -686,13 +700,14 @@ country_event = { #The VDBL Mounts a Coup!
 			remove_dynamic_modifier = {
 				modifier = LIC_shadow_empire_dynmod
 			}
-		}
+		} 
 		remove_dynamic_modifier = { modifier = LIC_princely_holdings_idea }
 		country_event = {
 			id = lic.10
 			days = 10
 			random = 240
 		}
+		hidden_effect = { LIC = { every_unit_leader = { limit = { is_liechtensteiner_general = yes } set_nationality = NSW } } }
 	}
 }
 
@@ -744,7 +759,19 @@ country_event = { #Habsburg Loyalists Arrive
 
 	fire_only_once = yes
 
-	is_triggered_only = yes
+	is_triggered_only = no
+	
+	trigger = {
+		AUS = {
+			has_global_flag = AUS_collapsed
+			NOT = {
+				AUS_habsburg_in_charge = yes
+				AUS_habsburg_in_charge_regent = yes
+				AUS_habsburg_in_charge_junta = yes
+			}
+		}
+		has_completed_focus = LIC_keep_austrian
+	}
 	
 	option = { #It shall be used wisely.
 		name = lic.15.a
@@ -1068,7 +1095,7 @@ country_event = { #Famine in the Weltkrieg
 		set_country_flag = LIC_stockpiling_flag
 		set_variable = { LIC.govt_readiness = 0.05 }
 		set_variable = { LIC.weekly_readiness = -0.004 }
-		set_variable = { LIC.LIC_quota_num = 1 }
+		set_variable = { LIC.LIC_quota_num = 0 }
 		activate_mission = LIC_quota_mission
 		hidden_effect = {
 			country_event = {
@@ -1299,6 +1326,7 @@ country_event = { #The Occupation Government
 				save_global_event_target_as = LIC_allied_nation
 			}
 		}
+		country_event = { id = lic.24 days = 20 random_days = 20 }
 	}
 }
 
@@ -1508,17 +1536,48 @@ country_event = { #Who shall lead Vaduz-Schellenberg?
 	
 	picture = GFX_event_LIC_kieber
 
-	fire_only_once = yes
+	fire_only_once = no
 
 	is_triggered_only = yes
 
 	option = { #Return their Princes!
 		name = lic.27.a
+		trigger = { NOT = { has_country_flag = foreign_liechtensteins_denied } }
 		add_stability = 0.1
 		add_political_power = 50
 		if = {
 			limit = {
 				#If Liechtenstein-Alaska or Liechtenstein-Britain exists... must ask if they want to Switch Teams
+				OR = {
+					ENG = {
+						has_country_leader = { name = "Francis Joseph I" ruling_only = yes }
+					}
+					ALA = {
+						has_country_flag = ALA_purchase_liechtenstein
+					}
+				}
+			}
+			custom_effect_tooltip = LIC_need_perms
+			if = {
+				limit = {
+					ENG = {
+						has_country_leader = { name = "Francis Joseph I" ruling_only = yes }
+					}
+					NOT = {
+						ALA = { has_country_flag = ALA_purchase_liechtenstein is_ai = no }
+					}
+				}
+				ENG = { country_event = lic.112 } #russia wants us to rejoin
+				else_if = {
+					if = {
+						limit = {
+							ALA = {
+								has_country_flag = ALA_purchase_liechtenstein
+							}
+						}
+						ALA = { country_event = lic.112 } #russia wants us to rejoin
+					}
+				}
 			}
 			else = {
 				set_cosmetic_tag = LIC
@@ -1579,8 +1638,16 @@ country_event = { #Who shall lead Vaduz-Schellenberg?
 					ideology = liberalized_syndicalism_subtype
 				}
 				country_event = licflavor.62
+				custom_effect_tooltip = LIC_retrieve_generals
+				hidden_effect = {
+					NSW = {
+						LIC_retrieve_generals_NSW = yes
+					}
+				}
 			}
 		}
+		
+		
 	}
 	option = { #Restore civilian rule.
 		name = lic.27.b
@@ -1640,6 +1707,13 @@ country_event = { #Who shall lead Vaduz-Schellenberg?
 		set_politics = {
 			ruling_party = social_conservative
 		}
+		remove_all_ministers = yes
+		add_ideas = {
+			LIC_Josef_Hoop_hog_sco
+			LIC_Anton_Frommelt_for_sco
+			LIC_Josef_Ospelt_sec_sco
+			LIC_Otto_Buehler_eco_sco
+		}
 		add_popularity = {
 			ideology = social_conservative
 			popularity = 0.05
@@ -1648,9 +1722,16 @@ country_event = { #Who shall lead Vaduz-Schellenberg?
 	}
 	
 	option = { #The VU!
-		name = lic.28.a
+		name = lic.28.b
 		set_politics = {
 			ruling_party = market_liberal
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+			LIC_Otto_Schaedler_hog_npo
+			LIC_Alois_Vogt_for_npo
+			LIC_Ferdinand_Heidegger_eco_mli
+			LIC_Alois_Ritter_sec_mli
 		}
 		add_popularity = {
 			ideology = market_liberal
@@ -1660,9 +1741,16 @@ country_event = { #Who shall lead Vaduz-Schellenberg?
 	}
 	
 	option = { #The UEK!
-		name = lic.28.a
+		name = lic.28.c
 		set_politics = {
 			ruling_party = social_democrat
+		}
+		remove_all_ministers = yes
+		add_ideas = {
+			LIC_Gustav_Schaedler_hog_sde
+			LIC_Josef_Sele_for_syn
+			LIC_Wilhelm_Beck_eco_sde
+			LIC_Emil_Risch_sec_syn
 		}
 		add_popularity = {
 			ideology = social_democrat
@@ -1874,6 +1962,7 @@ country_event = { #Second Weltkrieg
 		LIC_readiness_take_15 = yes
 		LIC_readiness_weekly_decrease_2 = yes
 		set_country_flag = LIC_2wk
+		hidden_effect = { country_event = { id = lic.35 days = 20 random_days = 10 } }
 	}
 }
 
@@ -2183,7 +2272,11 @@ country_event = { #Conclusion of the Stockpile Program
 					LIC_restore_hh = yes
 				}
 			}
-			set_variable = { weekly_readiness = -0.004 }
+			if = {
+				limit = { has_country_flag = LIC_bonus_readiness_post_minigame }
+				set_variable = { weekly_readiness = 0.002 }
+				else = { set_variable = { weekly_readiness = -0.004 } }
+			}
 			if = {
 				limit = {
 					check_variable = {
@@ -2820,6 +2913,7 @@ country_event = { #Aryans Restored to Their Natural Home (capital)
 	option = { #Vaduz is hallowed ground.
 		name = lic.59.a
 		add_political_power = 25
+		set_variable = { LIC.aryan_capital = 1235 }
 	}
 	
 	option = { #Berlin is the ancient capital anyhow.
@@ -2827,7 +2921,8 @@ country_event = { #Aryans Restored to Their Natural Home (capital)
 		trigger = {
 			owns_state = 64
 		}
-		set_capital = { state = 64 }
+		set_capital = { state = 64 remember_old_capital = no }
+		set_variable = { LIC.aryan_capital = 64 }
 	}
 	
 	option = { #Vienna is the ancient capital anyhow.
@@ -2835,7 +2930,8 @@ country_event = { #Aryans Restored to Their Natural Home (capital)
 		trigger = {
 			owns_state = 1137
 		}
-		set_capital = { state = 1137 }
+		set_capital = { state = 1137 remember_old_capital = no }
+		set_variable = { LIC.aryan_capital = 1137 }
 	}
 	
 }
@@ -3363,6 +3459,7 @@ country_event = { #Liechtenstein's Place in the Volk
 			add_idea = LIC_der_umbruch_idea_GER
 			remove_idea = LIC_der_umbruch_idea
 		}
+		custom_effect_tooltip = LIC_germany_coring_first
 	}
 	
 	option = { #Follow the Greater Germany, grossdeutscher, idea.
@@ -3371,6 +3468,7 @@ country_event = { #Liechtenstein's Place in the Volk
 			add_idea = LIC_der_umbruch_idea_AUS
 			remove_idea = LIC_der_umbruch_idea
 		}
+		custom_effect_tooltip = LIC_austria_coring_first
 	}
 }
 
@@ -3385,7 +3483,7 @@ country_event = { #Fifth Balkan War Causes Market Uncertainty
 
 	is_triggered_only = yes
 
-	option = { #Follow the Little German, kleindeutscher, idea.
+	option = { #Hell naw!
 		name = lic.73.a
 		LIC_readiness_weekly_decrease_025 = yes
 		if = {
@@ -3896,14 +3994,7 @@ country_event = { #Flight of the Princely Family
 		name = lic.84.a
 		every_unit_leader = {
 			limit = {
-				OR = {
-					has_id = 811867
-					has_id = 811868
-					has_id = 811869
-					has_id = 811870
-					has_id = 811871
-					has_id = 811872
-				}
+				is_liechtensteiner_general = yes
 			}
 			set_nationality = NSW
 		}
@@ -3951,6 +4042,18 @@ country_event = { #A Common Aryan Army
 			defense_skill = 1
 			planning_skill = 1
 			logistics_skill = 1
+		}
+		hidden_effect = {
+			if = { limit = { has_country_flag = LIC_army_portrait_swap }
+				every_unit_leader = {
+					limit = { has_id = 811873 } #Alfons Goop
+					set_leader_portrait = LIC_Alfons_Goop_Army
+				}
+				every_unit_leader = {
+					limit = { has_id = 811874 } #Hugo Meier
+					set_leader_portrait = LIC_Hugo_Meier_Army
+				}
+			}
 		}
 	}
 }
@@ -4837,6 +4940,12 @@ country_event = { #Realization of a Party
 
 	is_triggered_only = yes
 	
+	trigger = {
+		NOT = {
+			has_country_flag = LIC_occupied_govt
+		}
+	}
+	
 	option = { #
 		name = lic.lic.a
 		if = {
@@ -4906,6 +5015,13 @@ country_event = { #Challenging the Political Establishment?
 
 	is_triggered_only = yes
 	
+	trigger = {
+		NOT = {
+			has_country_flag = LIC_occupied_govt
+		}
+	}
+	
+	
 	option = { #We still need more change.
 		name = lic.110.a
 		custom_effect_tooltip = LIC_allow_specials_in_1939_election
@@ -4922,6 +5038,626 @@ country_event = { #Challenging the Political Establishment?
 		decrease_ruling_party_popularity_by_5 = yes
 	}
 }
+
+country_event = { #REMINDER: TAKE YOUR ACTS
+	id = lic.111
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.111" }
+	title = lic.111.t
+	desc = lic.111.d
+	
+	picture = GFX_event_LIC_kieber
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	trigger = {
+		NOT = {
+			OR = {
+				has_country_flag = LIC_PGR
+				has_country_flag = LIC_CARA
+			}
+		}
+	}
+	
+	
+	option = { #We'll get it done
+		name = lic.111.a
+		custom_effect_tooltip = LIC_reminder_for_PGR_CARA
+	}
+}
+
+country_event = { #Liechtenstein-led ALA/RUS- Russia proposes to restore the Prince
+	id = lic.112
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.11@" }
+	title = {
+		text = lic.112.t_ENG
+		trigger = {
+			tag = ENG
+		}
+	}
+	desc = {
+		text = lic.112.d_ENG
+		trigger = {
+			tag = ENG
+		}
+	}
+	
+	title = {
+		text = lic.112.t_ALA
+		trigger = {
+			tag = ALA
+		}
+	}
+	desc = {
+		text = lic.112.d_ALA
+		trigger = {
+			tag = ALA
+		}
+	}
+	
+	picture = GFX_event_LIC_kieber
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = { #Yes
+		name = lic.112.a
+		ai_chance = { factor = 50 }
+		if = {
+			limit = {
+				ALA = { has_country_flag = ALA_purchase_liechtenstein }
+			}
+			LIC = { faction_leader = { add_to_faction = ALA } }
+		}
+		if = {
+			limit = {
+				ENG = { has_country_leader = { name = "Francis Joseph I" ruling_only = yes } }
+			}
+			LIC = { faction_leader = { add_to_faction = ENG } }
+		}
+		FROM = {
+			set_cosmetic_tag = LIC
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = austropopulism_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = authoritarian_democrat_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = national_conservative_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = marlib_austropopulism_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = social_liberal_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = social_democrat_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = moderate_socialist_subtype
+			}
+			create_country_leader = {
+				name = "Franz Josef II"
+				desc = "LIC_FRANZ_II_DESC"
+				picture = "gfx/leaders/LIC/LIC_Franz_Joseph_II.png"
+				expire = "1.1.1"
+				ideology = liberalized_syndicalism_subtype
+			}
+			country_event = licflavor.62
+			set_country_flag = foreign_liechtensteins_accepted
+			country_event = lic.113
+		}
+	}
+	
+	option = { #No
+		name = lic.112.b
+		ai_chance = { factor = 10 modifier = { factor = 0 LIC = { is_ai = no } } }
+		FROM = {
+			set_country_flag = foreign_liechtensteins_denied
+			country_event = lic.113
+		}
+	}	
+}
+
+country_event = { #FROM GETLEADER RESPONSE
+	id = lic.113
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.113" }
+	title = {
+		text = lic.113.t_yes
+		trigger = {
+			has_country_flag = foreign_liechtensteins_accepted
+		}
+	}
+	title = {
+		text = lic.113.t_no
+		trigger = {
+			has_country_flag = foreign_liechtensteins_denied
+		}
+	}
+	desc = {
+		text = lic.113.d_yes
+		trigger = {
+			has_country_flag = foreign_liechtensteins_accepted
+		}
+	}
+	desc = {
+		text = lic.113.d_no
+		trigger = {
+			has_country_flag = foreign_liechtensteins_denied
+		}
+	}
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = no
+	
+	is_triggered_only = yes
+	
+	option = { #Yay
+		name = lic.113.a
+		trigger = { has_country_flag = foreign_liechtensteins_accepted }
+		custom_effect_tooltip = LIC_retrieve_generals
+		hidden_effect = {
+			NSW = {
+				LIC_retrieve_generals_NSW = yes
+			}
+		}
+	}
+	
+	option = { #Nay
+		name = lic.113.b
+		trigger = { has_country_flag = foreign_liechtensteins_denied }
+		country_event = lic.27
+	}
+}
+
+country_event = { #Industrial Boom
+	id = lic.114
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.114" }
+	title = lic.114.t
+	desc = lic.114.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	trigger = {
+		num_of_factories > 34
+		tag = LIC
+	}
+	
+	option = { #Great news!
+		name = lic.114.a
+		add_ideas = LIC_industrial_boom
+	}
+}
+
+#### EVENT CHAIN 1: BUILD A BEAR OF BUFFS
+
+country_event = { #Landtag debates the direction of the economy
+	id = lic.115
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.115" }
+	title = lic.115.t
+	desc = lic.115.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #The traditional agricultural sector.
+		name = lic.115.a
+		activate_mission = LIC_landtag_agriculture_1
+		custom_effect_tooltip = LIC_mission_uses_stockpile
+		
+	}
+	
+	option = { #Focus on the new industrial sector.
+		name = lic.115.b
+		activate_mission = LIC_landtag_factories_1
+		custom_effect_tooltip = LIC_mission_uses_factories
+		
+	}
+	
+	option = { #The service and banking sector.
+		name = lic.115.c
+		activate_mission = LIC_landtag_service_1
+		custom_effect_tooltip = LIC_mission_uses_HH
+		
+	}
+	
+	option = { #Nothing
+		name = lic.115.e
+	}
+}
+
+country_event = { #Landtag debates the direction of the economy 2
+	id = lic.116
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.116" }
+	title = lic.116.t
+	desc = {
+		text = lic.116.d0f #These descriptions will need a scripted loc key depending on what path you took in the prior event, detailing hints for what combos are good and what aren't.
+		trigger = {
+			check_variable = { var = LIC.failures value = 0 compare = equals }
+		}
+	}
+	desc = {
+		text = lic.116.d1f #Even though you won't have any complete quota this is still important; your bonus will just be weaker if you fail.
+		trigger = {
+			check_variable = { var = LIC.failures value = 1 compare = equals }
+		}
+	}
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #The traditional agricultural sector.
+		name = lic.116.a
+		activate_mission = LIC_landtag_agriculture_2
+		custom_effect_tooltip = LIC_mission_uses_stockpile
+		
+	}
+	
+	option = { #Focus on the new industrial sector.
+		name = lic.116.b
+		activate_mission = LIC_landtag_factories_2
+		custom_effect_tooltip = LIC_mission_uses_factories
+		
+	}
+	
+	option = { #The service and banking sector.
+		name = lic.116.c
+		activate_mission = LIC_landtag_service_2
+		custom_effect_tooltip = LIC_mission_uses_HH
+		
+	}
+	
+	option = { #Nothing
+		name = lic.116.e
+	}
+}
+
+country_event = { #Landtag debates the direction of the economy 3
+	id = lic.117
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.117" }
+	title = lic.117.t
+	desc = {
+		text = lic.117.d0f #These descriptions will need a scripted loc key depending on what path you took in the prior event, detailing hints for what combos are good and what aren't.
+		trigger = {
+			check_variable = { var = LIC.failures value = 0 compare = equals }
+		}
+	}
+	desc = {
+		text = lic.117.d1f #Even though you won't have any complete quota this is still important; your bonus will just be weaker if you fail.
+		trigger = {
+			check_variable = { var = LIC.failures value = 1 compare = equals }
+		}
+	}
+	desc = {
+		text = lic.117.d2f #Even though you won't have any complete quota this is still important; your bonus will just be weaker if you fail.
+		trigger = {
+			check_variable = { var = LIC.failures value = 2 compare = equals }
+		}
+	}
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #The traditional agricultural sector.
+		name = lic.117.a
+		activate_mission = LIC_landtag_agriculture_3
+		custom_effect_tooltip = LIC_mission_uses_stockpile
+		
+	}
+	
+	option = { #Focus on the new industrial sector.
+		name = lic.117.b
+		activate_mission = LIC_landtag_factories_3
+		custom_effect_tooltip = LIC_mission_uses_factories
+		
+	}
+	
+	option = { #The service and banking sector.
+		name = lic.117.c
+		activate_mission = LIC_landtag_service_3
+		custom_effect_tooltip = LIC_mission_uses_HH
+	}
+	
+	option = { #Nothing
+		name = lic.117.e
+		
+	}
+	
+}
+
+country_event = { #consequences of your actions
+	id = lic.118
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.118" }
+	title = lic.118.t
+	desc = lic.118.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = no
+	
+	is_triggered_only = yes
+	
+	option = { #let's see what we got
+		name = lic.118.a
+		LIC_calc_is_short_for_calculator = yes
+	}
+	
+}
+
+country_event = { #Prince Eduard Protests the Anti-Austrian Course
+	id = lic.119
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.119" }
+	title = lic.119.t
+	desc = lic.119.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	trigger = { NOT = { has_country_flag = LIC_justincase } }
+	
+	is_triggered_only = yes
+	
+	option = { #let's see what we got
+		name = lic.119.a
+		add_political_power = -35
+		add_power_balance_value = {
+			id = LIC_austro_swiss
+			value = 0.1
+			tooltip_side = LIC_austro_swiss_austria
+		}
+	}
+	
+}
+
+### EVENT CHAIN 2: dealing with the VDBL and stuff
+
+country_event = { #Suspicion Against the UEK & LAV (leadup to war, you know- anti marxism stuff, corporatists go anti marxist  cray cray)
+	id = lic.120
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.120" }
+	title = lic.120.t
+	desc = lic.120.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #Seriously? They are loyal subjects.
+		name = lic.120.a
+		add_stability = 0.05
+		add_popularity = { ideology = syndicalist popularity = 0.03 }
+		add_popularity = { ideology = radical_socialist popularity = 0.03 }
+		add_popularity = { ideology = social_democrat popularity = 0.03 }
+		if = { limit = { has_government = social_democrat }
+			add_political_power = 100
+			else = {
+				add_political_power = 25
+			}
+		}
+	}
+	
+	option = { #One should investigate.
+		name = lic.120.b
+		add_political_power = -50
+		country_event = { id = lic.121 days = 3 random_days = 4 }
+		trigger = { NOT = { OR = { has_socialist_government = yes has_government = social_democrat } } }
+	}
+	
+}
+
+country_event = { #Investigating the LAV & UEK
+	id = lic.121
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.121" }
+	title = lic.121.t
+	desc = lic.121.d
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #Have they been parlaying with the Swiss?
+		name = lic.121.a
+		if = { limit = { SWI = { has_socialist_government = yes } } set_country_flag = LIC_correct_LAV set_country_flag = LIC_LAV_SWI }
+		add_power_balance_value = {
+			id = LIC_austro_swiss
+			value = 0.1
+			tooltip_side = LIC_austro_swiss_austria
+		}
+		hidden_effect = {
+			country_event = {
+				id = lic.122
+				days = 30
+				random_days = 5	
+			}
+		}
+	}
+	
+	option = { #Have they been parlaying with the Austrians?
+		name = lic.121.b
+		if = { limit = { AUS = { has_government = social_democrat } } set_country_flag = LIC_correct_LAV set_country_flag = LIC_LAV_AUS }
+		add_power_balance_value = {
+			id = LIC_austro_swiss
+			value = -0.1
+			tooltip_side = LIC_austro_swiss_swiss
+		}
+		hidden_effect = {
+			country_event = {
+				id = lic.122
+				days = 30
+				random_days = 5	
+			}
+		}
+	}
+	
+	option = { #Comb through the industrial sectors in Schaan & Balzers.
+		name = lic.121.c
+		if = { limit = { NOT = { AUS = { has_government = social_democrat } SWI = { has_socialist_government = yes } } } set_country_flag = LIC_correct_LAV set_country_flag = LIC_LAV_LIC }
+		hidden_effect = {
+			country_event = {
+				id = lic.122
+				days = 30
+				random_days = 5	
+			}
+		}
+	}
+}
+
+
+country_event = { #Investigating the LAV & UEK: Result
+	id = lic.122
+	immediate = { log = "[GetDateText]: [Root.GetName]: event lic.122" }
+	title = {
+		text = lic.122.t.a.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_AUS }
+	}
+	title = {
+		text = lic.122.t.a.w
+		trigger = { has_country_flag = LIC_LAV_AUS }
+	}
+	title = {
+		text = lic.122.t.s.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_SWI }
+	}
+	title = {
+		text = lic.122.t.s.w
+		trigger = {has_country_flag = LIC_LAV_SWI }
+	}
+	title = {
+		text = lic.122.t.l.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_LIC }
+	}
+	title = {
+		text = lic.122.t.l.w
+		trigger = { has_country_flag = LIC_LAV_LIC }
+	}
+	desc = {
+		text = lic.122.d.a.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_AUS }
+	}
+	desc = {
+		text = lic.122.d.a.w
+		trigger = { has_country_flag = LIC_LAV_AUS }
+	}
+	desc = {
+		text = lic.122.d.s.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_SWI }
+	}
+	desc = {
+		text = lic.122.d.s.w
+		trigger = {has_country_flag = LIC_LAV_SWI }
+	}
+	desc = {
+		text = lic.122.d.l.r
+		trigger = { has_country_flag = LIC_correct_LAV has_country_flag = LIC_LAV_LIC }
+	}
+	desc = {
+		text = lic.122.d.l.w
+		trigger = { has_country_flag = LIC_LAV_LIC }
+	}
+	
+	picture = GFX_event_LIC_state_meeting_swiss
+
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = { #Wrong
+		name = lic.122.a
+		trigger = {
+			NOT = {
+				has_country_flag = LIC_correct_LAV
+			}
+		}
+		LIC_readiness_take_10 = yes
+		add_political_power = -40
+		reduce_focus_completion_cost = {
+			focus = LIC_franz_josef_ii_expansion
+			cost = -30
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = 0.1
+		}
+	}
+	
+	option = { #Right
+		name = lic.122.b
+		trigger = {
+			has_country_flag = LIC_correct_LAV
+		}
+		if = {
+			limit = { has_country_flag = LIC_LAV_AUS }
+				add_power_balance_value = {
+				id = LIC_austro_swiss
+				value = -0.1
+				tooltip_side = LIC_austro_swiss_swiss
+			}
+		}
+		if = {
+			limit = { has_country_flag = LIC_LAV_SWI }
+				add_power_balance_value = {
+				id = LIC_austro_swiss
+				value = 0.1
+				tooltip_side = LIC_austro_swiss_austria
+			}
+		}
+		add_popularity = {
+			ideology = totalist
+			popularity = -0.1
+		}
+		add_political_power = 50
+		add_stability = 0.05
+		add_manpower = 250
+		LIC_readiness_increase_2 = yes
+	}
+}
+
 
 country_event = { #ai event to deal with famine
 	id = lic.1000
@@ -5010,12 +5746,12 @@ country_event = { #Death of the Last Soldier of the Army, 1939
 
 	is_triggered_only = yes
 
-	option = { #Egads!
+	option = { #Godspeed, Kieber.
 		name = licflavor.1.a
 	}
 }
 
-country_event = { #The Railgun (Franz Josef II buys something odd.)
+country_event = { #The Oddity from Switzerland
 	id = licflavor.2
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.2" }
 	title = licflavor.2.t
@@ -5027,7 +5763,7 @@ country_event = { #The Railgun (Franz Josef II buys something odd.)
 
 	is_triggered_only = yes
 
-	option = { #Interesting.
+	option = { #And you think the LKW can support this?
 		name = licflavor.2.a
 		add_tech_bonus = {
 			category = artillery
@@ -5053,19 +5789,20 @@ country_event = { #Liechtenstein National Day
 	
 	picture = GFX_event_LIC_austrian_castle
 
-	fire_only_once = no
-
-	is_triggered_only = yes
-
-	option = { #Interesting.
-		name = licflavor.3.a
-		add_political_power = 20
+	immediate = {
 		hidden_effect = {
 			country_event = {
 				id = licflavor.3
 				days = 365
 			}
 		}
+	}
+
+	is_triggered_only = yes
+
+	option = { #Für Gott, Fürst und Vaterland!
+		name = licflavor.3.a
+		add_political_power = 20
 	}
 }
 
@@ -5077,16 +5814,15 @@ country_event = { #An Olympic Discovery
 	
 	picture = GFX_event_LIC_olympics
 
-	fire_only_once = no
+	fire_only_once = yes
 
 	is_triggered_only = yes
 
-	option = { #Hmmm, it might be time for differentiation...
+	option = { #A fortunate misunderstanding..?
 		name = licflavor.4.a
 		drop_cosmetic_tag = yes
 	}
 }
-
 
 country_event = { #The Department of Department Stores
 	id = licflavor.5
@@ -5096,24 +5832,30 @@ country_event = { #The Department of Department Stores
 	
 	picture = GFX_event_LIC_landtag
 
-	fire_only_once = no
+	fire_only_once = yes
 
 	is_triggered_only = yes
 
 	option = { #The vote parts!
 		name = licflavor.5.a
+		ai_chance = {
+			base = 50
+		}
 		add_ideas = LIC_department_store_ban
 		LIC_readiness_increase_4 = yes
 	}
 	
 	option = { #The vote departs!
 		name = licflavor.5.b
+		ai_chance = {
+			base = 50
+		}
 		random_owned_state = {
+			add_extra_state_shared_building_slots = 2
 			add_building_construction = {
 				type = industrial_complex
 				level = 1
 			}
-			add_extra_state_shared_building_slots = 2
 		}
 	}
 }
@@ -5127,18 +5869,24 @@ country_event = { #Founding of the National Museum
 	
 	picture = GFX_event_LIC_landessmuseum
 
-	fire_only_once = no
+	fire_only_once = yes
 
 	is_triggered_only = yes
 
 	option = { #Merge the tavern!
 		name = licflavor.6.a
+		ai_chance = {
+			base = 50
+		}
 		add_stability = 0.05
 		add_war_support = 0.05
 	}
 	
 	option = { #Find an architect!
 		name = licflavor.6.b
+		ai_chance = {
+			base = 50
+		}
 		add_political_power = 35
 	}
 }
@@ -5152,7 +5900,7 @@ country_event = { #Otto visits Liechtenstein
 	
 	picture = GFX_event_LIC_otto_von_habsburg
 
-	fire_only_once = no
+	fire_only_once = yes
 
 	is_triggered_only = yes
 
@@ -5170,11 +5918,11 @@ country_event = { #The Royal Family Moves to Vaduz
 	
 	picture = GFX_event_LIC_castle_liechtenstein
 
-	fire_only_once = no
+	fire_only_once = yes
 
 	is_triggered_only = yes
 
-	option = { #Guten tag, sire!
+	option = { #A Principality with a Prince!
 		name = licflavor.8.a
 		add_stability = 0.03
 	}
@@ -5188,40 +5936,71 @@ country_event = { #Duel of the Franz Josef IIs
 	
 	picture = GFX_event_LIC_otto_von_habsburg_2
 
-	fire_only_once = yes
-
 	is_triggered_only = yes
 
-	option = { #Guten tag, sire!
+	option = { #Go, Prince! Get 'im!
 		name = licflavor.9.a
-		AUS = {
-			country_event = {
-				id = licflavor.9
-				days = 1
-			}
-		}
-		random_list = {
-			50 = {
+		if = {
+			limit = { tag = LIC }
+			AUS = {
 				country_event = {
-					id = licflavor.10
-					days = 30
+					id = licflavor.9
+					days = 1
 				}
-				AUS = {
+			}
+			random_list = {
+				50 = {
 					country_event = {
 						id = licflavor.10
-						days = 30
+						days = 7
+					}
+					AUS = {
+						country_event = {
+							id = licflavor.10
+							days = 7
+						}
+					}
+				}
+				50 = {
+					country_event = {
+						id = licflavor.11
+						days = 7
+					}
+					AUS = {
+						country_event = {
+							id = licflavor.11
+							days = 7
+						}
 					}
 				}
 			}
-			50 = {
-				country_event = {
-					id = licflavor.11
-					days = 30
-				}
-				AUS = {
-					country_event = {
-						id = licflavor.11
-						days = 30
+		}
+		else = {
+			effect_tooltip = {
+				random_list = {
+					50 = {
+						country_event = {
+							id = licflavor.10
+							days = 30
+						}
+						AUS = {
+							country_event = {
+								id = licflavor.10
+								days = 30
+							}
+						}
+					}
+					50 = {
+						country_event = {
+							id = licflavor.11
+							days = 30
+						}
+						AUS = {
+							country_event = {
+								id = licflavor.11
+								days = 30
+							}
+						}
 					}
 				}
 			}
@@ -5236,8 +6015,6 @@ country_event = { #Duel of the Franz Josef IIs - Liechtenstein wins!
 	desc = licflavor.10.d
 	
 	picture = GFX_event_LIC_franz_josef_ii_and_wife
-
-	fire_only_once = yes
 
 	is_triggered_only = yes
 
@@ -5265,8 +6042,6 @@ country_event = { #Duel of the Franz Josef IIs - Austria wins!
 	desc = licflavor.11.d
 	
 	picture = GFX_event_LIC_otto_von_habsburg_2
-
-	fire_only_once = yes
 
 	is_triggered_only = yes
 
@@ -5445,7 +6220,7 @@ country_event = { #Three Nights' Terrors!
 	title = licflavor.18.t
 	desc = licflavor.18.d
 	
-	picture = GFX_HOL_amsterdam_bomb
+	picture = GFX_event_AUS_anti_serb_riot
 
 	fire_only_once = yes
 
@@ -6321,6 +7096,12 @@ country_event = { #Commission to Study the Weltkrieg! (Army path)
 			add_planning = 1
 			add_defense = 1
 		}
+		add_mastery = {
+			amount = 150
+			folder = land
+			track = infantry
+			index = 1
+		}
 		
 		random_unit_leader = {
 			add_unit_leader_trait = trait_mountaineer
@@ -6334,12 +7115,8 @@ country_event = { #Commission to Study the Weltkrieg! (Army path)
 		trigger = {
 			has_completed_focus = LIC_maintain_the_police
 		}
-		add_mastery = {
-			amount = 150
-			folder = land
-			track = infantry
-			index = 1
-		}
+		add_stability = -0.1
+		add_war_support = -0.1
 		swap_ideas = {
 			add_idea = LIC_military_police_idea_2
 			remove_idea = LIC_military_police_idea
@@ -6347,7 +7124,7 @@ country_event = { #Commission to Study the Weltkrieg! (Army path)
 	}
 }
 
-country_event = { #Food Shortages (on WK2 start! Worse if not with Austria.)
+country_event = { #redundant
 	id = licflavor.47
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.47" }
 	title = licflavor.47.t
@@ -6363,9 +7140,7 @@ country_event = { #Food Shortages (on WK2 start! Worse if not with Austria.)
 
 	option = { #The key was in shells!
 		name = licflavor.47.a
-		#A worse idea is added if not in Austria's faction.
-		#If LAV, get an option to open market with the TI and get relief.
-		#Add a decision to prepare food stocks and economic readiness when the Savoyard Crisis hits.
+		
 	}
 }
 
@@ -7201,6 +7976,7 @@ country_event = { #Restoration of the Princes
 		}
 		add_dynamic_modifier = { modifier = LIC_princely_holdings_idea }
 		LIC_nerf_hh = yes
+		hidden_effect = { NSW = { every_unit_leader = { limit = { is_liechtensteiner_general = yes } set_nationality = LIC } } }
 	}
 }
 
@@ -7650,13 +8426,21 @@ country_event = { #The Russian Ariosophist Comes to Visit
 		name = licflavor.89.a
 		create_corps_commander = {
 			name = "Gregor Schwartz-Bostunitsch"
-			portrait_path = "gfx/leaders/LIC/general/LIC_Gregor_Schwartz-Bostunitsch.png"
+			portrait_path = "gfx/leaders/LIC/LIC_Gregor_Schwartz_Bostunitsch.png"
 			skill = 2
 			id = 811875
 			attack_skill = 1
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 1
+		}
+		hidden_effect = {
+			if = { limit = { has_country_flag = LIC_army_portrait_swap }
+				every_unit_leader = {
+					limit = { has_id = 811875 } #Gregor Schwartz-Bostunitsch
+					set_leader_portrait = LIC_Gregor_Schwartz_Bostunitsch_Army
+				}
+			}
 		}
 		increase_ruling_party_popularity_by_3 = yes
 	}
@@ -8045,7 +8829,7 @@ country_event = { #The Iranian Emigre (Johann Graf Moncay)
 		name = licflavor.95.a
 		create_corps_commander = {
 			name = "Johann Graf Moncay"
-			portrait_path = "gfx/leaders/LIC/general/LIC_Mohammad_Hossein_Ayromlu_Civilian.png"
+			portrait_path = "gfx/leaders/LIC/LIC_Mohammad_Hossein_Ayromlu_Civilian.png"
 			traits = {
 				desert_fox
 				cavalry_leader
@@ -8057,6 +8841,14 @@ country_event = { #The Iranian Emigre (Johann Graf Moncay)
 			defense_skill = 1
 			planning_skill = 3
 			logistics_skill = 2
+		}
+		hidden_effect = {
+			if = { limit = { has_country_flag = LIC_army_portrait_swap }
+				every_unit_leader = {
+					limit = { has_id = 811876 } #Johann Graf Moncay
+					set_leader_portrait = LIC_Mohammad_Hossein_Ayromlu_Army
+				}
+			}
 		}
 		add_political_power = -100
 	}
@@ -8082,10 +8874,172 @@ country_event = { #Expanding the Landesspital
 	is_triggered_only = yes
 
 	option = { #Cool
-		name = licflavor.95.a
+		name = licflavor.96.a
 		add_stability = 0.05
 		add_political_power = 15
 	}
+}
+
+country_event = { #why does hagia sophia look like this when bleeeuuugh
+	id = licflavor.97
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.97" }
+	title = licflavor.97.t
+	desc = licflavor.97.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.97.a
+		add_stability = 0.05
+		add_political_power = 15
+	}
+}
+
+country_event = { #The LETA
+	id = licflavor.98
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.98" }
+	title = licflavor.98.t
+	desc = licflavor.98.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.98.a
+		add_stability = 0.05
+		add_political_power = 15
+	}
+}
+
+country_event = { #FORESTRY: Alfred Géza von und zu Liechtenstein https://english.jqadams.art/werke/alfred-geza-liechtenstein-1923
+	id = licflavor.99
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.99" }
+	title = licflavor.99.t
+	desc = licflavor.99.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.99.a
+		add_political_power = 35
+		add_power_balance_value = {
+			id = LIC_austro_swiss
+			value = 0.05
+			tooltip_side = LIC_austro_swiss_austria
+		}
+	}
+}
+
+country_event = { #Prince Eduard Protests Austrian Detachment
+	id = licflavor.100
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.100" }
+	title = licflavor.100.t
+	desc = licflavor.100.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.100.a
+		decrease_ruling_party_popularity_by_5 = yes
+		add_stability = -0.05
+	}
+}
+
+
+country_event = { #Josef Ospelt's National Yearbook
+	id = licflavor.101
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.101" }
+	title = licflavor.101.t
+	desc = licflavor.101.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.101.a
+		
+	}
+}
+
+country_event = { #Geology stuff- tracking mountains, Lake Liechtenstein (yearbook 1944) and other stuff
+	id = licflavor.102
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.102" }
+	title = licflavor.102.t
+	desc = licflavor.102.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.102.a
+		
+	}
+}
+
+country_event = { #Lobkowicz-Liechtenstein Statecraft
+	id = licflavor.103
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.103" }
+	title = licflavor.103.t
+	desc = licflavor.103.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Cool
+		name = licflavor.103.a
+		add_stability = 0.05
+		add_political_power = 25
+	}
+}
+
+country_event = { #Navajo flavor
+	id = licflavor.104
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licflavor.104" }
+	title = licflavor.104.t
+	desc = licflavor.101043.d
+	
+	picture = PLEASEGIVEMEAPIC
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = { #Support
+		name = licflavor.104.a
+		add_stability = 0.05
+		add_political_power = 25
+		add_ideas = LIC_navajo_support
+	}
+	
+	option = { #We crakkkas
+		name = licflavor.104.b
+		LIC_add_hh = yes
+	}
+	
 }
 
 
@@ -8624,7 +9578,6 @@ country_event = { #The Prince of Switzerland
 		set_country_flag = LIC_going_for_alpine
 		add_stability = -0.2
 		add_political_power = -150
-	
 	}
 	
 	option = { #Switzerland merely must pay for its misdemeanors.
@@ -8643,8 +9596,6 @@ country_event = { #Switzerland war checks
 	desc = licfor.16.d
 	
 	picture = GFX_report_event_BAN_big_speech2
-
-	fire_only_once = no
 	
 	hidden = yes
 	
@@ -8677,31 +9628,31 @@ country_event = { #Switzerland war checks
 				id = licfor.17
 				days = 1
 			}
-			else_if ={
-				limit = {
-					SWI = {
-						has_capitulated = yes
-						has_war_with = LIC
-					}
-					NOT = {
-						LIC = {
-							OR = {
-								controls_state = 3
-								controls_state = 760
-							}
+		}
+		else_if ={
+			limit = {
+				SWI = {
+					has_capitulated = yes
+					has_war_with = LIC
+				}
+				NOT = {
+					LIC = {
+						OR = {
+							controls_state = 3
+							controls_state = 760
 						}
 					}
 				}
-				country_event = {
-					id = licfor.18
-					days = 1
-				}
-				else = {
-					country_event = {
-						id = licfor.16
-						days = 30
-					}
-				}
+			}
+			country_event = {
+				id = licfor.18
+				days = 1
+			}
+		}
+		else = {
+			country_event = {
+				id = licfor.16
+				days = 30
 			}
 		}
 	}
@@ -8787,8 +9738,20 @@ country_event = { #Alaska Becomes Independent
 
 	option = { #Make the purchase offer once again.
 		name = licfor.19.a
+		ai_chance = {
+			base = 30
+		}
 		trigger = {
-			NOT = { has_dynamic_modifier = { modifier = LIC_famine } }
+			OR = {
+				NOT = { has_dynamic_modifier = { modifier = LIC_famine } }
+				AND = {
+					is_ai = yes
+					has_game_rule = {
+						rule = ALA_POLITICAL_PATH
+						option = ALA_LIECHTENSTEIN
+					}
+				}
+			}
 		}
 		add_stability = -0.05
 		add_political_power = -30
@@ -8803,16 +9766,26 @@ country_event = { #Alaska Becomes Independent
 	
 	option = { #This does not concern us.
 		name = licfor.19.b
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 0
+				has_game_rule = {
+					rule = ALA_POLITICAL_PATH
+					option = ALA_LIECHTENSTEIN
+				}
+			}
+		}
 	}
 }
 
-country_event = { #Counter-Revolution in Britain!
+country_event = { #Counter-Revolution in Britain
 	id = licfor.20
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.20" }
 	title = licfor.20.t
 	desc = licfor.20.d
 	
-	picture = GFX_report_event_BAN_big_speech2
+	picture = GFX_event_LIC_union_jack
 
 	fire_only_once = yes
 	
@@ -8820,10 +9793,11 @@ country_event = { #Counter-Revolution in Britain!
 
 	option = { #Perhaps it is time to make another investment...
 		name = licfor.20.a
+		unlock_decision_tooltip = LIC_build_pro_liechtenstein_support
 	}
 }
 
-country_event = { #Franz Josef Selected for King
+country_event = { #Franz Joseph II Selected for King
 	id = licfor.21
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.21" }
 	title = licfor.21.t
@@ -8838,156 +9812,269 @@ country_event = { #Franz Josef Selected for King
 	option = { #This is our most lucrative property yet!
 		name = licfor.21.a
 		add_political_power = 50
+		add_equipment_to_stockpile = {
+			type = convoy
+			amount = 30
+		}
 		if = {
-			limit = {
-				has_country_flag = LIC_stockpiling_flag
-			}
+			limit = { has_country_flag = LIC_stockpiling_flag }
 			LIC_readiness_increase_4 = yes
 		}
 		set_country_flag = LIC_WON_BRITAIN
 	}
 }
 
-country_event = { #Post-purchase separatist ticker
+country_event = { #Liechtenstein Invests in Reconstruction of Britain
 	id = licfor.22
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.22" }
 	title = licfor.22.t
 	desc = licfor.22.d
 	
-	picture = GFX_report_event_BAN_big_speech2
+	picture = GFX_event_LIC_union_jack
 
-	fire_only_once = no
-	
-	hidden = yes
+	fire_only_once = yes
 	
 	is_triggered_only = yes
 
-	option = { #This is our most lucrative property yet!
+	option = { #It seems deep pockets can come from anywhere.
 		name = licfor.22.a
-		add_to_variable = {
-			var = CEY.IndependenceLevel
-			value = 0.03
-		}
-		clamp_variable = {
-			var = CEY.IndependenceLevel
-			min = 0
-			max = 1
-		}
-		if = {
-			limit = {
-				422 = {
-					resistance > 40
-				}
+		126 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
 			}
-			add_to_variable = {
-				var = CEY.IndependenceLevel
-				value = 0.02
-			}
-			clamp_variable = {
-				var = CEY.IndependenceLevel
-				min = 0
-				max = 1
-			}
-		}
-		if = {
-			limit = {
-				422 = {
-					resistance > 60
-				}
-			}
-			add_to_variable = {
-				var = CEY.IndependenceLevel
-				value = 0.015
-			}
-			clamp_variable = {
-				var = CEY.IndependenceLevel
-				min = 0
-				max = 1
-			}
-		}
-		if = {
-			limit = {
-				422 = {
-					resistance > 80
-				}
-			}
-			add_to_variable = {
-				var = CEY.IndependenceLevel
-				value = 0.01
-			}
-			clamp_variable = {
-				var = CEY.IndependenceLevel
-				min = 0
-				max = 1
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = LIC_CEY_PACIFIED
-				}
-			}
-			country_event = {
-				id = licfor.22
-				days = 20
-			}
-		}
-		if = {
-			limit = {
-				check_variable = {
-					var = CEY.IndependenceLevel
-					value = 1
-					compare = greater_than_or_equals
-				}
-			}
-			set_global_flag = CEYLON_REVOLTS
+			add_dynamic_modifier = { modifier = LIC_holding_generic }
 		}
 	}
 }
 
-country_event = { #Ceylon revolts!
+country_event = { #Liechtenstein Asks for Convoys
 	id = licfor.23
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.23" }
 	title = licfor.23.t
 	desc = licfor.23.d
 	
-	picture = GFX_event_LIC_ceylon_separatists
-
-	fire_only_once = yes
+	picture = GFX_event_LIC_navy_flag
 	
 	is_triggered_only = yes
-	
-	immediate = {
-		CEY = {
-			transfer_state = 422
-		}
-	}
 
-	option = { #There is nothing we may do.
+	option = { #A Liechtensteiner Navy, now i've seen everything.
 		name = licfor.23.a
-		add_political_power = -100
-		delete_unit = {
-			state = 422
-			division_template = "Landezpolizei"
+		random_owned_state = {
+			add_extra_state_shared_building_slots = 1
+		}
+		add_equipment_to_stockpile = {
+			type = convoy
+			amount = -5
+		}
+		FROM = {
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 5
+				producer = ROOT
+			}
 		}
 	}
 }
 
-country_event = { #The Future of Ceylon
+country_event = { #Ottawa Comes Knocking
 	id = licfor.24
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.24" }
 	title = licfor.24.t
 	desc = licfor.24.d
 	
-	picture = GFX_event_LIC_colombo
-
-	fire_only_once = yes
+	picture = GFX_event_LIC_union_jack
 	
 	is_triggered_only = yes
 
-	option = { #Ceylon must stay ours.
+	option = { #There is little we can do against them, cede the territory.
 		name = licfor.24.a
-		custom_effect_tooltip = LIC_new_decisions
+		ai_chance = {
+			base = 90
+		}
+		FROM = {
+			country_event = {
+				id = licfor.240
+				days = 1
+			}
+		}
+		effect_tooltip = {
+			FROM = {
+				annex_country = {
+					target = ENG
+					transfer_troops = no
+				}
+			}
+		}
+	}
+
+	option = { #If they want it they better fight for it!
+		name = licfor.24.b
+		ai_chance = {
+			base = 10
+		}
+		FROM = {
+			country_event = {
+				id = licfor.241
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #[FROM.GetNameDefCap] Returns the Home Isles
+	id = licfor.240
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.240" }
+	title = licfor.240.t
+	desc = licfor.240.d
+	
+	picture = GFX_event_LIC_union_jack
+	
+	is_triggered_only = yes
+
+	option = { #Wonderful!
+		name = licfor.240.a
+		set_autonomy = {
+			target = ENG
+			autonomy_state = autonomy_free
+		}
+		if = {
+			limit = { ENG = { AUS_is_constituent = yes } }
+			ENG = { AUS_remove_constituent = yes }
+		}
+		annex_country = {
+			target = ENG
+			transfer_troops = no
+		}
+	}
+}
+
+country_event = { #[FROM.GetNameDefCap] Refuses to Return the Home Isles
+	id = licfor.241
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.241" }
+	title = licfor.241.t
+	desc = licfor.241.d
+	
+	picture = GFX_event_LIC_union_jack
+	
+	is_triggered_only = yes
+
+	option = { #If it's war they want, it's war they'll get!
+		name = licfor.241.a
+		ai_chance = {
+			base = 100
+		}
+		declare_war_on = {
+			target = FROM
+			type = annex_everything
+		}
+		declare_war_on = {
+			target = ENG
+			type = annex_everything
+		}
+	}
+
+	option = { #A war is simply not worth it at this time.
+		name = licfor.241.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = { #Unforeseen Circumstances
+	id = licfor.242
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.242" }
+	title = licfor.242.t
+	desc = licfor.242.d
+	
+	picture = GFX_event_LIC_union_jack
+	
+	is_triggered_only = yes
+
+	option = { #Give Britain back to the exiles for the proposed concessions.
+		name = licfor.242.a
+		ai_chance = {
+			base = 100
+		}
+		FROM = {
+			set_country_flag = CAN_give_LIC_conessions_when_britain_reformed
+			country_event = {
+				id = licfor.243
+				days = 1
+			}
+		}
+		effect_tooltip = {
+			FROM = {
+				annex_country = {
+					target = ENG
+					transfer_troops = yes
+				}
+			}
+			custom_effect_tooltip = LIC_when_britain_restored_tt
+			GBR = { add_timed_idea = { idea = LIC_ENG_concessions days = 365 } }
+		}
+	}
+
+	option = { #Our monarch was elected, not yours!
+		name = licfor.242.b
+		ai_chance = {
+			base = 0
+		}
+		FROM = {
+			country_event = {
+				id = licfor.244
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = { #A Peaceful Homecoming
+	id = licfor.243
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.243" }
+	title = licfor.243.t
+	desc = licfor.243.d
+	
+	picture = GFX_event_LIC_union_jack
+	
+	is_triggered_only = yes
+
+	option = { #Wonderful!
+		name = licfor.243.a
+		set_autonomy = {
+			target = ENG
+			autonomy_state = autonomy_free
+		}
+		if = {
+			limit = { ENG = { AUS_is_constituent = yes } }
+			ENG = { AUS_remove_constituent = yes }
+		}
+		annex_country = {
+			target = ENG
+			transfer_troops = yes
+		}
+		effect_tooltip = {
+			custom_effect_tooltip = LIC_when_britain_restored_tt
+			GBR = { add_timed_idea = { idea = LIC_ENG_concessions days = 365 } }
+		}
+	}
+}
+
+country_event = { #The Folly of Vaduz
+	id = licfor.244
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.244" }
+	title = licfor.244.t
+	desc = licfor.244.d
+	
+	picture = GFX_event_LIC_union_jack
+	
+	is_triggered_only = yes
+
+	option = { #Outrageous!
+		name = licfor.244.a
 	}
 }
 
@@ -8997,7 +10084,7 @@ country_event = { #Franz Josef Elected King of America
 	title = licfor.25.t
 	desc = licfor.25.d
 	
-	picture = GFX_report_event_ALA_FranzJosephII
+	picture = GFX_event_AUS_US_Capitol_Building
 
 	fire_only_once = yes
 	
@@ -9005,11 +10092,14 @@ country_event = { #Franz Josef Elected King of America
 
 	option = { #A fine addition to our collection.
 		name = licfor.25.a
-		add_political_power = 30
+		add_political_power = 100
+		if = {
+			limit = { has_country_flag = LIC_stockpiling_flag }
+			LIC_readiness_increase_10 = yes
+		}
 		set_country_flag = LIC_WON_AMERICA
 	}
 }
-
 
 country_event = { #Bohemians Occupy Liechtensteiner Castles
 	id = licfor.26
@@ -9501,51 +10591,32 @@ country_event = { #Results of the Customs Union - Failure
 	}
 }
 
-country_event = { #Liechtenstein Demands Restoration of Sovereign Property
+country_event = { #Liechtenstein Requests Liberation of Micronation Territory
 	id = licfor.39
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.39" }
 	title = licfor.39.t
 	desc = licfor.39.d
 	
 	picture = GFX_event_LIC_castle_liechtenstein
-
-	fire_only_once = no
 	
 	is_triggered_only = yes
 	
-	option = { #I guess
+	option = { #What's the harm in it?
 		name = licfor.39.a
-		event_target:LIC_microstate_state = {
-			if = {
-				limit = {
-					state = 762
-				}
-				else = {
-					LIC_create_citystate = yes
-				}
-			}
+		ai_chance = {
+			base = 12
 		}
 		LIC = {
 			country_event = {
 				id = licfor.40
-				days = 3
+				days = 1
 			}
 		}
 		add_to_variable = { global.LIC_schwesterstaat_count = 1 }
-		ai_chance = {
-			base = 12
-		}
 	}
 	
-	option = { #Neverrrr!
+	option = { #Go to hell, philanthropist!
 		name = licfor.39.b
-		add_political_power = -10
-		LIC = {
-			country_event = {
-				id = licfor.41
-				days = 3
-			}
-		}
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -9553,6 +10624,13 @@ country_event = { #Liechtenstein Demands Restoration of Sovereign Property
 				LIC = {
 					is_ai = no
 				}
+			}
+		}
+		add_political_power = -10
+		LIC = {
+			country_event = {
+				id = licfor.41
+				days = 1
 			}
 		}
 	}
@@ -9565,13 +10643,17 @@ country_event = { #FROM accepts
 	desc = licfor.40.d
 	
 	picture = GFX_event_LIC_castle_liechtenstein
-
-	fire_only_once = no
 	
 	is_triggered_only = yes
 	
-	option = { #Another victory for the smallest!
+	option = { #Excellent!
 		name = licfor.40.a
+		event_target:LIC_microstate_state = {
+			if = {
+				limit = { NOT = { state = 762 } }
+				LIC_create_citystate = yes
+			}
+		}
 		add_political_power = 15
 	}
 }
@@ -9609,7 +10691,7 @@ country_event = { #FROM rejects
 	
 }
 
-country_event = { #SWI - Till Death do us Part?
+country_event = { #SWI/TXS/CZE - Till Death do us Part?
 	id = licfor.42
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.42" }
 	title = licfor.42.t
@@ -9720,8 +10802,36 @@ country_event = { #Swiss Response
 country_event = { #Treaty of Chur in effect
 	id = licfor.45
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.45" }
-	title = licfor.45.t
-	desc = licfor.45.d
+	title = {
+		text = licfor.45.t_SWI #Chur
+		trigger = {
+			tag = SWI
+		}
+	}
+	title = {
+		text = licfor.45.t_LBK #Hollenegg
+		trigger = {
+			OR = {
+				tag = TXS
+				tag = CZE
+			}
+		}
+	}
+	desc = {
+		text = licfor.45.d_SWI #Chur
+		trigger = {
+			tag = SWI
+		}
+	}
+	desc = {
+		text = licfor.45.d_LBK #Hollenegg
+		trigger = {
+			OR = {
+				tag = TXS
+				tag = CZE
+			}
+		}
+	}
 	
 	picture = GFX_event_LIC_state_meeting_swiss
 
@@ -9733,26 +10843,24 @@ country_event = { #Treaty of Chur in effect
 		name = licfor.44.a
 		if = {
 			limit = {
-				tag = SWI
-			}
-			LIC = {
-				every_unit_leader = {
-					set_nationality = SWI
-				}
-			}
-		}
-		if = {
-			limit = {
 				tag = LIC
 			}
-			SWI = {
+			event_target:LIC_TDDUP = {
 				every_unit_leader = {
 					set_nationality = LIC
+				}
+			}
+			else = {
+				LIC = {
+					every_unit_leader = {
+						set_nationality = event_target:LIC_TDDUP
+					}
 				}
 			}
 		}
 		add_war_support = 0.15
 		add_stability = 0.1
+		clear_global_event_target = LIC_TDDUP 
 	}
 }
 
@@ -9831,6 +10939,14 @@ country_event = { #Arthur Holmston Arrives in Vaduz!
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 2
+		}
+		hidden_effect = {
+			if = { limit = { has_country_flag = LIC_army_portrait_swap }
+				every_unit_leader = {
+					limit = { has_id = 788181 } #Arthur Holmston
+					set_leader_portrait = LIC_Boris_Smyslovsky_Army
+				}
+			}
 		}
 	}
 }
@@ -10632,7 +11748,6 @@ country_event = { #vorarlberg
 	picture = GFX_event_LIC_rip_franz_i
 
 	is_triggered_only = yes
-	fire_only_once = no
 	
 	option = { #yea
 		name = licfor.62.a
@@ -10671,13 +11786,10 @@ country_event = { #we got that
 	picture = GFX_event_LIC_rip_franz_i
 
 	is_triggered_only = yes
-	fire_only_once = no
 	
 	option = { #yea
 		name = licfor.63.a
-		
 	}
-	
 }
 
 country_event = { #we no got that
@@ -10689,13 +11801,10 @@ country_event = { #we no got that
 	picture = GFX_event_LIC_rip_franz_i
 
 	is_triggered_only = yes
-	fire_only_once = no
 	
 	option = { #yea
 		name = licfor.64.a
-		
 	}
-	
 }
 
 country_event = { #Russian Loyalists
@@ -11409,16 +12518,21 @@ country_event = { #How to use our agency?
 	
 	option = { #For diplomacy!
 		name = licfor.84.a
+		ai_chance = {
+			base = 50
+		}
 		set_country_flag = LIC_for_diplomacy
 		add_ideas = LIC_diplomatic_idea
 	}
 	
 	option = { #For espionage!
 		name = licfor.84.b
+		ai_chance = {
+			base = 50
+		}
 		set_country_flag = LIC_for_espionage
 		add_ideas = LIC_espionage_idea
 	}
-	
 }
 
 country_event = { #Austria sends an embargo!
@@ -11811,7 +12925,7 @@ country_event = { #Liechtenstein Rejects
 	}
 }
 
-country_event = { #Alaska purchased!
+country_event = { #Treaty of Anchorage
 	id = licfor.92
 	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.92" }
 	title = licfor.92.t
@@ -11821,9 +12935,15 @@ country_event = { #Alaska purchased!
 
 	is_triggered_only = yes
 	
-	option = { #Attack
+	option = { #A hundred years or so too late...
 		name = licfor.92.a
 		add_political_power = 100
+		FROM = {
+			country_event = {
+				id = Alaska.111
+				hours = 2
+			}
+		}
 	}
 }
 
@@ -11840,6 +12960,642 @@ country_event = { #Germany Agrees to Push a Vote
 	option = { #Attack
 		name = licfor.93.a
 		add_political_power = 10
+	}
+}
+
+country_event = { #occupying tag - liechtenstein wants help
+	id = licfor.94
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.94" }
+	title = licfor.94.t
+	desc = licfor.94.d
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #yeah send them a lot
+		name = licfor.94.a
+		ai_chance = { factor = 120 }
+		army_experience = -25
+		add_political_power = -25
+		add_manpower = -10000
+		LIC = {
+			set_country_flag = LIC_mil_aid_lots
+			country_event = licfor.95
+		}
+	}
+	
+	option = { #send them some
+		name = licfor.94.b
+		ai_chance = { factor = 30 }
+		army_experience = -15
+		add_political_power = -15
+		add_manpower = -5000
+		LIC = {
+			set_country_flag = LIC_mil_aid_some
+			country_event = licfor.95
+		}
+	}
+	
+	option = { #send them only the bare essentials
+		name = licfor.94.c
+		ai_chance = { factor = 10 }
+		army_experience = -5
+		add_political_power = -5
+		add_manpower = -3000
+		LIC = {
+			set_country_flag = LIC_mil_aid_bare
+			country_event = licfor.95
+		}
+	}
+	
+	option = { #send them nothing
+		name = licfor.94.e
+		ai_chance = { factor = 0 }
+		LIC = {
+			set_country_flag = LIC_mil_aid_nada
+			country_event = licfor.95
+		}
+	}
+	
+}
+
+country_event = { #vaduz closed due to aids and monarchists in the water
+	id = licfor.95
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.95" }
+	title = licfor.95.t
+	desc = {
+		text = licfor.95.d.a
+		trigger = {
+			has_country_flag = LIC_mil_aid_lots
+		}
+	}
+	desc = {
+		text = licfor.95.d.b
+		trigger = {
+			has_country_flag = LIC_mil_aid_some
+		}
+	}
+	desc = {
+		text = licfor.95.d.c
+		trigger = {
+			has_country_flag = LIC_mil_aid_bare
+		}
+	}
+	desc = {
+		text = licfor.95.d.e
+		trigger = {
+			has_country_flag = LIC_mil_aid_nada
+		}
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #yeah send them a lot
+		name = licfor.95.a
+		ai_chance = { factor = 120 }
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_lots
+			}
+			add_manpower = 10000
+			set_technology = { elite_infantry_tech = 1 }
+			custom_effect_tooltip = LIC_free_elite_unit
+			hidden_effect = {
+				load_oob = LIC_aid_lots
+			}
+			army_experience = 30
+		}
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_some
+			}
+			add_manpower = 5000
+			custom_effect_tooltip = LIC_free_unit
+			hidden_effect = {
+				load_oob = LIC_aid_some
+			}
+			army_experience = 20
+		}
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_bare
+			}
+			add_manpower = 3000
+			army_experience = 10
+		}
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_nada
+			}
+			
+		}
+	}
+}
+
+country_event = { #occupying tag - liechtenstein wants more help
+	id = licfor.96
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.96" }
+	title = licfor.96.t
+	desc = licfor.96.d
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #yeah send them a lot
+		name = licfor.96.a
+		ai_chance = { factor = 120 }
+		army_experience = -25
+		add_political_power = -25
+		LIC = {
+			set_country_flag = LIC_mil_aid_2_lots
+			country_event = licfor.97
+		}
+	}
+	
+	option = { #send them some
+		name = licfor.96.b
+		ai_chance = { factor = 40 }
+		army_experience = -15
+		add_political_power = -15
+		LIC = {
+			set_country_flag = LIC_mil_aid_2_some
+			country_event = licfor.97
+		}
+	}
+	
+	option = { #send them only the bare essentials
+		name = licfor.96.c
+		ai_chance = { factor = 0 }
+		LIC = {
+			set_country_flag = LIC_mil_aid_2_nada
+			country_event = licfor.97
+		}
+	}
+}
+
+country_event = { #the monarchists also have aids
+	id = licfor.97
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.97" }
+	title = licfor.97.t
+	desc = {
+		text = licfor.97.d.a
+		trigger = {
+			has_country_flag = LIC_mil_aid_2_lots
+		}
+	}
+	desc = {
+		text = licfor.97.d.b
+		trigger = {
+			has_country_flag = LIC_mil_aid_2_some
+		}
+	}
+	desc = {
+		text = licfor.97.d.c
+		trigger = {
+			has_country_flag = LIC_mil_aid_2_nada
+		}
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #yeah send them a lot
+		name = licfor.97.a
+		ai_chance = { factor = 120 }
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_2_lots
+			}
+			add_ideas = LIC_army_occupied_big
+		}
+		if = {
+			limit = {
+				has_country_flag = LIC_mil_aid_2_some
+			}
+			add_ideas = LIC_army_occupied_some
+		}
+	}
+}
+
+country_event = { #TI - Liechtenstein's LAV Requests Safety
+	id = licfor.98
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.98" }
+	title = licfor.98.t
+	desc = licfor.98.d
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #good opportunity
+		name = licfor.98.a
+		ai_chance = { factor = 120 }
+		add_political_power = -35
+		add_stability = -0.025
+		custom_effect_tooltip = THI_liechtenstein_slow_ideo_flip_surr
+		LIC = { country_event = licfor.99 set_country_flag = LIC_you_too_will_become_syndicalist }
+	}
+	
+	option = { #wtf reactionary fuck off TOTAL KKKAPITALIST DEATH
+		name = licfor.98.b
+		ai_chance = { factor = 120 }
+		LIC = { country_event = licfor.99 set_country_flag = LIC_madhouse }
+	}
+	
+}
+
+country_event = { #TI - Liechtenstein's LAV Requests Safety
+	id = licfor.99
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.98" }
+	title = {
+		text = licfor.99.t.a
+		trigger = {
+			has_country_flag = LIC_you_too_will_become_syndicalist
+		}
+	}
+	desc = {
+		text = licfor.99.d.a
+		trigger = {
+			has_country_flag = LIC_you_too_will_become_syndicalist
+		}
+	}
+	title = {
+		text = licfor.99.t.b
+		trigger = {
+			has_country_flag = LIC_madhouse
+		}
+	}
+	desc = {
+		text = licfor.99.d.b
+		trigger = {
+			has_country_flag = LIC_madhouse
+		}
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #ok
+		name = licfor.99.a
+		ai_chance = { factor = 120 }
+		trigger = { has_country_flag = LIC_you_too_will_become_syndicalist }
+		decrease_ruling_party_popularity_by_5 = yes
+		LIC_readiness_weekly_increase_025 = yes
+		add_timed_idea = { idea = LIC_THI_idea days = 365 }
+	}
+	
+	option = { #no dice
+		name = licfor.99.b
+		ai_chance = { factor = 120 }
+		trigger = { has_country_flag = LIC_madhouse }
+		add_political_power = -100
+		add_stability = -0.1
+		decrease_ruling_party_popularity_by_10 = yes
+	}
+	
+}
+
+country_event = { #Lobkowicz - Liechtenstein Offers Increased Ties
+	id = licfor.100
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.100" }
+	title = licfor.100
+	desc = licfor.100
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #ok
+		name = licfor.100.a
+		ai_chance = { factor = 120 }
+		LIC = { faction_leader = { country_event = licfor.101 } }
+	}
+	
+	option = { #no
+		name = licfor.100.b
+		ai_chance = { factor = 120 }
+		LIC = { country_event = licfor.102 }
+	}
+	
+}
+
+country_event = { #LIC faction leader - Lobkowicz offers to join faction
+	id = licfor.101
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.101" }
+	title = licfor.101
+	desc = licfor.101
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #Sure
+		name = licfor.101.a
+		ai_chance = { factor = 120 }
+		add_to_faction = FROM
+	}
+	
+	option = { #no
+		name = licfor.101.b
+		ai_chance = { factor = 0 }
+		LIC = { country_event = licfor.102 }
+		FROM = { country_event = licfor.102 }
+	}
+	
+}
+
+country_event = { #Failure of Lobkowicz ploy
+	id = licfor.102
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.102" }
+	title = licfor.102
+	desc = licfor.102
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #Sure
+		name = licfor.102.a
+		ai_chance = { factor = 120 }
+		add_to_faction = FROM
+	}
+}
+
+country_event = { #Enforcing Inheritance on the Scattered Estates
+	id = licfor.103
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.103" }
+	title = licfor.103
+	desc = licfor.103 #house law type shit
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #All under the Prince!
+		name = licfor.103.a
+		ai_chance = { factor = 120 }
+		LIC_add_hh = yes
+	}
+	
+	option = { #Split it between various sections of the family.
+		name = licfor.103.b
+		ai_chance = { factor = 120 }
+		add_ideas = LIC_diverted_inheritance
+		custom_effect_tooltip = schwesterstaat_random_bullshit_go
+	}
+	
+}
+
+country_event = { #Arizonan Coup
+	id = licfor.104
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.104" }
+	title = {
+		text = lic.104.t.a
+		trigger = {
+			has_country_flag = LIC_arizona_coup_win
+		}
+	}
+	title = {
+		text = lic.104.t.b
+		trigger = {
+			has_country_flag = LIC_arizona_coup_fail
+		}
+	}
+	title = {
+		text = lic.104.t.c
+		trigger = {
+			tag = ARZ
+			LIC = { has_country_flag = LIC_arizona_coup_win }
+		}
+	}
+	title = {
+		text = lic.104.t.d
+		trigger = {
+			tag = ARZ 
+			LIC = { has_country_flag = LIC_arizona_coup_fail }
+		}
+	}
+	desc = {
+		text = lic.104.d.a
+		trigger = {
+			has_country_flag = LIC_arizona_coup_win
+		}
+	}
+	desc = {
+		text = lic.104.d.b
+		trigger = {
+			has_country_flag = LIC_arizona_coup_fail
+		}
+	}
+	desc = {
+		text = lic.104.d.c
+		trigger = {
+			tag = ARZ
+			LIC = { has_country_flag = LIC_arizona_coup_win }
+		}
+	}
+	desc = {
+		text = lic.104.d.d
+		trigger = {
+			tag = ARZ
+			LIC = { has_country_flag = LIC_arizona_coup_fail }
+		}
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #
+		name = licfor.104.a
+		ai_chance = { factor = 120 }
+		trigger = { has_country_flag = LIC_arizona_coup_win }
+		ARZ = {
+			LIC = {
+				puppet = PREV
+			}
+			set_politics = { ruling_party = authoritarian_democrat }
+			increase_ruling_party_popularity_by_15 = yes
+			set_cosmetic_tag = LIC_ARZ
+			set_party_name = { ideology = authoritarian_democrat long_name = TXS_liechtenstein_monarchy_party_long name = TXS_liechtenstein_monarchy_party }
+			hidden_effect = {
+				create_country_leader = {
+					name = "Johannes Baptist I"
+					desc = "LIC_Johannes_Baptist_DESC"
+					picture = "gfx/leaders/LIC/LIC_Prince_Johannes_Baptist.png"
+					expire = "1.1.1"
+					ideology = prussian_constitutionalism_subtype
+				}
+				
+				create_country_leader = {
+					name = "Phillip Welch Gallentine"
+					picture = "gfx/leaders/ARZ/Portrait_ARZ_Phillip_Welch_Gallentine.png"
+					expire = "1.1.1"
+					ideology = tot_kritarchy_subtype
+					traits = { }
+				}
+			}
+		}
+	}
+	
+	option = { #
+		name = licfor.104.b
+		ai_chance = { factor = 120 }
+		trigger = { has_country_flag = LIC_arizona_coup_fail }
+		add_political_power = -200
+	}
+	
+	option = { #the spot
+		name = licfor.104.c
+		ai_chance = { factor = 120 }
+		trigger = { tag = ARZ LIC = { has_country_flag = LIC_arizona_coup_win } }
+		effect_tooltip = { LIC = { puppet = ARZ } } 
+	}
+	
+	option = { #the spot
+		name = licfor.104.d
+		ai_chance = { factor = 120 }
+		trigger = { tag = ARZ LIC = { has_country_flag = LIC_arizona_coup_fail  } }
+		add_war_support = 0.1
+		add_stability = 0.1
+		add_political_power = 100
+	}
+}
+
+country_event = { #Texas - Liechtenstein offers Bohemian Properties for the Texan Throne
+	id = licfor.105
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.103" }
+	title = licfor.105
+	desc = licfor.105 #alfred geza's wife n shit can move over there
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #All under the Prince!
+		name = licfor.105.a
+		ai_chance = { factor = 120 }
+		set_party_name = { ideology = authoritarian_democrat long_name = TXS_liechtenstein_monarchy_party_long name = TXS_liechtenstein_monarchy_party }
+		set_cosmetic_tag = LIC_TXS
+		create_country_leader = {
+			name = "Johannes Baptist I"
+			desc = "LIC_Johannes_Baptist_DESC"
+			picture = "gfx/leaders/LIC/LIC_Prince_Johannes_Baptist.png"
+			expire = "1.1.1"
+			ideology = prussian_constitutionalism_subtype
+		}
+		add_ideas = TXS_LIC_idea
+		get_current_government_type = yes
+		LIC = {
+			puppet = PREV
+			country_event = { id = licfor.106 }
+		}
+		restore_previous_government_type = yes
+	}
+	
+	option = { #wtf no the people gave us this
+		name = licfor.105.b
+		ai_chance = { factor = 20 }
+		add_political_power = 100
+		LIC = { country_event = { id = licfor.106 days = 3 } }
+	}
+}
+
+country_event = { #Texas - Liechtenstein offers Bohemian Properties for the Texan Throne
+	id = licfor.106
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.103" }
+	title = {
+		text = licfor.106.t.a
+		trigger = { TXS = { is_subject_of =  LIC } }
+	}
+	title = {
+		text = licfor.106.t.b
+		trigger = { NOT = { TXS = { is_subject_of =  LIC } } }
+	}
+	desc = {
+		text = licfor.106.d.a
+		trigger = { TXS = { is_subject_of =  LIC } }
+	}
+	desc = {
+		text = licfor.106.d.b
+		trigger = { NOT = { TXS = { is_subject_of =  LIC } } }
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #That's how it goes.
+		name = licfor.106.a
+		ai_chance = { factor = 120 }
+		if = { limit = { TXS = { is_subject_of = LIC } }
+			LIC_nerf_hh_gnuts = yes
+			add_stability = -0.1
+			CZE = { every_core_ state = { limit = { has_dynamic_modifier = { modifier = LIC_holding_generic } } remove_dynamic_modifier = { modifier = LIC_holding_generic } } } #only generic holdings BY DESIGN!!!!!!!!!!!!!
+			else = { add_political_power = -150 }
+		}
+	}
+
+}
+
+country_event = { #ENT - Liechtenstein wants to join
+	id = licfor.107
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.103" }
+	title = licfor.107
+	desc = licfor.107
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #All under the Prince!
+		name = licfor.107.a
+		ai_chance = { factor = 120 }
+		add_to_faction = FROM
+		FROM = { country_event = { id = licfor.108 days = 3 } }
+	}
+	
+	option = { #wtf no the people gave us this
+		name = licfor.107.b
+		ai_chance = { factor = 0 }
+		FROM = { country_event = { id = licfor.108 days = 3 } }
+	}
+}
+
+country_event = { #ENT - Liechtenstein wants to join
+	id = licfor.108
+	immediate = { log = "[GetDateText]: [Root.GetName]: event licfor.103" }
+	title = {
+		text = licfor.108.t.a
+		trigger = { is_in_faction_with = ENT }
+	}
+	title = {
+		text = licfor.108.t.b
+		trigger = { NOT = { is_in_faction_with = ENT } }
+	}
+	desc = {
+		text = licfor.108.d.a
+		trigger = { is_in_faction_with = ENT }
+	}
+	desc = {
+		text = licfor.108.d.b
+		trigger = { NOT = { is_in_faction_with = ENT } }
+	}
+	
+	picture = profits
+
+	is_triggered_only = yes
+	
+	option = { #Cool
+		name = licfor.108.a
+		ai_chance = { factor = 120 }
+		
 	}
 }
 
