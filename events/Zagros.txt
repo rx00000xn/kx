@@ -5,6 +5,7 @@
 ################################
 
 add_namespace = zagros
+add_namespace = zagros_tribes
 
 # flagpicker yippee
 country_event = {
@@ -120,7 +121,7 @@ country_event = {
 	}
 }
 
-# Questionn of Centralisation
+# Question of Centralisation
 country_event = {
 	id = zagros.4
 	immediate = {
@@ -151,7 +152,7 @@ country_event = {
 		add_political_power = -25
 		custom_effect_tooltip = ZGS_centralisation_risk_tt
 		hidden_effect = {
-			country_event = { id = zagros.6 days = 14 }
+			country_event = { id = zagros.6 days = 3 }
 		}
 	}
 }
@@ -194,7 +195,7 @@ country_event = {
 		set_country_flag = ZGS_qashqai_cautious
 		custom_effect_tooltip = ZGS_support_increased_tt
 		hidden_effect = {
-			country_event = { id = zagros.7 days = 14 }
+			country_event = { id = zagros.7 days = 7 }
 		}
 	}
 
@@ -206,7 +207,7 @@ country_event = {
 		set_country_flag = ZGS_qashqai_bold
 		custom_effect_tooltip = ZGS_support_decreased_tt
 		hidden_effect = {
-			country_event = { id = zagros.7 days = 7 }
+			country_event = { id = zagros.7 days = 4 }
 		}
 	}
 }
@@ -230,7 +231,7 @@ country_event = {
 		set_country_flag = ZGS_bakhtiari_appeased
 		custom_effect_tooltip = ZGS_support_increased_tt
 		hidden_effect = {
-			country_event = { id = zagros.8 days = 14 }
+			country_event = { id = zagros.8 days = 7 }
 		}
 	}
 
@@ -242,7 +243,7 @@ country_event = {
 		set_country_flag = ZGS_bakhtiari_bribed
 		custom_effect_tooltip = ZGS_support_increased_small_tt
 		hidden_effect = {
-			country_event = { id = zagros.8 days = 14 }
+			country_event = { id = zagros.8 days = 7 }
 		}
 	}
 
@@ -253,7 +254,7 @@ country_event = {
 		set_country_flag = ZGS_bakhtiari_dismissed
 		custom_effect_tooltip = ZGS_support_decreased_tt
 		hidden_effect = {
-			country_event = { id = zagros.8 days = 7 }
+			country_event = { id = zagros.8 days = 4 }
 		}
 	}
 }
@@ -277,7 +278,7 @@ country_event = {
 		set_country_flag = ZGS_khazal_reassured
 		custom_effect_tooltip = ZGS_support_increased_tt
 		hidden_effect = {
-			country_event = { id = zagros.9 days = 14 }
+			country_event = { id = zagros.9 days = 7 }
 		}
 	}
 
@@ -289,7 +290,7 @@ country_event = {
 		set_country_flag = ZGS_khazal_threatened
 		custom_effect_tooltip = ZGS_support_decreased_tt
 		hidden_effect = {
-			country_event = { id = zagros.9 days = 7 }
+			country_event = { id = zagros.9 days = 4 }
 		}
 	}
 
@@ -300,7 +301,7 @@ country_event = {
 		set_country_flag = ZGS_khazal_ignored
 		custom_effect_tooltip = ZGS_support_decreased_small_tt
 		hidden_effect = {
-			country_event = { id = zagros.9 days = 10 }
+			country_event = { id = zagros.9 days = 5 }
 		}
 	}
 }
@@ -335,7 +336,8 @@ country_event = {
 			elections_allowed = no
 		}
 		create_country_leader = {
-			name = "Ismail Khan Qashqai"
+			name = "Isma'il Khan Qashqa'i"
+			desc = "POLITICS_QASHQAI_DESC"
 			picture = "gfx/leaders/ZGS/Portrait_Zagros_Solatodole_Qashqai.png"
 			expire = "1.1.1"
 			ideology = pataut_tribal_chiefdom_subtype
@@ -353,6 +355,9 @@ country_event = {
 			ZGS_Malek_Mansur_Khan_Qashqai_sec_pau
 		}
 		custom_effect_tooltip = ZGS_qashqai_victorious_tt
+		hidden_effect = {
+			country_event = { id = zagros.74 days = 3 }
+		}
 	}
 
 	# Qashqai fails (support < 50)
@@ -403,6 +408,24 @@ country_event = {
 		hidden_effect = {
 			country_event = { id = zagros.11 days = 7 }
 		}
+	}
+}
+
+# Order maintained in Shiraz (Qashqai survives)
+country_event = {
+	id = zagros.74
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.74"
+	}
+	title = zagros.74.t
+	desc = zagros.74.d
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.74.a
+		add_political_power = 25
+		complete_national_focus = ZGS_centralisation_win
 	}
 }
 
@@ -534,11 +557,57 @@ country_event = {
 	option = {
 		name = zagros.39.a
 		set_country_flag = ZGS_dynasty_declared
-		add_stability = 0.1
-		add_political_power = 50
+		set_cosmetic_tag = ZGS_shahdom
 		set_politics = {
 			ruling_party = paternal_autocrat
 			elections_allowed = no
+		}
+		add_political_power = 50
+		add_stability = 0.05
+		add_ideas = ZGS_shahilu_dynasty
+		# A clear line of succession steadies the throne
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ZGS_heir_naser_khan
+					has_country_flag = ZGS_heir_malek_mansur
+				}
+			}
+			add_stability = 0.05
+		}
+		# A dynasty with no named heir does not
+		if = {
+			limit = {
+				has_country_flag = ZGS_succession_open
+			}
+			add_stability = -0.05
+		}
+		# Tehran will not forgive the claim (remove this block if you want no claims yet)
+		if = {
+			limit = {
+				country_exists = PER
+			}
+			PER = {
+				every_owned_state = {
+					add_claim_by = ROOT
+				}
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = large_decrease
+				}
+			}
+		}
+		if = {
+			limit = { has_country_flag = ZGS_clergy_sanction }
+			add_stability = 0.05
+		}
+		if = {
+			limit = { has_country_flag = ZGS_clergy_subordinated }
+			add_political_power = 50
+		}
+		if = {
+			limit = { has_country_flag = ZGS_custom_over_sharia }
+			add_stability = -0.05
 		}
 	}
 
@@ -546,8 +615,17 @@ country_event = {
 	option = {
 		name = zagros.39.b
 		set_country_flag = ZGS_ilkhani_remains
-		add_stability = 0.05
+		set_cosmetic_tag = ZGS_ilkhanate
 		add_political_power = 75
+		add_stability = 0.05
+		add_ideas = ZGS_ilkhani_order
+		# The tribes approve of the old way
+		if = {
+			limit = {
+				has_country_flag = ZGS_succession_open
+			}
+			add_stability = 0.05
+		}
 	}
 }
 
@@ -1009,7 +1087,6 @@ country_event = {
 				modifier = medium_increase
 			}
 		}
-		custom_effect_tooltip = ZGS_honour_promise_tt
 	}
 }
 
@@ -1030,7 +1107,6 @@ country_event = {
 		name = zagros.26.a
 		add_stability = -0.05
 		add_political_power = 50
-		custom_effect_tooltip = ZGS_taking_advantage_tt
 	}
 }
 
@@ -1777,4 +1853,2103 @@ country_event = {
         add_war_support = 0.05
         add_political_power = 25
     }
+}
+
+# Zagros Constitution Chain Events for Decentralisation
+
+# The Convention Assembles
+country_event = {
+	id = zagros.60
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.60"
+		set_variable = { ZGS_convention_score = 0 }
+	}
+	title = zagros.60.t
+	desc = zagros.60.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Let it be written
+	option = {
+		name = zagros.60.a
+		add_to_variable = { ZGS_convention_score = 1 }
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.61 days = 7 }
+		}
+	}
+
+	# Let the khans speak first
+	option = {
+		name = zagros.60.b
+		add_political_power = 25
+		hidden_effect = {
+			country_event = { id = zagros.61 days = 7 }
+		}
+	}
+}
+
+# The Question of the Seats
+country_event = {
+	id = zagros.61
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.61"
+	}
+	title = zagros.61.t
+	desc = zagros.61.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Delegates elected in the camps
+	option = {
+		name = zagros.61.a
+		add_to_variable = { ZGS_convention_score = 2 }
+		add_stability = 0.03
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.62 days = 7 }
+		}
+	}
+
+	# Delegates named by the kalantars
+	option = {
+		name = zagros.61.b
+		add_political_power = 25
+		hidden_effect = {
+			country_event = { id = zagros.62 days = 7 }
+		}
+	}
+
+	# The khans are the assembly
+	option = {
+		name = zagros.61.c
+		add_to_variable = { ZGS_convention_score = -2 }
+		add_political_power = 40
+		custom_effect_tooltip = ZGS_convention_toward_warrant_tt
+		hidden_effect = {
+			country_event = { id = zagros.62 days = 7 }
+		}
+	}
+}
+
+# The Question of the Darbar
+country_event = {
+	id = zagros.62
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.62"
+	}
+	title = zagros.62.t
+	desc = zagros.62.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# A written code, and courts to apply it
+	option = {
+		name = zagros.62.a
+		add_to_variable = { ZGS_convention_score = 2 }
+		add_political_power = -25
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.63 days = 7 }
+		}
+	}
+
+	# The tent remains the last appeal, but its rulings are recorded
+	option = {
+		name = zagros.62.b
+		add_stability = 0.03
+		hidden_effect = {
+			country_event = { id = zagros.63 days = 7 }
+		}
+	}
+
+	# The darbar as it has always been
+	option = {
+		name = zagros.62.c
+		add_to_variable = { ZGS_convention_score = -2 }
+		add_stability = 0.05
+		custom_effect_tooltip = ZGS_convention_toward_warrant_tt
+		hidden_effect = {
+			country_event = { id = zagros.63 days = 7 }
+		}
+	}
+}
+
+# The Question of the Mimbar
+country_event = {
+	id = zagros.63
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.63"
+	}
+	title = zagros.63.t
+	desc = zagros.63.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# The law of the assembly is urf, and no rival to the shariat
+	option = {
+		name = zagros.63.a
+		add_to_variable = { ZGS_convention_score = 2 }
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.64 days = 7 }
+		}
+	}
+
+	# A charter under clerical warrant, as Lari held in Lar
+	option = {
+		name = zagros.63.b
+		add_stability = 0.07
+		add_war_support = 0.03
+		hidden_effect = {
+			country_event = { id = zagros.64 days = 7 }
+		}
+	}
+
+	# No written code shall stand beside the shariat
+	option = {
+		name = zagros.63.c
+		add_to_variable = { ZGS_convention_score = -2 }
+		add_stability = 0.03
+		custom_effect_tooltip = ZGS_convention_toward_warrant_tt
+		hidden_effect = {
+			country_event = { id = zagros.64 days = 7 }
+		}
+	}
+}
+
+# The Question of the Pasture
+country_event = {
+	id = zagros.64
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.64"
+	}
+	title = zagros.64.t
+	desc = zagros.64.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Registered to the tribe in common, by the assembly
+	option = {
+		name = zagros.64.a
+		add_to_variable = { ZGS_convention_score = 2 }
+		add_stability = 0.05
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.65 days = 7 }
+		}
+	}
+
+	# Held at the Ilkhan's warrant, as the migration has always run
+	option = {
+		name = zagros.64.b
+		add_to_variable = { ZGS_convention_score = -2 }
+		add_political_power = 40
+		custom_effect_tooltip = ZGS_convention_toward_warrant_tt
+		hidden_effect = {
+			country_event = { id = zagros.65 days = 7 }
+		}
+	}
+
+	# Leave the pastures out of the charter entirely
+	option = {
+		name = zagros.64.c
+		add_political_power = 20
+		hidden_effect = {
+			country_event = { id = zagros.65 days = 7 }
+		}
+	}
+}
+
+# The Question of the Khel'at
+country_event = {
+	id = zagros.65
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.65"
+	}
+	title = zagros.65.t
+	desc = zagros.65.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# The Ilkhan is confirmed by vote of the assembly
+	option = {
+		name = zagros.65.a
+		add_to_variable = { ZGS_convention_score = 3 }
+		add_political_power = -40
+		custom_effect_tooltip = ZGS_convention_toward_charter_tt
+		hidden_effect = {
+			country_event = { id = zagros.66 days = 10 }
+		}
+	}
+
+	# By consensus of the khans, as custom holds, but set down in writing
+	option = {
+		name = zagros.65.b
+		add_stability = 0.05
+		hidden_effect = {
+			country_event = { id = zagros.66 days = 10 }
+		}
+	}
+
+	# Hereditary in the Shahilu, confirmed by the khel'at
+	option = {
+		name = zagros.65.c
+		add_to_variable = { ZGS_convention_score = -3 }
+		add_political_power = 50
+		custom_effect_tooltip = ZGS_convention_toward_warrant_tt
+		hidden_effect = {
+			country_event = { id = zagros.66 days = 10 }
+		}
+	}
+}
+
+# The Charter Is Read
+country_event = {
+	id = zagros.66
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.66"
+		if = {
+			limit = {
+				OR = {
+					check_variable = { ZGS_convention_score > 5 }
+					check_variable = { ZGS_convention_score < -5 }
+				}
+			}
+			set_country_flag = ZGS_convention_decisive
+		}
+	}
+	title = zagros.66.t
+	desc = zagros.66.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Proclaim the charter
+	option = {
+		name = zagros.66.a
+		trigger = {
+			check_variable = { ZGS_convention_score > -1 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 5
+				check_variable = { ZGS_convention_score > 3 }
+			}
+		}
+		country_event = { id = zagros.67 days = 2 }
+	}
+
+	# Affirm the Ilkhan's warrant
+	option = {
+		name = zagros.66.b
+		trigger = {
+			check_variable = { ZGS_convention_score < 1 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 5
+				check_variable = { ZGS_convention_score < -3 }
+			}
+		}
+		country_event = { id = zagros.68 days = 2 }
+	}
+}
+
+# The Mountain Charter
+country_event = {
+	id = zagros.67
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.67"
+	}
+	title = zagros.67.t
+	desc = zagros.67.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.67.a
+		set_country_flag = ZGS_convention_democratic
+		remove_ideas = ZGS_the_convention_sits
+		add_political_power = 75
+		add_stability = 0.05
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = 0.05
+		}
+		custom_effect_tooltip = ZGS_convention_democratic_unlock_tt
+	}
+}
+
+# The Warrant of the Ilkhan
+country_event = {
+	id = zagros.68
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.68"
+	}
+	title = zagros.68.t
+	desc = zagros.68.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.68.a
+		set_country_flag = ZGS_convention_ilkhani
+		remove_ideas = ZGS_the_convention_sits
+		add_political_power = 75
+		add_war_support = 0.05
+		add_popularity = {
+			ideology = paternal_autocrat
+			popularity = 0.05
+		}
+		custom_effect_tooltip = ZGS_convention_ilkhani_unlock_tt
+	}
+}
+
+country_event = { #Gun-running
+	id = zagros.69
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.69"
+	}
+	title = zagros.69.t
+	desc = zagros.69.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.69.a
+		add_political_power = -50
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 2500
+			producer = ZGS
+		}
+	}
+
+	option = {
+		name = zagros.69.b
+		add_political_power = 50
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 1000
+			producer = ZGS
+		}
+		set_country_flag = ZGS_gulf_smuggling
+	}
+
+}
+
+country_event = {
+	id = zagros.70
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.70"
+	}
+	title = zagros.70.t
+	desc = zagros.70.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.70.a
+		add_political_power = -60
+		add_tech_bonus = {
+			name = artillery_bonus
+			bonus = 1.0
+			uses = 1
+			category = artillery
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 100
+			producer = ZGS
+		}
+	}
+
+	option = {
+		name = zagros.70.b
+		trigger = {
+			has_completed_focus = ZGS_united_in_the_urban_zones
+		}
+		add_political_power = -25
+		add_offsite_building = {
+			type = arms_factory
+			level = 1
+		}
+		add_tech_bonus = {
+			name = industrial_bonus
+			bonus = 0.5
+			uses = 1
+			category = industry
+		}
+	}
+
+	option = {
+		name = zagros.70.c
+		add_war_support = 0.05
+		add_ideas = ZGS_war_in_our_own_hills
+	}
+}
+
+country_event = {
+	id = zagros.71
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.71"
+	}
+	title = zagros.71.t
+	desc = zagros.71.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.71.a
+		add_political_power = 50
+		add_stability = 0.05
+	}
+
+	option = {
+		name = zagros.71.b
+		add_war_support = 0.08
+		army_experience = 15
+		add_named_threat = {
+			threat = 1
+			name = zagros.71.t
+		}
+	}
+
+	option = {
+		name = zagros.71.c
+		add_political_power = 25
+		add_resource = {
+			type = oil
+			amount = 5
+			state = 413
+		}
+		GER = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = small_increase
+			}
+		}
+	}
+}
+
+country_event = {
+	id = zagros.72
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.72"
+	}
+	title = zagros.72.t
+	desc = zagros.72.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.72.a
+		add_political_power = 50
+		add_stability = 0.05
+		set_country_flag = ZGS_seeking_recognition
+	}
+
+	option = {
+		name = zagros.72.b
+		add_political_power = 25
+		add_war_support = 0.05
+		set_country_flag = ZGS_seeking_guarantor
+		GER = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = medium_increase
+			}
+		}
+	}
+
+	option = {
+		name = zagros.72.c
+		add_war_support = 0.10
+		add_stability = -0.03
+		add_political_power = 40
+	}
+}
+
+# Get big or no?
+country_event = {
+	id = zagros.73
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.73"
+	}
+	title = zagros.73.t
+	desc = zagros.73.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Hold the passes
+	option = {
+		name = zagros.73.a
+		ai_chance = {
+			base = 10
+		}
+		add_stability = 0.10
+		add_political_power = 75
+	}
+
+	# One confederation, Gulf to Caspian
+	option = {
+		name = zagros.73.b
+		ai_chance = {
+			base = 10
+		}
+		add_war_support = 0.10
+		add_political_power = 50
+		set_country_flag = ZGS_northward_intent
+		PER = {
+			every_owned_state = {
+				limit = { is_core_of = PER }
+				add_claim_by = ROOT
+			}
+		}
+		ORM = {
+			every_owned_state = {
+				limit = { is_core_of = ORM }
+				add_claim_by = ROOT
+			}
+		}
+		add_named_threat = {
+			threat = 2
+			name = zagros.73.t
+		}
+		custom_effect_tooltip = ZGS_claims_on_all_iran_tt
+	}
+}
+
+# The Ilkhan Chooses His Ilbeg
+country_event = {
+	id = zagros.75
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.75"
+	}
+	title = zagros.75.t
+	desc = zagros.75.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Ahmad Khan Zeygham-od-Dowleh
+	option = {
+		name = zagros.75.a
+		set_country_flag = ZGS_ilbeg_ahmad_khan
+		remove_ideas = ZGS_Ismail_Khan_Qashqai_hog_pau
+		add_ideas = ZGS_Ahmad_Khan_Zeygham_od_Dowleh_hog_pau
+		set_country_leader_ideology = pataut_clientelism_subtype
+	}
+
+	# Ali Khan Salar Heshmat
+	option = {
+		name = zagros.75.b
+		set_country_flag = ZGS_ilbeg_ali_khan
+		remove_ideas = ZGS_Ismail_Khan_Qashqai_hog_pau
+		add_ideas = ZGS_Ali_Khan_Salar_Heshmat_hog_pau
+		set_country_leader_ideology = caudillo_populism_subtype
+	}
+
+	# Ibrahim Khan Qavam al-Molk
+	option = {
+		name = zagros.75.c
+		set_country_flag = ZGS_ilbeg_qavam
+		remove_ideas = ZGS_Ismail_Khan_Qashqai_hog_pau
+		add_ideas = ZGS_Ibrahim_Khan_Qavam_al_Mulk_hog_pau
+		set_country_leader_ideology = pataut_oligarchy_subtype
+	}
+
+	# Jafar Qoli Khan Bakhtiari
+	option = {
+		name = zagros.75.f
+		trigger = { has_country_flag = ZGS_bakhtiari_appeased }
+		set_country_flag = ZGS_ilbeg_jafar_qoli
+		remove_ideas = ZGS_Ismail_Khan_Qashqai_hog_pau
+		add_ideas = ZGS_Jafar_Qoli_Khan_Bakhtiari_hog_pau
+		set_country_leader_ideology = pataut_authoritarian_liberalism_subtype
+	}
+
+	# No Ilbeg
+	option = {
+		name = zagros.75.e
+		set_country_flag = ZGS_ilkhan_absolute
+		add_ideas = ZGS_personal_rule
+		set_country_leader_ideology = absolute_monarchy_subtype
+	}
+}
+
+
+# The Question of the Heir
+country_event = {
+	id = zagros.76
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.76"
+	}
+	title = zagros.76.t
+	desc = zagros.76.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# Naser Khan
+	option = {
+		name = zagros.76.a
+		set_country_flag = ZGS_heir_naser_khan
+		add_political_power = 50
+		add_stability = 0.05
+	}
+
+	# Malek Mansur Khan
+	option = {
+		name = zagros.76.b
+		set_country_flag = ZGS_heir_malek_mansur
+		add_war_support = 0.05
+		army_experience = 15
+	}
+
+	# The Council decides, when the time comes (death event not scripted yet)
+	option = {
+		name = zagros.76.c
+		set_country_flag = ZGS_succession_open
+		add_stability = 0.1
+		add_political_power = -25
+	}
+}
+
+country_event = {
+	id = zagros.77
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.77"
+	}
+	title = zagros.77.t
+	desc = zagros.77.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.77.a
+		add_ideas = ZGS_ilkhani_command
+		add_war_support = 0.05
+	}
+
+	# Germans gone
+	option = {
+		name = zagros.77.b
+		trigger = { 
+			has_completed_focus = ZGS_kick_the_krauts_out 
+		}
+		add_political_power = -50
+		add_ideas = ZGS_ilkhani_command
+		add_tech_bonus = {
+			name = ZGS_gendarme_veterans
+			bonus = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+	}
+
+	# Germans stayed
+	option = {
+		name = zagros.77.c
+		trigger = { 
+			has_completed_focus = ZGS_new_terms_with_germans 
+		}
+		add_ideas = ZGS_german_drilled_command
+		add_stability = -0.03
+		GER = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = small_increase
+			}
+		}
+	}
+}
+
+country_event = {
+	id = zagros.78
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros.78"
+	}
+	title = zagros.78.t
+	desc = zagros.78.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = zagros.78.a
+		set_country_flag = ZGS_clergy_sanction
+		add_ideas = ZGS_clerical_accord
+		add_political_power = -25
+	}
+
+	option = {
+		name = zagros.78.b
+		set_country_flag = ZGS_clergy_subordinated
+		add_ideas = ZGS_ilkhani_endowments
+		add_stability = -0.05
+	}
+
+	option = {
+		name = zagros.78.c
+		set_country_flag = ZGS_custom_over_sharia
+		add_political_power = 75
+		add_stability = -0.02
+	}
+}
+
+### Zagros Consolidation Events ###
+
+# Introductory event
+country_event = {
+	id = zagros_tribes.1
+	immediate = { log = "[GetDateText]: [Root.GetName]: event zagros_tribes.1" }
+	title = zagros_tribes.1.t
+	desc = zagros_tribes.1.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = zagros_tribes.1.a
+		custom_effect_tooltip = ZGS_tribal_unrest_explain_tt
+		set_country_flag = ZGS_tribes_introduced
+		hidden_effect = {
+			every_owned_state = {
+				limit = { 
+					check_variable = { ZGS_tribes_left > 0 } 
+				}
+				add_dynamic_modifier = { modifier = ZGS_tribal_unrest }
+			}
+		}
+	}
+}
+
+# Reminder if you havent done shi yet
+country_event = {
+	id = zagros_tribes.2
+	immediate = { log = "[GetDateText]: [Root.GetName]: event zagros_tribes.2" }
+	title = zagros_tribes.2.t
+	desc = zagros_tribes.2.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { has_country_flag = ZGS_tribe_in_progress }
+		check_variable = { ZGS_tribes_resolved < 1 }
+	}
+
+	option = {
+		name = zagros_tribes.2.a
+		custom_effect_tooltip = ZGS_tribal_unrest_explain_tt
+	}
+}
+
+# Kazerun: intro
+country_event = {
+	id = zagros_tribes.3
+	immediate = { log = "[GetDateText]: [Root.GetName]: event zagros_tribes.3" }
+	title = zagros_tribes.3.t
+	desc = zagros_tribes.3.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { # Accord
+		name = zagros_tribes.3.a
+		ai_chance = { base = 1 modifier = { factor = 0 has_country_flag = ZGS_ai_force_path } }
+		set_country_flag = ZGS_kazerun_accord_path
+		add_political_power = -25
+		ZGS_tribe_begin_accord = yes
+	}
+	option = { # Force
+		name = zagros_tribes.3.b
+		ai_chance = { base = 1 modifier = { factor = 0 has_country_flag = ZGS_ai_accord_path } }
+		set_country_flag = ZGS_kazerun_force_path
+		add_manpower = -1000
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Kazerun: resolution
+country_event = {
+	id = zagros_tribes.4
+	immediate = { 
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.4" 
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_kazerun_accord_path }
+		text = zagros_tribes.4.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_kazerun_force_path }
+		text = zagros_tribes.4.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_kazerun_accord_path }
+		text = zagros_tribes.4.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_kazerun_force_path }
+		text = zagros_tribes.4.d_force
+	}
+	picture = GFX_report_event_ZGS_tribal_group
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = zagros_tribes.4.a
+		trigger = { has_country_flag = ZGS_kazerun_accord_path }
+		set_country_flag = ZGS_tribe_kazerun_done
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_kazerun_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = { 412 = { ZGS_state_tribe_accord = yes } }
+	}
+	option = {
+		name = zagros_tribes.4.b
+		trigger = { has_country_flag = ZGS_kazerun_force_path }
+		set_country_flag = ZGS_tribe_kazerun_done
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_kazerun_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = { 412 = { ZGS_state_tribe_force = yes } }
+	}
+}
+
+# Gulf coast: intro
+country_event = {
+	id = zagros_tribes.5
+	immediate = { 
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.5" 
+	}
+	title = zagros_tribes.5.t
+	desc = zagros_tribes.5.d
+	picture = GFX_report_event_ZGS_bushehr
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { # Accord
+		name = zagros_tribes.5.a
+		ai_chance = { base = 1 modifier = { factor = 0 has_country_flag = ZGS_ai_force_path } }
+		set_country_flag = ZGS_gulf_coast_accord_path
+		add_political_power = -30
+		ZGS_tribe_begin_accord = yes
+	}
+	option = { # Force
+		name = zagros_tribes.5.b
+		ai_chance = { base = 1 modifier = { factor = 0 has_country_flag = ZGS_ai_accord_path } }
+		set_country_flag = ZGS_gulf_coast_force_path
+		add_manpower = -1500
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Gulf coast: resolution
+country_event = {
+	id = zagros_tribes.6
+	immediate = { 
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.6" 
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_gulf_coast_accord_path }
+		text = zagros_tribes.6.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_gulf_coast_force_path }
+		text = zagros_tribes.6.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_gulf_coast_accord_path }
+		text = zagros_tribes.6.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_gulf_coast_force_path }
+		text = zagros_tribes.6.d_force
+	}
+	picture = GFX_report_event_ZGS_bushehr
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = zagros_tribes.6.a
+		trigger = { has_country_flag = ZGS_gulf_coast_accord_path }
+		set_country_flag = ZGS_tribe_gulf_coast_done
+		1370 = {
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		}
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_gulf_coast_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = { 1370 = { ZGS_state_tribe_accord = yes } }
+	}
+	option = {
+		name = zagros_tribes.6.b
+		trigger = { has_country_flag = ZGS_gulf_coast_force_path }
+		set_country_flag = ZGS_tribe_gulf_coast_done
+		army_experience = 5
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_gulf_coast_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = { 1370 = { ZGS_state_tribe_force = yes } }
+	}
+}
+
+# Mamasani: intro
+country_event = {
+	id = zagros_tribes.7
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.7"
+	}
+	title = zagros_tribes.7.t
+	desc = zagros_tribes.7.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.7.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_mamasani_accord_path
+		add_political_power = -25
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.7.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_mamasani_force_path
+		add_manpower = -1250
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Mamasani: resolution
+country_event = {
+	id = zagros_tribes.8
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.8"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_mamasani_accord_path }
+		text = zagros_tribes.8.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_mamasani_force_path }
+		text = zagros_tribes.8.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_mamasani_accord_path }
+		text = zagros_tribes.8.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_mamasani_force_path }
+		text = zagros_tribes.8.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.8.a
+		trigger = { has_country_flag = ZGS_mamasani_accord_path }
+		set_country_flag = ZGS_tribe_mamasani_done
+		add_manpower = 3000
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_mamasani_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.8.b
+		trigger = { has_country_flag = ZGS_mamasani_force_path }
+		set_country_flag = ZGS_tribe_mamasani_done
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 500
+			producer = ROOT
+		}
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_mamasani_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+# Kashkuli: intro
+country_event = {
+	id = zagros_tribes.9
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.9"
+	}
+	title = zagros_tribes.9.t
+	desc = zagros_tribes.9.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.9.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_kashkuli_accord_path
+		if = {
+			limit = { has_country_flag = ZGS_ilbeg_ahmad_khan }
+			custom_effect_tooltip = ZGS_ilbeg_zeygham_kashkuli_tt
+			add_political_power = -10
+		}
+		else = {
+			add_political_power = -35
+		}
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.9.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_kashkuli_force_path
+		add_manpower = -1500
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Kashkuli: resolution
+country_event = {
+	id = zagros_tribes.10
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.10"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_kashkuli_accord_path }
+		text = zagros_tribes.10.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_kashkuli_force_path }
+		text = zagros_tribes.10.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_kashkuli_accord_path }
+		text = zagros_tribes.10.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_kashkuli_force_path }
+		text = zagros_tribes.10.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.10.a
+		trigger = { has_country_flag = ZGS_kashkuli_accord_path }
+		set_country_flag = ZGS_tribe_kashkuli_done
+		412 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_kashkuli_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.10.b
+		trigger = { has_country_flag = ZGS_kashkuli_force_path }
+		set_country_flag = ZGS_tribe_kashkuli_done
+		army_experience = 10
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_kashkuli_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+# Boyer-Ahmad: intro
+country_event = {
+	id = zagros_tribes.11
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.11"
+	}
+	title = zagros_tribes.11.t
+	desc = zagros_tribes.11.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.11.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_boyer_ahmad_accord_path
+		if = {
+			limit = { has_country_flag = ZGS_ilbeg_ali_khan }
+			custom_effect_tooltip = ZGS_ilbeg_ali_khan_boyer_ahmad_tt
+			add_political_power = -10
+		}
+		else = {
+			add_political_power = -35
+		}
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.11.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_boyer_ahmad_force_path
+		add_manpower = -1500
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Boyer-Ahmad: resolution
+country_event = {
+	id = zagros_tribes.12
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.12"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_boyer_ahmad_accord_path }
+		text = zagros_tribes.12.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_boyer_ahmad_force_path }
+		text = zagros_tribes.12.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_boyer_ahmad_accord_path }
+		text = zagros_tribes.12.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_boyer_ahmad_force_path }
+		text = zagros_tribes.12.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.12.a
+		trigger = { has_country_flag = ZGS_boyer_ahmad_accord_path }
+		set_country_flag = ZGS_tribe_boyer_ahmad_done
+		add_manpower = 2500
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_boyer_ahmad_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			413 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.12.b
+		trigger = { has_country_flag = ZGS_boyer_ahmad_force_path }
+		set_country_flag = ZGS_tribe_boyer_ahmad_done
+		add_war_support = 0.03
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_boyer_ahmad_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			413 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+# Khamseh: intro
+country_event = {
+	id = zagros_tribes.13
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.13"
+	}
+	title = zagros_tribes.13.t
+	desc = zagros_tribes.13.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.13.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_khamseh_accord_path
+		if = {
+			limit = { has_country_flag = ZGS_ilbeg_qavam }
+			custom_effect_tooltip = ZGS_ilbeg_qavam_khamseh_tt
+			add_political_power = -10
+		}
+		else = {
+			add_political_power = -35
+		}
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.13.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_khamseh_force_path
+		add_manpower = -1500
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Khamseh: resolution
+country_event = {
+	id = zagros_tribes.14
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.14"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_khamseh_accord_path }
+		text = zagros_tribes.14.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_khamseh_force_path }
+		text = zagros_tribes.14.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_khamseh_accord_path }
+		text = zagros_tribes.14.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_khamseh_force_path }
+		text = zagros_tribes.14.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.14.a
+		trigger = { has_country_flag = ZGS_khamseh_accord_path }
+		set_country_flag = ZGS_tribe_khamseh_done
+		1371 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_khamseh_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.14.b
+		trigger = { has_country_flag = ZGS_khamseh_force_path }
+		set_country_flag = ZGS_tribe_khamseh_done
+		army_experience = 5
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_khamseh_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+# Khuzestan Arabs: intro
+country_event = {
+	id = zagros_tribes.15
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.15"
+	}
+	title = zagros_tribes.15.t
+	desc = zagros_tribes.15.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.15.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_khuzestan_arabs_accord_path
+		add_political_power = -45
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.15.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_khuzestan_arabs_force_path
+		add_manpower = -2000
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Khuzestan Arabs: resolution
+country_event = {
+	id = zagros_tribes.16
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.16"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_accord_path }
+		text = zagros_tribes.16.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_force_path }
+		text = zagros_tribes.16.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_accord_path }
+		text = zagros_tribes.16.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_force_path }
+		text = zagros_tribes.16.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.16.a
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_accord_path }
+		set_country_flag = ZGS_tribe_khuzestan_arabs_done
+		413 = {
+			add_resource = {
+				type = oil
+				amount = 4
+			}
+		}
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_khuzestan_arabs_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			413 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.16.b
+		trigger = { has_country_flag = ZGS_khuzestan_arabs_force_path }
+		set_country_flag = ZGS_tribe_khuzestan_arabs_done
+		army_experience = 10
+		add_war_support = 0.03
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_khuzestan_arabs_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			413 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+
+
+# Bakhtiari: intro (normal)
+country_event = {
+	id = zagros_tribes.17
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.17"
+	}
+	title = zagros_tribes.17.t
+	desc = zagros_tribes.17.d
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.17.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_force_path
+			}
+		}
+		set_country_flag = ZGS_bakhtiari_accord_path
+		if = {
+			limit = { has_country_flag = ZGS_ilbeg_jafar_qoli }
+			custom_effect_tooltip = ZGS_ilbeg_jafar_qoli_bakhtiari_tt
+			add_political_power = -15
+		}
+		else = {
+			add_political_power = -50
+		}
+		ZGS_tribe_begin_accord = yes
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.17.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				has_country_flag = ZGS_ai_accord_path
+			}
+		}
+		set_country_flag = ZGS_bakhtiari_force_path
+		add_manpower = -2500
+		ZGS_tribe_begin_force = yes
+	}
+}
+
+# Bakhtiari: resolution (normal)
+country_event = {
+	id = zagros_tribes.18
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.18"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_bakhtiari_accord_path }
+		text = zagros_tribes.18.t_accord
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_bakhtiari_force_path }
+		text = zagros_tribes.18.t_force
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_bakhtiari_accord_path }
+		text = zagros_tribes.18.d_accord
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_bakhtiari_force_path }
+		text = zagros_tribes.18.d_force
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Accord
+	option = {
+		name = zagros_tribes.18.a
+		trigger = { has_country_flag = ZGS_bakhtiari_accord_path }
+		set_country_flag = ZGS_tribe_bakhtiari_done
+		add_manpower = 5000
+		ZGS_tribe_resolved_accord = yes
+		ZGS_reward_bakhtiari_accord = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_accord = yes
+			}
+		}
+	}
+
+	# Force
+	option = {
+		name = zagros_tribes.18.b
+		trigger = { has_country_flag = ZGS_bakhtiari_force_path }
+		set_country_flag = ZGS_tribe_bakhtiari_done
+		army_experience = 15
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_bakhtiari_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+# Bakhtiari revolt
+country_event = {
+	id = zagros_tribes.19
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.19"
+	}
+	title = zagros_tribes.19.t
+	desc = zagros_tribes.19.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = zagros_tribes.19.a
+		if = {
+			limit = {
+				413 = {
+					is_owned_and_controlled_by = ROOT
+				}
+			}
+			set_country_flag = ZGS_bakhtiari_revolt_active
+			ZGS_create_bakhtiari_revolt = yes
+			if = {
+				limit = { country_exists = PER }
+				PER = {
+					country_event = {
+						id = zagros_tribes.24
+						days = 90
+					}
+				}
+			}
+			custom_effect_tooltip = ZGS_bakhtiari_revolt_tt
+		}
+		else = {
+			add_stability = -0.10
+			add_manpower = -4000
+			set_country_flag = ZGS_bakhtiari_force_path
+			hidden_effect = {
+				country_event = {
+					id = zagros_tribes.20
+					days = 42
+				}
+			}
+		}
+	}
+}
+
+# Bakhtiari revolt crushed
+country_event = {
+	id = zagros_tribes.20
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.20"
+	}
+	title = zagros_tribes.20.t
+	desc = zagros_tribes.20.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = zagros_tribes.20.a
+		set_country_flag = ZGS_tribe_bakhtiari_done
+		set_country_flag = ZGS_bakhtiari_revolt_crushed
+		ZGS_tribe_resolved_force = yes
+		ZGS_reward_bakhtiari_force = yes
+		custom_effect_tooltip = ZGS_tribe_state_progress_tt
+		hidden_effect = {
+			412 = {
+				ZGS_state_tribe_force = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = zagros_tribes.21
+	hidden = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ZGS
+		has_country_flag = ZGS_bakhtiari_revolt_active
+		controls_state = 413
+	}
+
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.21"
+		clr_country_flag = ZGS_bakhtiari_revolt_active
+		transfer_state = 413
+		country_event = {
+			id = zagros_tribes.20
+		}
+	}
+}
+
+# Consolidation complete
+country_event = {
+	id = zagros_tribes.22
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.22"
+	}
+	title = zagros_tribes.22.t
+	desc = {
+		trigger = { check_variable = { ZGS_tribes_by_accord > 4 } }
+		text = zagros_tribes.22.d_accord
+	}
+	desc = {
+		trigger = { check_variable = { ZGS_tribes_by_force > 4 } }
+		text = zagros_tribes.22.d_force
+	}
+	desc = {
+		trigger = {
+			check_variable = { ZGS_tribes_by_accord = 4 }
+		}
+		text = zagros_tribes.22.d_balanced
+	}
+	picture = GFX_report_event_ZGS_zagros_mountains
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# Mostly accord
+	option = {
+		name = zagros_tribes.22.a
+		trigger = { check_variable = { ZGS_tribes_by_accord > 4 } }
+		hidden_effect = {
+			add_to_variable = { ZGS_ts_stability = 0.10 }
+			add_to_variable = { ZGS_ts_pp_cost = 0.10 }
+			add_to_variable = { ZGS_ts_construction = 0.10 }
+		}
+		remove_dynamic_modifier = { modifier = ZGS_tribal_settlement }
+		add_dynamic_modifier = { modifier = ZGS_pact_of_the_tribes }
+		force_update_dynamic_modifier = yes
+	}
+
+	# Mostly force
+	option = {
+		name = zagros_tribes.22.b
+		trigger = { check_variable = { ZGS_tribes_by_force > 4 } }
+		hidden_effect = {
+			add_to_variable = { ZGS_ts_war_support = 0.10 }
+			add_to_variable = { ZGS_ts_stability = 0.05 }
+			add_to_variable = { ZGS_ts_recruitable = 0.01 }
+		}
+		remove_dynamic_modifier = { modifier = ZGS_tribal_settlement }
+		add_dynamic_modifier = { modifier = ZGS_ilkhans_peace }
+		force_update_dynamic_modifier = yes
+	}
+
+	# Even split
+	option = {
+		name = zagros_tribes.22.c
+		trigger = { check_variable = { ZGS_tribes_by_accord = 4 } }
+		hidden_effect = {
+			add_to_variable = { ZGS_ts_stability = 0.05 }
+			add_to_variable = { ZGS_ts_war_support = 0.05 }
+			add_to_variable = { ZGS_ts_construction = 0.05 }
+		}
+		remove_dynamic_modifier = { modifier = ZGS_tribal_settlement }
+		add_dynamic_modifier = { modifier = ZGS_fragile_unity }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+# Arab Congress event related to how you treat Khuzestani Arabs
+country_event = {
+	id = zagros_tribes.23
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.23"
+	}
+	title = zagros_tribes.23.t
+	desc = zagros_tribes.23.d
+	picture = GFX_report_event_ZGS_khuzestani_sheikhs
+	fire_only_once = yes
+
+	trigger = {
+		tag = ZGS
+		has_country_flag = ZGS_arabs_subdued
+		has_global_flag = Arab_Congress
+	}
+
+	mean_time_to_happen = {
+		days = 3
+	}
+
+	option = {
+		name = zagros_tribes.23.a
+		add_political_power = -50
+		EGY = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = small_decrease
+			}
+		}
+	}
+}
+
+# My name is PER and I am going to KILL YOU
+country_event = {
+	id = zagros_tribes.24
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.24"
+	}
+	title = zagros_tribes.24.t
+	desc = zagros_tribes.24.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+
+	trigger = {
+		tag = PER
+		exists = yes
+		is_subject = no
+		NOT = { has_war_with = ZGS }
+		NOT = { is_in_faction_with = ZGS }
+		ZGS = {
+			exists = yes
+			has_country_flag = ZGS_bakhtiari_revolt_active
+		}
+	}
+
+	# Invade
+	option = {
+		name = zagros_tribes.24.a
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 2
+				ZGS = { surrender_progress > 0.2 }
+			}
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		declare_war_on = {
+			target = ZGS
+			type = annex_everything
+		}
+		country_event = {
+			id = zagros_tribes.26
+			days = 5
+		}
+		if = {
+			limit = { country_exists = ORM }
+			ORM = {
+				country_event = {
+					id = zagros_tribes.25
+					days = 15
+				}
+			}
+		}
+	}
+
+	# Hold back
+	option = {
+		name = zagros_tribes.24.b
+		ai_chance = {
+			base = 70
+		}
+		add_political_power = 25
+	}
+}
+
+# My name is ORM and I MAY OR MAY NOT KILL YOU
+country_event = {
+	id = zagros_tribes.25
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.25"
+	}
+	title = zagros_tribes.25.t
+	desc = zagros_tribes.25.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+
+	trigger = {
+		tag = ORM
+		exists = yes
+		is_subject = no
+		NOT = { has_war_with = PER }
+	}
+
+	# Stay out
+	option = {
+		name = zagros_tribes.25.a
+		ai_chance = {
+			base = 30
+		}
+		add_political_power = 25
+	}
+
+	# Strike Tehran while it's busy
+	option = {
+		name = zagros_tribes.25.b
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		declare_war_on = {
+			target = PER
+			type = annex_everything
+		}
+	}
+
+	# TAKE IT AAAAAAAAAAAAAAALLLLLLLLLLLLLLLLLLLLLLLLLL
+	option = {
+		name = zagros_tribes.25.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		declare_war_on = {
+			target = PER
+			type = annex_everything
+		}
+		country_event = {
+			id = zagros_tribes.26
+			days = 5
+		}
+		if = {
+			limit = { 
+				NOT = { has_war_with = ZGS } 
+			}
+			declare_war_on = {
+				target = ZGS
+				type = annex_everything
+			}
+		}
+	}
+}
+
+# Event for PER regarding the bakhtiari rebels
+country_event = {
+	id = zagros_tribes.26
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.26"
+	}
+	title = zagros_tribes.26.t
+	desc = zagros_tribes.26.d
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+
+	trigger = {
+		has_event_target = ZGS_bakhtiari_rebels
+		event_target:ZGS_bakhtiari_rebels = { exists = yes }
+	}
+
+	# Propose a temporary alliance
+	option = {
+		name = zagros_tribes.26.a
+		trigger = {
+			NOT = { has_global_flag = ZGS_bakhtiari_allied_per }
+			NOT = { has_global_flag = ZGS_bakhtiari_allied_orm }
+		}
+		ai_chance = {
+			base = 30
+		}
+		hidden_effect = {
+			random_list = {
+				20 = {
+					modifier = {
+						factor = 2
+						OR = {
+							has_government = social_democrat
+							has_government = social_liberal
+							has_government = market_liberal
+							has_government = social_conservative
+						}
+					}
+					modifier = {
+						factor = 0.5
+						OR = {
+							has_government = authoritarian_democrat
+							has_government = paternal_autocrat
+							has_government = national_populist
+						}
+					}
+					modifier = {
+						factor = 0.1
+						OR = {
+							has_government = totalist
+							has_government = syndicalist
+							has_government = radical_socialist
+						}
+					}
+					set_country_flag = ZGS_bakhtiari_accepted
+					if = {
+						limit = { tag = PER }
+						set_global_flag = ZGS_bakhtiari_allied_per
+					}
+					else = {
+						set_global_flag = ZGS_bakhtiari_allied_orm
+					}
+				}
+				80 = {
+					set_country_flag = ZGS_bakhtiari_declined
+				}
+			}
+			country_event = {
+				id = zagros_tribes.27
+				days = 2
+			}
+		}
+	}
+
+	# Declare war on them
+	option = {
+		name = zagros_tribes.26.b
+		ai_chance = {
+			base = 70
+		}
+		declare_war_on = {
+			target = event_target:ZGS_bakhtiari_rebels
+			type = annex_everything
+		}
+	}
+}
+
+# Event for PER on whether they agree or no (most likely no)
+country_event = {
+	id = zagros_tribes.27
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event zagros_tribes.27"
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_bakhtiari_accepted }
+		text = zagros_tribes.27.t_accepted
+	}
+	title = {
+		trigger = { has_country_flag = ZGS_bakhtiari_declined }
+		text = zagros_tribes.27.t_declined
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_bakhtiari_accepted }
+		text = zagros_tribes.27.d_accepted
+	}
+	desc = {
+		trigger = { has_country_flag = ZGS_bakhtiari_declined }
+		text = zagros_tribes.27.d_declined
+	}
+	picture = GFX_report_event_ZGS_tribal_cav
+	is_triggered_only = yes
+
+	trigger = {
+		has_event_target = ZGS_bakhtiari_rebels
+		event_target:ZGS_bakhtiari_rebels = { exists = yes }
+	}
+
+	# Accepted
+	option = {
+		name = zagros_tribes.27.a
+		trigger = { has_country_flag = ZGS_bakhtiari_accepted }
+		clr_country_flag = ZGS_bakhtiari_accepted
+		event_target:ZGS_bakhtiari_rebels = {
+			add_to_war = {
+				targeted_alliance = PREV
+				enemy = ZGS
+			}
+		}
+	}
+
+	# Declined
+	option = {
+		name = zagros_tribes.27.b
+		trigger = { has_country_flag = ZGS_bakhtiari_declined }
+		clr_country_flag = ZGS_bakhtiari_declined
+		declare_war_on = {
+			target = event_target:ZGS_bakhtiari_rebels
+			type = annex_everything
+		}
+	}
 }

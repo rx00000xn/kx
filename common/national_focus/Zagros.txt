@@ -14,14 +14,14 @@ focus_tree = {
 		}
 	}
 	default = no
-	continuous_focus_position = { x = 2800 y = 2500 }
+	continuous_focus_position = { x = 300 y = 1500 }
 # Starting political tree #
 	focus = {
 		id = ZGS_The_Future_of_Zagros
 		icon = GFX_goal_PER_Melate_Javide_Iran
 		x = 15
 		y = 0
-		cost = 1
+		cost = 3
 		ai_will_do = {
 			factor = 100
 		}
@@ -39,7 +39,7 @@ focus_tree = {
 		prerequisite = {
 			focus = ZGS_The_Future_of_Zagros
 		}
-		cost = 1
+		cost = 2
 		ai_will_do = {
 			factor = 100
 		}
@@ -52,7 +52,7 @@ focus_tree = {
 	focus = {
 		id = ZGS_decentralisation_win
 		icon = GFX_goal_revolt
-		cost = 7
+		cost = 4
 		x = -6
 		y = 2
 		relative_position_id = ZGS_The_Future_of_Zagros
@@ -75,13 +75,17 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.2
+			}
 		}
 	}
 
 	focus = {
 		id = ZGS_united_to_the_west
 		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		cost = 5
 		x = -4
 		y = 1
 		relative_position_id = ZGS_decentralisation_win
@@ -92,15 +96,17 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_manpower = 10000
-			add_war_support = 0.05
+			add_manpower = 8000
+			add_political_power = 25
+			add_stability = 0.03
+			army_experience = 10
 		}	
 	}
 
 	focus = {
 		id = ZGS_united_to_the_south
 		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		cost = 5
 		x = -2
 		y = 1
 		relative_position_id = ZGS_decentralisation_win
@@ -117,13 +123,17 @@ focus_tree = {
 				state = 413
 			}
 			add_political_power = 25
-		}	
+			add_offsite_building = {
+				type = dockyard
+				level = 1
+			}
+		}
 	}
 
 	focus = {
 		id = ZGS_united_in_the_urban_zones
 		icon = GFX_ZGS_Lights_of_Zagros
-		cost = 7
+		cost = 5
 		x = 0
 		y = 1
 		relative_position_id = ZGS_decentralisation_win
@@ -134,19 +144,24 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_resource = {
-				type = oil
-				amount = 10
-				state = 413
+			add_political_power = 50
+			add_ideas = ZGS_shirazi_workshops
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = ZGS
 			}
-			add_political_power = 25
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
 		}	
 	}
 
 	focus = {
 		id = ZGS_united_to_the_east
 		icon = GFX_ZGS_Binding_the_Five_Tribes
-		cost = 7
+		cost = 5
 		x = 2
 		y = 1
 		relative_position_id = ZGS_decentralisation_win
@@ -157,15 +172,20 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
+			add_political_power = 40
 			add_stability = 0.05
-			army_experience = 15
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 412
+			}
 		}	
 	}
 
 	focus = {
 		id = ZGS_united_to_the_north
 		icon = GFX_ZGS_Unite_the_Bakibaki
-		cost = 7
+		cost = 5
 		x = 4
 		y = 1
 		relative_position_id = ZGS_decentralisation_win
@@ -176,15 +196,19 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_manpower = 10000
-			add_war_support = 0.05
+			add_manpower = 12000
+			add_political_power = 50
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
 		}	
 	}
 
 	focus = {
 		id = ZGS_one_for_all
-		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		icon = GFX_ZGS_Nomads_at_Heart
+		cost = 4
 		x = -5
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -200,14 +224,16 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ZGS_tribal_levies
 			add_manpower = 15000
+			hidden_effect = { country_event = { id = zagros.69 days = 5 } }
 		    custom_effect_tooltip = ZGS_one_for_all_tribal_tt
+			add_to_variable = { ZGS_tribal_dirty = 1 }
 		}	
 	}
 
 		focus = {
 		id = ZGS_dealing_with_senior_khans
 		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		cost = 3
 		x = -3
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -224,15 +250,26 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 75
 			add_stability = 0.07
+			add_ideas = ZGS_khavanin_accord
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_stability = -0.05
+			add_manpower = 10000
+			add_ideas = ZGS_the_bakhtiari_star
+			add_popularity = {
+				ideology = social_democrat #radsoc?
+				popularity = 0.05
+			}
 		}	
 	}
 
 		focus = {
 		id = ZGS_dealing_with_tribal_radicals
-		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		icon = GFX_ZGS_Shield_Against_The_Godless
+		cost = 3
 		x = -1
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -249,15 +286,16 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 75
 			add_stability = 0.07
-		}	
+			add_ideas = ZGS_khavanin_accord
+		}
 	}
 
 	focus = {
 		id = ZGS_a_formal_council_of_tribes
 		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		cost = 4
 		x = 1
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -275,13 +313,14 @@ focus_tree = {
 			add_ideas = ZGS_council_of_tribes
 			set_variable = { ZGS_levy_cap = 3 }
 			custom_effect_tooltip = ZGS_formal_council_tribal_tt
+			add_to_variable = { ZGS_tribal_dirty = 1 }
 		}	
 	}
 
 	focus = {
 		id = ZGS_forming_a_national_identity
 		icon = GFX_goal_PER_Melate_Javide_Iran
-		cost = 7
+		cost = 3
 		x = 3
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -298,14 +337,16 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_political_power = 100
-		}	
+			add_political_power = 75
+			add_stability = 0.05
+			add_ideas = ZGS_one_people
+			}	
 	}
 
 	focus = {
 		id = ZGS_tribes_beyond_our_borders
 		icon = GFX_ZGS_Open_Door_to_Paradise
-		cost = 7
+		cost = 3
 		x = 5
 		y = 2
 		relative_position_id = ZGS_decentralisation_win
@@ -322,7 +363,9 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_political_power = 100
+			add_political_power = 50
+			add_war_support = 0.05
+			add_ideas = ZGS_open_door
 		}	
 	}
 
@@ -351,9 +394,18 @@ focus_tree = {
 		ai_will_do = {
 			factor = 100
 		}
+		select_effect = {
+			add_timed_idea = {
+				idea = ZGS_the_convention_sits
+				days = 365
+			}
+			hidden_effect = {
+				country_event = { id = zagros.60 days = 2 }
+			}
+		}
 		completion_reward = {
 			add_political_power = 100
-		}	
+		}
 	}
 
 	focus = {
@@ -366,6 +418,9 @@ focus_tree = {
 		prerequisite = {
 			focus = ZGS_a_convention_of_spring
 		}
+		available = {
+			has_country_flag = ZGS_convention_democratic
+		}
 		mutually_exclusive = {
 			focus = ZGS_ilkhan_by_law
 		}
@@ -375,6 +430,28 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 50
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.15
+			}
+			add_popularity = {
+				ideology = social_liberal
+				popularity = 0.15
+			}
+			add_popularity = {
+				ideology = market_liberal
+				popularity = 0.15
+			}
+			add_popularity = {
+				ideology = social_conservative
+				popularity = 0.15
+			}
+			add_ideas = ZGS_the_mountain_charter
+			if = {
+				limit = { has_country_flag = ZGS_convention_decisive }
+				add_political_power = 75
+				add_stability = 0.05
+			}
 		}
 	}
 
@@ -388,6 +465,9 @@ focus_tree = {
 		prerequisite = {
 			focus = ZGS_a_convention_of_spring
 		}
+		available = {
+			has_country_flag = ZGS_convention_ilkhani
+		}
 		mutually_exclusive = {
 			focus = ZGS_democratic_representation
 		}
@@ -397,6 +477,20 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.1
 			add_political_power = 50
+			add_ideas = ZGS_the_ilkhani_warrant
+			if = {
+				limit = { has_country_flag = ZGS_convention_decisive }
+				add_political_power = 75
+				add_war_support = 0.05
+			}
+			add_popularity = {
+				ideology = authoritarian_democrat
+				popularity = 0.15
+			}
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = 0.1
+			}
 		}
 	}	
 
@@ -420,6 +514,10 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = ZGS_council_of_tribes
 				add_idea = ZGS_tribal_federation
+			}
+			swap_ideas = {
+				remove_idea = ZGS_tribal_confederation
+				add_idea = ZGS_chartered_confederation
 			}
 			set_variable = { ZGS_levy_cap = 4 }
 			custom_effect_tooltip = ZGS_ilkhan_tribal_tt
@@ -446,6 +544,9 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = infantry_weapons
+			}
+			hidden_effect = { 
+				country_event = { id = zagros.70 days = 5 } 
 			}
 		}
 	}
@@ -490,8 +591,11 @@ focus_tree = {
 		ai_will_do = {
 			factor = 100
 		}
-		completion_reward = { 
-			add_stability = 0.2
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 50
+			add_ideas = ZGS_recognised_abroad
+			hidden_effect = { country_event = { id = zagros.71 days = 5 } }
 		}
 	}
 
@@ -508,14 +612,17 @@ focus_tree = {
 		ai_will_do = {
 			factor = 100
 		}
-		completion_reward = { 
-			add_political_power = 100
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			add_stability = 0.05
+			hidden_effect = { country_event = { id = zagros.72 days = 5 } }
 		}
 	}	
 
 	focus = {
 		id = ZGS_beyond_the_mountains
-		icon = GFX_goal_PER_Melate_Javide_Iran
+		icon = GFX_ZGS_Down_from_the_Ilrah
 		cost = 6
 		x =0
 		y = 2
@@ -539,9 +646,11 @@ focus_tree = {
 			add_stability = 0.1
 			add_war_support = 0.15
 			add_political_power = 100
+			add_research_slot = 1
 			add_ideas = ZGS_united_tribes
 			set_variable = { ZGS_levy_cap = 5 }
 			custom_effect_tooltip = ZGS_beyond_mountains_tribal_tt
+			hidden_effect = { country_event = { id = zagros.73 days = 5 } }
 		}
 	}
 
@@ -550,7 +659,7 @@ focus_tree = {
 focus = {
 		id = ZGS_centralisation_win
 		icon = GFX_goal_shah_skull
-		cost = 7
+		cost = 4
 		x = 6
 		y = 2
 		relative_position_id = ZGS_The_Future_of_Zagros
@@ -569,13 +678,23 @@ focus = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
+			set_country_flag = ZGS_tribes_unlocked
+			set_variable = { ZGS_tribes_resolved = 0 }
+			set_variable = { ZGS_tribes_by_force = 0 }
+			set_variable = { ZGS_tribes_by_accord = 0 }
+			ZGS_init_consolidation = yes
+			custom_effect_tooltip = ZGS_tribes_unlocked_tt
+			add_popularity = {
+				ideology = paternal_autocrat
+				popularity = 0.2
+			}
 		}
 	}
 
 focus = {
 	id = ZGS_loyalty_or_death
 	icon = GFX_ZGS_Tufangchi
-	cost = 1
+	cost = 5
 	x = -2
 	y = 1
 	relative_position_id = ZGS_centralisation_win
@@ -595,8 +714,8 @@ focus = {
 
 focus = {
 	id = ZGS_a_government_indebted # choose authdem pm or absolute rule
-	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	icon = GFX_ZGS_The_Ilkhan_chooses_his_Ilbeg
+	cost = 5
 	x = 0
 	y = 1
 	relative_position_id = ZGS_centralisation_win
@@ -608,13 +727,14 @@ focus = {
 	}
 	completion_reward = { 
 		add_stability = -0.05
+		country_event = { id = zagros.75 }
 	}
 }
 
 focus = {
 	id = ZGS_arabistan_shall_yield
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = 2
 	y = 1
 	relative_position_id = ZGS_centralisation_win
@@ -638,7 +758,7 @@ focus = {
 focus = {
 	id = ZGS_our_rivals_shall_kneel
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = 2
 	y = 2
 	relative_position_id = ZGS_centralisation_win
@@ -668,7 +788,7 @@ focus = {
 focus = {
 	id = ZGS_turn_them_against_one_another
 	icon = GFX_ZGS_A_Game_As_Old_As_Time
-	cost = 1
+	cost = 4
 	x = -4
 	y = 2
 	relative_position_id = ZGS_centralisation_win
@@ -689,7 +809,7 @@ focus = {
 focus = {
 	id = ZGS_velvet_glove_iron_fist
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = 4
 	y = 2
 	relative_position_id = ZGS_centralisation_win
@@ -709,8 +829,8 @@ focus = {
 
 focus = {
 	id = ZGS_promoting_qashqai_kalandars
-	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	icon = GFX_ZGS_Loyal_Kalantars
+	cost = 4
 	x = -2
 	y = 2
 	relative_position_id = ZGS_centralisation_win
@@ -733,7 +853,7 @@ focus = {
 focus = {
 	id = ZGS_qashqai_supreme
 	icon = GFX_ZGS_Ascension_of_the_Shahilu
-	cost = 1
+	cost = 4
 	x = 0
 	y = 2
 	relative_position_id = ZGS_centralisation_win
@@ -759,16 +879,13 @@ focus = {
 focus = {
 	id = ZGS_uncrowned_king_of_fars
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = -3
 	y = 4
 	relative_position_id = ZGS_centralisation_win
 	prerequisite = {
 		focus = ZGS_new_terms_with_germans
 		focus = ZGS_kick_the_krauts_out
-	}
-	prerequisite = {
-		focus = ZGS_qashqai_supreme
 	}
 	ai_will_do = {
 		factor = 100
@@ -785,8 +902,8 @@ focus = {
 
 focus = {
 	id = ZGS_promoting_our_image
-	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	icon = GFX_ZGS_Legacy_of_Qashqai
+	cost = 4
 	x = -1
 	y = 4
 	relative_position_id = ZGS_centralisation_win
@@ -805,7 +922,7 @@ focus = {
 focus = {
 	id = ZGS_ascending_tribalism
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = 1
 	y = 4
 	relative_position_id = ZGS_centralisation_win
@@ -824,7 +941,7 @@ focus = {
 focus = {
 	id = ZGS_new_terms_with_germans
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = -4
 	y = 3
 	relative_position_id = ZGS_centralisation_win
@@ -855,10 +972,10 @@ focus = {
 	}
 }
 
-focus = {
+focus = { # Reminder to change soccon party name and leader and pop when germans are gone
 	id = ZGS_kick_the_krauts_out
-	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	icon = GFX_ZGS_Kick_out_the_Krauts
+	cost = 4
 	x = -2
 	y = 3
 	relative_position_id = ZGS_centralisation_win
@@ -874,25 +991,21 @@ focus = {
 	}
 	completion_reward = { 
 		add_political_power = 50
-		add_tech_bonus = {
-			name = industrial_bonus
-			bonus = 1.0
-			uses = 2
-			category = industry
-		}
+		add_war_support = 0.05
 		GER = {
 			add_opinion_modifier = {
 				target = ROOT
-				modifier = medium_increase
-				}
+				modifier = medium_decrease
 			}
+		}
+		remove_ideas = ZGS_german_presence
 	}
 }
 
 focus = {
 	id = ZGS_direct_rule_from_shiraz
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = 4
 	y = 3
 	relative_position_id = ZGS_centralisation_win
@@ -923,7 +1036,7 @@ focus = {
 focus = {
 	id = ZGS_tributaries_on_a_leash
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 4
 	x = 2
 	y = 3
 	relative_position_id = ZGS_centralisation_win
@@ -945,7 +1058,7 @@ focus = {
 focus = {
 	id = ZGS_figurehead_of_the_people
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = 3
 	y = 4
 	relative_position_id = ZGS_centralisation_win
@@ -966,15 +1079,15 @@ focus = {
 focus = {
 	id = ZGS_zagros_consolidated
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 6
 	x = 0
 	y = 5
 	relative_position_id = ZGS_centralisation_win
 	prerequisite = {
 		focus = ZGS_figurehead_of_the_people
 	}
-		prerequisite = {
-		focus = ZGS_uncrowned_king_of_fars
+	prerequisite = {
+	focus = ZGS_uncrowned_king_of_fars
 	}
 	prerequisite = {
 		focus = ZGS_promoting_our_image
@@ -993,7 +1106,7 @@ focus = {
 focus = {
 	id = ZGS_military_and_the_state
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = -2
 	y = 6
 	relative_position_id = ZGS_centralisation_win
@@ -1003,15 +1116,28 @@ focus = {
 	ai_will_do = {
 		factor = 100
 	}
-	completion_reward = { 
-			add_stability = 0.1
+	completion_reward = {
+		army_experience = 25
+		if = {
+			limit = { has_completed_focus = ZGS_kick_the_krauts_out }
+			add_war_support = 0.05
+		}
+		else = {
+			add_tech_bonus = {
+				name = ZGS_german_instructors
+				bonus = 1.0
+				uses = 1
+				category = land_doctrine
+			}
+		}
+		country_event = { id = zagros.77 }
 	}
 }
 
 focus = {
 	id = ZGS_the_question_of_faith
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = 0
 	y = 6
 	relative_position_id = ZGS_centralisation_win
@@ -1021,15 +1147,16 @@ focus = {
 	ai_will_do = {
 		factor = 100
 	}
-	completion_reward = { 
-			add_stability = 0.1
+	completion_reward = {
+		add_political_power = 50
+		country_event = { id = zagros.78 }
 	}
 }
 
 focus = {
 	id = ZGS_a_matter_of_succession
 	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	cost = 5
 	x = 2
 	y = 6
 	relative_position_id = ZGS_centralisation_win
@@ -1040,15 +1167,15 @@ focus = {
 		factor = 100
 	}
 	completion_reward = { 
-			add_stability = 0.1
+		country_event = { id = zagros.76 }
 	}
 }
 
 
 focus = {
 	id = ZGS_more_than_a_warlord
-	icon = GFX_goal_PER_Melate_Javide_Iran
-	cost = 1
+	icon = GFX_ZGS_More_than_an_Ilkhan
+	cost = 6
 	x = 0
 	y = 7
 	relative_position_id = ZGS_centralisation_win
@@ -1078,8 +1205,8 @@ focus = {
 		id = ZGS_the_sheikh_in_shiraz
 		icon = GFX_goal_generic_demand_territory
 		cost = 7
-		x = 35
-		y = 1
+		x = 33
+		y = 2
 		available = {
 			has_country_flag = ZGS_khazal_path
 		}
@@ -1639,9 +1766,9 @@ focus = {
 	focus = {
 		id = ZGS_Wilhelm_of_Persia
 		icon = GFX_goal_German_Investements
-		cost = 1
-		x = 3
-		y = 12
+		cost = 2
+		x = 8
+		y = 11
 		available = {
 			has_country_flag = ZGS_wassmuss_path
 		}
@@ -1658,7 +1785,7 @@ focus = {
 	focus = {
 		id = ZGS_picking_up_the_pieces
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = 0
 		y = 1
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1678,7 +1805,7 @@ focus = {
 	focus = {
 		id = ZGS_we_shall_honour_our_promise
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = -1
 		y = 2
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1718,7 +1845,7 @@ focus = {
 	focus = {
 		id = ZGS_a_guided_confederacy
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = -1
 		y = 3
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1741,7 +1868,7 @@ focus = {
 	focus = {
 		id = ZGS_taking_advantage
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = 1
 		y = 2
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1781,7 +1908,7 @@ focus = {
 	focus = {
 		id = ZGS_administrative_overhaul
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = 1
 		y = 3
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1807,7 +1934,7 @@ focus = {
 	focus = {
 		id = ZGS_unprecedented_governance
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = 0
 		y = 4
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1828,7 +1955,7 @@ focus = {
 	focus = {
 		id = ZGS_direct_line_to_berlin
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = -2
 		y = 5
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1858,7 +1985,7 @@ focus = {
 	focus = {
 		id = ZGS_doing_right_by_the_tribes
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 3
 		x = 0
 		y = 5
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1876,7 +2003,7 @@ focus = {
 	focus = {
 		id = ZGS_implementing_a_european_model
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = 2
 		y = 5
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1904,7 +2031,7 @@ focus = {
 	focus = {
 		id = ZGS_german_advisors
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 5
 		x = -3
 		y = 6
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1929,7 +2056,7 @@ focus = {
 	focus = {
 		id = ZGS_a_soldiers_honour
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 5
 		x = 0
 		y = 6
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1949,7 +2076,7 @@ focus = {
 	focus = {
 		id = ZGS_forging_nationalism
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 5
 		x = 3
 		y = 6
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1969,7 +2096,7 @@ focus = {
 	focus = {
 		id = ZGS_kaisers_bridge_to_the_middle_east
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = -2
 		y = 7
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -1994,7 +2121,7 @@ focus = {
 	focus = {
 		id = ZGS_a_debt_repaid
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = 0
 		y = 7
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -2014,7 +2141,7 @@ focus = {
 	focus = {
 		id = ZGS_renewed_constitutional_vigour
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 4
 		x = 2
 		y = 7
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -2034,7 +2161,7 @@ focus = {
 	focus = {
 		id = ZGS_a_modern_state
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 5
 		x = 1
 		y = 8
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -2063,7 +2190,7 @@ focus = {
 	focus = {
 		id = ZGS_paving_the_road_to_tehran
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 5
 		x = -1
 		y = 8
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -2098,7 +2225,7 @@ focus = {
 	focus = {
 		id = ZGS_the_iran_of_tomorrow
 		icon = GFX_goal_German_Investements
-		cost = 1
+		cost = 7
 		x = 0
 		y = 9
 		relative_position_id = ZGS_Wilhelm_of_Persia
@@ -2125,8 +2252,8 @@ focus = {
 	focus = {
 		id = ZGS_Kalantars_of_Today
 		icon = GFX_goal_military_academy
-		cost = 1
-		x = 25
+		cost = 2
+		x = 18
 		y = 10
 		available = {
 			OR = {
@@ -2134,6 +2261,7 @@ focus = {
 			has_country_flag = ZGS_qashqai_survives
 			has_country_flag = ZGS_bakhtiari_path
 			has_country_flag = ZGS_khazal_path
+			has_country_flag = ZGS_decentralised_path
 			}
 		}
 		ai_will_do = {
@@ -2151,7 +2279,7 @@ focus = {
 	focus = {
 		id = ZGS_committee_of_military_reform
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 6
 		x = 0
 		y = 1
 		relative_position_id = ZGS_Kalantars_of_Today
@@ -2174,7 +2302,7 @@ focus = {
 	focus = {
 		id = ZGS_tribal_structure_remains
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 3
 		y = 2
 		relative_position_id = ZGS_Kalantars_of_Today
@@ -2203,7 +2331,7 @@ focus = {
 	focus = {
 		id = ZGS_forming_a_national_army
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = -3
 		y = 2
 		relative_position_id = ZGS_Kalantars_of_Today
@@ -2223,7 +2351,6 @@ focus = {
 				add_idea = ZGS_national_army_formation
 			}
 			army_experience = 25
-			custom_effect_tooltip = ZGS_national_army_tt
 			hidden_effect = {
 				country_event = { id = zagros.35 days = 7 }
 			}
@@ -2233,7 +2360,7 @@ focus = {
 	focus = {
 		id = ZGS_authority_of_an_officer
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = 1
 		y = 1
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2257,7 +2384,7 @@ focus = {
 	focus = {
 		id = ZGS_limited_standardisation
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = -1
 		y = 1
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2285,7 +2412,7 @@ focus = {
 	focus = {
 		id = ZGS_lay_of_the_land
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 0
 		y = 2
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2310,7 +2437,7 @@ focus = {
 	focus = {
 		id = ZGS_ambush_parties
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 1
 		y = 3
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2334,7 +2461,7 @@ focus = {
 	focus = {
 		id = ZGS_modern_technology_old_techniques
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = -1
 		y = 3
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2363,7 +2490,7 @@ focus = {
 	focus = {
 		id = ZGS_modernised_high_command
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = -1
 		y = 1
 		relative_position_id = ZGS_forming_a_national_army
@@ -2382,7 +2509,7 @@ focus = {
 	focus = {
 		id = ZGS_new_disciplinary_standards
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = 1
 		y = 1
 		relative_position_id = ZGS_forming_a_national_army
@@ -2401,7 +2528,7 @@ focus = {
 	focus = {
 		id = ZGS_manpower_drive
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 0
 		y = 3
 		relative_position_id = ZGS_Kalantars_of_Today
@@ -2421,7 +2548,7 @@ focus = {
 	focus = {
 		id = ZGS_training_camps
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = 1
 		y = 1
 		relative_position_id = ZGS_manpower_drive
@@ -2440,7 +2567,7 @@ focus = {
 	focus = {
 		id = ZGS_sharing_tribal_intel
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 3
 		x = -1
 		y = 1
 		relative_position_id = ZGS_manpower_drive
@@ -2464,7 +2591,7 @@ focus = {
 	focus = {
 		id = ZGS_equipped_for_modern_warfare
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 0
 		y = 2
 		relative_position_id = ZGS_manpower_drive
@@ -2501,7 +2628,7 @@ focus = {
 	focus = {
 		id = ZGS_german_military_advisors
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 0
 		y = 2
 		relative_position_id = ZGS_forming_a_national_army
@@ -2515,7 +2642,7 @@ focus = {
 			factor = 100
 		}
 		completion_reward = {
-			add_ideas = ZGS_german_advisors
+			add_ideas = ZGS_german_military_advisors
 			GER = {
 				add_opinion_modifier = {
 					target = ROOT
@@ -2537,7 +2664,7 @@ focus = {
 	focus = {
 		id = ZGS_war_horses
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = -1
 		y = 3
 		relative_position_id = ZGS_forming_a_national_army
@@ -2561,7 +2688,7 @@ focus = {
 	focus = {
 		id = ZGS_gendarme_evolved
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 4
 		x = 1
 		y = 3
 		relative_position_id = ZGS_forming_a_national_army
@@ -2580,7 +2707,7 @@ focus = {
 	focus = {
 		id = ZGS_an_army_to_spearhead_liberation
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 6
 		x = 2
 		y = 4
 		relative_position_id = ZGS_forming_a_national_army
@@ -2610,7 +2737,7 @@ focus = {
 	focus = {
 		id = ZGS_every_man_a_soldier
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 6
 		x = -2
 		y = 4
 		relative_position_id = ZGS_tribal_structure_remains
@@ -2640,7 +2767,7 @@ focus = {
 	focus = {
 		id = ZGS_vengeance_against_the_cossacks
 		icon = GFX_goal_military_academy
-		cost = 1
+		cost = 7
 		x = 0
 		y = 7
 		relative_position_id = ZGS_Kalantars_of_Today
@@ -2668,8 +2795,17 @@ focus = {
 		id = ZGS_defending_our_domain
 		icon = GFX_goal_air_armada
 		cost = 5
-		x = 37
-		y = 12
+		x = 28
+		y = 9
+		available = {
+			OR = {
+			has_country_flag = ZGS_wassmuss_path
+			has_country_flag = ZGS_qashqai_survives
+			has_country_flag = ZGS_bakhtiari_path
+			has_country_flag = ZGS_khazal_path
+			has_country_flag = ZGS_decentralised_path
+			}
+		}
 		ai_will_do = {
 			factor = 50
 		}
@@ -2938,8 +3074,8 @@ focus = {
 	focus = {
 		id = ZGS_the_well_dries_up
 		icon = GFX_goal_economic_control
-		cost = 1
-		x = -5
+		cost = 3
+		x = -2
 		y = 4
 		ai_will_do = {
 			factor = 100
@@ -2950,6 +3086,7 @@ focus = {
 			has_country_flag = ZGS_qashqai_survives
 			has_country_flag = ZGS_bakhtiari_path
 			has_country_flag = ZGS_khazal_path
+			has_country_flag = ZGS_decentralised_path
 			}
 		}
 		completion_reward = { 
@@ -2962,7 +3099,7 @@ focus = {
 	focus = {
 		id = ZGS_the_matter_of_port_trade
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = 0
 		y = 1
 		relative_position_id = ZGS_the_well_dries_up
@@ -2988,7 +3125,7 @@ focus = {
 	focus = {
 		id = ZGS_the_matter_of_slavery
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = -2
 		y = 1
 		relative_position_id = ZGS_the_well_dries_up
@@ -3007,7 +3144,7 @@ focus = {
 	focus = {
 		id = ZGS_the_matter_of_iron
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = 2
 		y = 1
 		relative_position_id = ZGS_the_well_dries_up
@@ -3036,7 +3173,7 @@ focus = {
 	focus = {
 		id = ZGS_the_matter_of_oil
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = 4
 		y = 1
 		relative_position_id = ZGS_the_well_dries_up
@@ -3065,7 +3202,7 @@ focus = {
 	focus = {
 		id = ZGS_the_matter_of_poverty
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = -4
 		y = 1
 		relative_position_id = ZGS_the_well_dries_up
@@ -3087,7 +3224,7 @@ focus = {
 	focus = {
 		id = ZGS_total_emancipation
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = -1
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3106,7 +3243,7 @@ focus = {
 	focus = {
 		id = ZGS_social_subsidies
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = -3
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3129,7 +3266,7 @@ focus = {
 	focus = {
 		id = ZGS_agricultural_aid
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = -5
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3161,7 +3298,7 @@ focus = {
 	focus = {
 		id = ZGS_prospecting_new_mines
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = 1
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3190,7 +3327,7 @@ focus = {
 	focus = {
 		id = ZGS_multilayered_industrial_complex
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = 3
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3223,7 +3360,7 @@ focus = {
 	focus = {
 		id = ZGS_opening_new_oil_fields
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 3
 		x = 5
 		y = 2
 		relative_position_id = ZGS_the_well_dries_up
@@ -3252,7 +3389,7 @@ focus = {
 	focus = {
 		id = ZGS_ending_the_famine
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = -4
 		y = 3
 		relative_position_id = ZGS_the_well_dries_up
@@ -3278,7 +3415,7 @@ focus = {
 	focus = {
 		id = ZGS_rights_of_all_workers
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = -2
 		y = 3
 		relative_position_id = ZGS_the_well_dries_up
@@ -3301,7 +3438,7 @@ focus = {
 	focus = {
 		id = ZGS_steel_mill_industry
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = 2
 		y = 3
 		relative_position_id = ZGS_the_well_dries_up
@@ -3330,7 +3467,7 @@ focus = {
 	focus = {
 		id = ZGS_controlling_the_oil_market
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = 4
 		y = 3
 		relative_position_id = ZGS_the_well_dries_up
@@ -3363,7 +3500,7 @@ focus = {
 	focus = {
 		id = ZGS_reviving_coastal_economy
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 5
 		x = 0
 		y = 3
 		relative_position_id = ZGS_the_well_dries_up
@@ -3397,7 +3534,7 @@ focus = {
 	focus = {
 		id = ZGS_unity_between_nomads_and_urbanites
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = -3
 		y = 4
 		relative_position_id = ZGS_the_well_dries_up
@@ -3423,7 +3560,7 @@ focus = {
 	focus = {
 		id = ZGS_prosperity_in_every_household
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = -1
 		y = 4
 		relative_position_id = ZGS_the_well_dries_up
@@ -3453,7 +3590,7 @@ focus = {
 	focus = {
 		id = ZGS_powerhouse_of_production
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = 1
 		y = 4
 		relative_position_id = ZGS_the_well_dries_up
@@ -3493,7 +3630,7 @@ focus = {
 	focus = {
 		id = ZGS_zagros_the_rising_star
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 4
 		x = 3
 		y = 4
 		relative_position_id = ZGS_the_well_dries_up
@@ -3524,7 +3661,7 @@ focus = {
 	focus = {
 		id = ZGS_black_monday_was_but_a_dream
 		icon = GFX_goal_economic_control
-		cost = 2
+		cost = 6
 		x = 0
 		y = 5
 		relative_position_id = ZGS_the_well_dries_up
