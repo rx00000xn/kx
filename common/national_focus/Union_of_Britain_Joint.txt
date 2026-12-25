@@ -90,8 +90,8 @@ shared_focus = {
 	}
 }
 joint_focus = {
-	id = UOB_scottish_industry
-	icon = GFX_goal_UOB_scottish_industry
+	id = ENG_scottish_industry
+	icon = GFX_goal_ENG_scottish_industry
 	text_icon = joint_focus_style
 	cost = 4
 	relative_position_id = ENG_ECO_nations_of_isle
@@ -100,6 +100,9 @@ joint_focus = {
 	prerequisite = {
 		focus = ENG_ECO_nations_of_isle
 	}
+	joint_trigger = {
+		original_tag = SCT
+	}
 	available = {
 		SCT = {
 			exists = yes
@@ -125,21 +128,63 @@ joint_focus = {
 	}
 	ai_will_do = { factor = 50 }
 	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_scottish_industry"
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_scottish_industry"
+		if = {
+			limit = { original_tag = SCT }
+			136 = {
+				add_building_construction = {
+					type = dam
+					level = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+				}
+				increase_infrastructure_by_one_til_max = yes
+			}
+			effect_tooltip = {
+				ENG = {
+					add_political_power = 25
+					add_one_random_civilian_factory = yes
+				}
+				WAL = {
+					add_political_power = 25
+					add_one_random_civilian_factory = yes
+				}
+			}
+		}
+		else = {
+			add_political_power = 25
+			add_one_random_civilian_factory = yes
+			effect_tooltip = {
+				136 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dam
+						level = 1
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+					}
+					increase_infrastructure_by_one_til_max = yes
+				}
+			}
+		}
 		#add damn in whatever state https://en.wikipedia.org/wiki/Tummel_hydro-electric_power_scheme
 		#can talk about https://en.wikipedia.org/wiki/William_Halcrow for tunnels and https://en.wikipedia.org/wiki/Kinlochleven_hydroelectric_scheme
 	}
 }
 joint_focus = { #scotland has a shitload of mountains so theyre good at building bridges
-	id = UOB_home_of_engineers
-	icon = GFX_goal_UOB_home_of_engineers
+	id = ENG_home_of_engineers
+	icon = GFX_goal_ENG_home_of_engineers
 	text_icon = joint_focus_style
 	cost = 4
-	relative_position_id = UOB_scottish_industry
+	relative_position_id = ENG_scottish_industry
 	x = 0
 	y = 1
 	prerequisite = {
-		focus = UOB_scottish_industry
+		focus = ENG_scottish_industry
 	}
 	available = {
 		SCT = {
@@ -166,12 +211,52 @@ joint_focus = { #scotland has a shitload of mountains so theyre good at building
 	}
 	ai_will_do = { factor = 50 }
 	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_home_of_engineers"
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_home_of_engineers"
+		if = {
+			limit = {
+				tag = SCT
+			}
+			add_ideas = ENG_eco_engineers_paradise_idea
+			effect_tooltip = {
+				ENG = {
+					add_stability = 0.025
+					add_tech_bonus = {
+						name = ENG_home_of_engineers
+						category = construction_tech
+						uses = 1
+						bonus = 0.25
+					}
+				}
+				WAL = {
+					add_stability = 0.025
+					add_tech_bonus = {
+						name = ENG_home_of_engineers
+						category = construction_tech
+						uses = 1
+						bonus = 0.25
+					}
+				}
+			}
+		}
+		else = { #check this does actually give eng/wal the bonus
+			add_stability = 0.025
+			add_tech_bonus = {
+				name = ENG_home_of_engineers
+				category = construction_tech
+				uses = 1
+				bonus = 0.25
+			}
+			effect_tooltip = {
+				SCT = {
+					add_ideas = ENG_eco_engineers_paradise_idea
+				}
+			}
+		}
 	}
 }
 joint_focus = {
-	id = UOB_english_industry
-	icon = GFX_goal_UOB_english_industry
+	id = ENG_english_industry
+	icon = GFX_goal_ENG_english_industry
 	text_icon = joint_focus_style
 	cost = 4
 	relative_position_id = ENG_ECO_nations_of_isle
@@ -205,20 +290,30 @@ joint_focus = {
 	}
 	ai_will_do = { factor = 50 }
 	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_english_industry"
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_english_industry"
+		add_equipment_to_stockpile = {
+			type = train_equipment_1
+			amount = 15
+		}
+		add_tech_bonus = {
+			name = ENG_english_industry
+			category = signal_company_tech
+			uses = 1
+			bonus = 0.25
+		}
 	}
 }
 
 joint_focus = {
-	id = UOB_heart_of_nation
-	icon = GFX_goal_UOB_heart_of_nation
+	id = ENG_heart_of_nation
+	icon = GFX_goal_ENG_heart_of_nation
 	text_icon = joint_focus_style
 	cost = 4
-	relative_position_id = UOB_english_industry
+	relative_position_id = ENG_english_industry
 	x = 0
 	y = 1
 	prerequisite = {
-		focus = UOB_english_industry
+		focus = ENG_english_industry
 	}
 	available = {
 		ENG = {
@@ -245,12 +340,69 @@ joint_focus = {
 	}
 	ai_will_do = { factor = 50 }
 	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_heart_of_nation"
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_heart_of_nation"
+		if = {
+			limit = {
+				tag = ENG
+			}
+			add_war_support = 0.03
+			add_one_random_military_factory = yes
+			add_one_random_dockyard = yes
+			add_tech_bonus = {
+				name = ENG_heart_of_nation
+				category = construction_tech
+				uses = 1
+				bonus = 0.15
+			}
+			effect_tooltip = {
+				WAL = {
+					add_one_random_military_factory = yes
+					add_tech_bonus = {
+						name = ENG_heart_of_nation
+						category = construction_tech
+						uses = 1
+						bonus = 0.15
+					}
+				}
+				SCT = {
+					add_one_random_military_factory = yes
+					add_tech_bonus = {
+						name = ENG_heart_of_nation
+						category = construction_tech
+						uses = 1
+						bonus = 0.15
+					}
+				}
+			}
+		}
+		else = {
+			add_one_random_military_factory = yes
+			add_tech_bonus = {
+				name = ENG_heart_of_nation
+				category = construction_tech
+				uses = 1
+				bonus = 0.15
+			}
+			effect_tooltip = {
+				ENG = {
+					add_war_support = 0.03
+					add_one_random_military_factory = yes
+					add_one_random_dockyard = yes
+					add_tech_bonus = {
+						name = ENG_heart_of_nation
+						category = construction_tech
+						uses = 1
+						bonus = 0.15
+					}
+				}
+				
+			}
+		}
 	}
 }
 joint_focus = {
-	id = UOB_welsh_industry
-	icon = GFX_goal_UOB_welsh_industry
+	id = ENG_welsh_industry
+	icon = GFX_goal_ENG_welsh_industry
 	text_icon = joint_focus_style
 	cost = 4
 	relative_position_id = ENG_ECO_nations_of_isle
@@ -283,20 +435,40 @@ joint_focus = {
 		}
 	}
 	ai_will_do = { factor = 50 }
-	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_welsh_industry"
+	completion_reward_joint_originator = {
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_welsh_industry"
+		custom_effect_tooltip = ENG_wales_must_agree_tt
+		effect_tooltip = {	
+			122 = {
+				remove_building = {
+					type = arms_factory
+					level = 1
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+				}
+			}				
+		}
+		WAL = {
+			country_event = {
+				id = uobeco.9
+				days = 2
+			}
+		}
 	}
 }
 joint_focus = {
-	id = UOB_land_that_fuels
-	icon = GFX_goal_UOB_land_that_fuels
+	id = ENG_land_that_fuels
+	icon = GFX_goal_ENG_land_that_fuels
 	text_icon = joint_focus_style
 	cost = 4
-	relative_position_id = UOB_welsh_industry
+	relative_position_id = ENG_welsh_industry
 	x = 0
 	y = 1
 	prerequisite = {
-		focus = UOB_welsh_industry
+		focus = ENG_welsh_industry
 	}
 	available = {
 		WAL = {
@@ -323,26 +495,36 @@ joint_focus = {
 	}
 	ai_will_do = { factor = 50 }
 	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_land_that_fuels"
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_land_that_fuels"
+		add_fuel = 1500
+		add_equipment_to_stockpile = {
+			type = convoy
+			amount = 80
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 600
+			producer = WAL
+		}
 	}
 }
 
 joint_focus = {
-	id = UOB_great_british_trade_zone
-	icon = GFX_goal_UOB_great_british_trade_zone
+	id = ENG_great_british_trade_zone
+	icon = GFX_goal_ENG_great_british_trade_zone
 	text_icon = joint_focus_style
 	cost = 4
-	relative_position_id = UOB_heart_of_nation
+	relative_position_id = ENG_heart_of_nation
 	x = -1
 	y = 1
 	prerequisite = {
-		focus = UOB_land_that_fuels
+		focus = ENG_land_that_fuels
 	}
 	prerequisite = {
-		focus = UOB_heart_of_nation
+		focus = ENG_heart_of_nation
 	}
 	prerequisite = {
-		focus = UOB_home_of_engineers
+		focus = ENG_home_of_engineers
 	}
 	available = {
 		if = {
@@ -368,6 +550,7 @@ joint_focus = {
 		}
 		else_if = {
 			limit = { original_tag = ENG }
+			is_subject = no
 			OR = {
 				SCT = {
 					exists = yes
@@ -393,6 +576,7 @@ joint_focus = {
 								has_war_with = ENG
 							}
 							has_socialist_government = yes
+							
 						}
 					}
 				}
@@ -400,8 +584,8 @@ joint_focus = {
 		}
 	}
 	ai_will_do = { factor = 50 }
-	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_great_british_trade_zone"
+	completion_reward_joint_originator = {
+		log = "[GetDateText]: [Root.GetName]: Focus ENG_great_british_trade_zone"
 		if = {
 			limit = {
 				OR = {
@@ -410,28 +594,32 @@ joint_focus = {
 				}
 			}
 			custom_effect_tooltip = ENG_home_nation_create_eco_zone_tt
+			ENG = { country_event = uobeco.7 }
+		}
+		else = {
+			country_event = uobeco.7
 		}
 	}
 }
 joint_focus = {
-	id = UOB_connect_capitals
-	icon = GFX_goal_UOB_connect_capitals
+	id = ENG_connect_capitals
+	icon = GFX_goal_ENG_connect_capitals
 	text_icon = joint_focus_style
 	cost = 4
-	relative_position_id = UOB_heart_of_nation
+	relative_position_id = ENG_heart_of_nation
 	x = 1
 	y = 1
 	prerequisite = {
-		focus = UOB_land_that_fuels
+		focus = ENG_land_that_fuels
 	}
 	prerequisite = {
-		focus = UOB_heart_of_nation
+		focus = ENG_heart_of_nation
 	}
 	prerequisite = {
-		focus = UOB_home_of_engineers
+		focus = ENG_home_of_engineers
 	}
 	available = {
-				if = {
+		if = {
 			limit = { 
 				OR = {
 					original_tag = SCT 
@@ -486,8 +674,24 @@ joint_focus = {
 		}
 	}
 	ai_will_do = { factor = 50 }
-	completion_reward = {
-		log = "[GetDateText]: [Root.GetName]: Focus UOB_connect_capitals"
+	completion_reward_joint_originator = {
+		build_railway = {
+			level = 2
+			fallback = yes
+			start_province = 6103
+			target_province = 377
+		}
+		build_railway = {
+			level = 2
+			fallback = yes
+			start_province = 9392
+			target_province = 6103
+		}
+		build_railway = {
+			level = 2
+			fallback = yes
+			start_province = 377
+			target_province = 9392
+		}
 	}
 }
-#focus for railways between capitals, another focus for an economic zone if youre not already in one

@@ -2887,6 +2887,24 @@ focus_tree = {
 				uses = 1
 				category = computing_tech
 			}
+			hidden_effect = {
+				if = {
+					limit = { 
+						NOT = {
+							has_country_flag = ENG_laski_no_lecture
+						}
+						OR = {
+							has_country_leader = { name = "Cyril Joad" ruling_only = yes }
+							has_country_leader = { name = "Harold Laski" ruling_only = yes }
+						}
+					}
+					country_event = { #Federal Union
+						id = uob.538
+						days = 30
+						random_days = 50
+					}
+				}
+			}
 		}
 	}
 
@@ -3265,6 +3283,11 @@ focus_tree = {
 		available = {
 			ENG_Federationists_lead = yes
 			has_country_flag = WK2W
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = ENG_FED_going_europe
+				}
+			}
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
@@ -4519,7 +4542,7 @@ focus_tree = {
 				remove_idea = ENG_Fractured_Union_Idea_2
 				add_idea = ENG_Fractured_Union_Idea_3
 			}
-			set_cosmetic_tag = ENG_BSP
+			set_cosmetic_tag = ENG_BSP_banner
 			hidden_effect = {
 				country_event = {
 					id = uob.611
@@ -4905,7 +4928,7 @@ focus_tree = {
 				add_idea = ENG_MAX_pariah_mosley_idea
 			}
 			add_resource = {
-				type = coal
+				type = chromium
 				amount = 8
 				state = 129
 			}
@@ -5135,7 +5158,7 @@ focus_tree = {
 						exists = yes
 					}
 				}
-				set_cosmetic_tag = ENG_Mosley_totalist_England
+				set_cosmetic_tag = ENG_Mosley_Auth_England
 				hidden_effect = {
 					country_event = {
 						id = uob.29
@@ -5658,13 +5681,14 @@ focus_tree = {
 			add_stability = 0.02
 			add_ideas = ENG_ECO_worker_faith_idea
 			#we can improve factories and shit but if the workers suck ass whats the point
+			#flavour about how factory conditions have improved recently?
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
 	focus = {
 		id = ENG_ECO_status_of_lumpenproletariat
 		icon = GFX_goal_ENG_ECO_status_of_lumpenproletariat
-		cost = 5
+		cost = 4
 		relative_position_id = ENG_ECO_key_to_it_all
 		x = -1
 		y = 1
@@ -5674,8 +5698,16 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_status_of_lumpenproletariat"
-			#event about changing nothing, specialised housing, jobs and full support etc
+			country_event = uobeco.5
+			hidden_effect = {
+				country_event = {
+					id = uobflavour.43
+					days = 14
+				}
+			}
 			#flavour event about tramps in england and the "culture" behind it/people who sorta just wander all over the place
+			#https://en.wikipedia.org/wiki/W._H._Davies
+			#https://en.wikipedia.org/wiki/W._A._Gape
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -5707,8 +5739,8 @@ focus_tree = {
 					add_idea = ENG_ECO_physical_education_idea
 				}
 			}
-			#get people healthier
 		}
+		#physical culture in britian?
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
 	focus = {
@@ -5739,6 +5771,8 @@ focus_tree = {
 					add_idea = ENG_ECO_new_luxuries_idea
 				}
 			}
+			#https://en.wikipedia.org/wiki/Armstrong_Siddeley
+			#https://en.wikipedia.org/wiki/Lines_Bros
 			#consumer goods/tech like cars, radios, ovens etc are getting up and running again
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -5756,7 +5790,19 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_gift_to_world"
-			#we are now exporting these luxuries
+			add_ideas = free_trade
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+			}
+			add_equipment_bonus = {
+				name = ENG_ECO_gift_to_world
+				bonus = {
+					convoy = {
+						build_cost_ic = -0.1
+					}
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -5775,7 +5821,30 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_happy_healthy_hardy"
+			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_english_food_bad"
+			add_manpower = 2000
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 			#government programs to improve the food people eat/cooking, could probably
 			#take inspiration from futurist/utopian communities and their meals
 		}
@@ -5796,12 +5865,14 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_english_food_bad"
-			#BUTLINS FUCK YEAHHHHHHHHHHH GO CAMPING BE HEALTHY GET OUT THE CITY WOOOOH
-			#lower state level but give it a state modifier
-			country_event = {
-				id = uobeco.4
-				days = 14
+			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_butlins"
+			#lower state level but give it a state modifier?
+			country_event = uobeco.6
+			hidden_effect = {
+				country_event = {
+					id = uobeco.4
+					days = 14
+				}
 			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -5823,12 +5894,11 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_happy_healthy_hardy"
 			add_stability = 0.05
-			add_war_support = -0.08
+			add_war_support = -0.05
 			swap_ideas = {
 				remove_idea = ENG_ECO_luxuries_education_idea
 				add_idea = ENG_ECO_happy_healthy_hardy_idea
 			}
-			#people have goods, nice houses, decent food and are happy :)
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -5886,7 +5956,6 @@ focus_tree = {
 			focus = ENG_ECO_coin_question
 		}
 		available = {
-			has_socialist_government = yes
 			is_in_faction = yes
 		}
 		ai_will_do = { factor = 50 }
@@ -5908,12 +5977,12 @@ focus_tree = {
 			focus = ENG_ECO_internationale_money
 		}
 		available = {
-			has_socialist_government = yes
 			is_in_faction = yes
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_invest_in_allies"
+			add_political_power = -40
 			unlock_decision_category_tooltip = ENG_ECO_internationale_investments_category
 			set_variable = {
 				global.UPIF_current_funds = 10000000
@@ -5953,7 +6022,6 @@ focus_tree = {
 						limit_to_victory_point > 10
 					}
 				}
-				increase_state_category_by_one_level = yes
 				add_extra_state_shared_building_slots = 1
 			}
 			#https://en.wikipedia.org/wiki/Welwyn_Garden_City
@@ -5995,6 +6063,18 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_urban_sprawl"
+			add_stability = -0.05
+			every_state = {
+				limit = {
+					is_core_of = ENG
+					is_urban_state = yes
+					is_owned_and_controlled_by = ENG
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_ECO_urban_sprawl_modifier
+					days = 150
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -6073,8 +6153,11 @@ focus_tree = {
 		prerequisite = {
 			focus = ENG_ECO_military
 		}
+		prerequisite = {
+			focus = ENG_ECO_northern_oil
+		}
 		available = {
-			has_completed_focus = ENG_ECO_northern_oil
+			has_completed_focus = ENG_ECO_totally_not_just_the_nhs
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
@@ -6098,7 +6181,7 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
-	focus = {
+	focus = { #welcome to this absolute abomination of a focus
 		id = ENG_ECO_northern_oil
 		icon = GFX_goal_ENG_ECO_northern_oil
 		cost = 5
@@ -6109,12 +6192,97 @@ focus_tree = {
 			focus = ENG_ECO_military
 			focus = ENG_ECO_future
 		}
+		bypass = {
+			is_subject = yes
+		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_northern_oil"
+			#neutral cooperation could have you send a load of equipment to norway if they get declared on as part of the deal
+			110.owner = { save_global_event_target_as = ENG_oil_country }
+			if = { #friendly
+				limit = {
+					event_target:ENG_oil_country = {
+						OR = {
+							has_socialist_government = yes
+							is_in_faction_with = ENG
+						}
+						NOT = {
+							has_war_with = ENG
+							is_in_faction_with = GER
+							is_in_faction_with = CAN
+							any_enemy_country = {
+								is_in_faction_with = ENG
+							}
+						}
+					}
+				}
+				event_target:ENG_oil_country = {
+					country_event = {
+						id = uobeco.10
+						days = 3
+					}
+				}
+			}
+			else_if = { #considered hostile - but could work
+				limit = {
+					event_target:ENG_oil_country = {
+						OR = {
+							has_government = paternal_autocrat
+							has_government = national_populist
+							AND = {
+								OR = {
+									is_in_faction_with = GER
+									is_in_faction_with = CAN
+								}
+								is_subject = no
+							}
+						}
+						NOT = {
+							has_war_with = ENG
+							any_enemy_country = {
+								is_in_faction_with = ENG
+							}
+						}
+					}
+				}
+				event_target:ENG_oil_country = {
+					country_event = {
+						id = uobeco.12
+						days = 3
+					}
+				}
+			}
+			else_if = { #they hate us
+				limit = {
+					event_target:ENG_oil_country = {
+						OR = {
+							has_war_with = ENG
+							any_enemy_country = {
+								is_in_faction_with = ENG
+							}
+						}
+					}
+				}
+				event_target:ENG_oil_country = {
+					country_event = {
+						id = uobeco.13
+						days = 3
+					}
+				}
+			}
+			else = { #neutral - also acts as a fail safe
+				event_target:ENG_oil_country = {
+					country_event = {
+						id = uobeco.11
+						days = 3
+					}
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
+		
 	focus = {
 		id = ENG_ECO_future
 		icon = GFX_goal_ENG_ECO_future
@@ -6165,8 +6333,11 @@ focus_tree = {
 		prerequisite = {
 			focus = ENG_ECO_future
 		}
+		prerequisite = {
+			focus = ENG_ECO_northern_oil
+		}
 		available = {
-			has_completed_focus = ENG_ECO_northern_oil
+			has_completed_focus = ENG_ECO_totally_not_just_the_nhs
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
@@ -6246,8 +6417,11 @@ focus_tree = {
 		prerequisite = {
 			focus = ENG_ECO_public
 		}
+		prerequisite = {
+			focus = ENG_ECO_rural_development
+		}
 		available = {
-			has_completed_focus = ENG_ECO_rural_development
+			has_completed_focus = ENG_ECO_totally_not_just_the_nhs
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
@@ -6286,8 +6460,19 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_rural_development"
-			#improved by garden cities focus
+			#improved by garden cities focus?
+			add_ideas = ENG_eco_NUAW_idea
 			
+			#focus can generally be about simplifying the goofy number of farming unions that exist
+			#https://en.wikipedia.org/wiki/Edwin_Gooch
+			#https://en.wikipedia.org/wiki/Tolpuddle_Martyrs
+			#https://en.wikipedia.org/wiki/National_Union_of_Agricultural_and_Allied_Workers = would be called the National Union of Agricultural Workers (NUAW)
+			#https://en.wikipedia.org/wiki/Milk_Marketing_Board
+			#https://en.wikipedia.org/wiki/National_Farmers'_Union_of_England_and_Wales
+
+			#https://en.wikipedia.org/wiki/Ministry_of_Agriculture,_Fisheries_and_Food_(United_Kingdom) = specifically the buffer depots part about storing food etc
+			#https://www.jpccr.eu/pdf-71288-8517?filename=Historical+aspects+of.pdf
+			#https://pmc.ncbi.nlm.nih.gov/articles/PMC546294/
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -6328,8 +6513,11 @@ focus_tree = {
 		prerequisite = {
 			focus = ENG_ECO_agrarian
 		}
+		prerequisite = {
+			focus = ENG_ECO_rural_development
+		}
 		available = {
-			has_completed_focus = ENG_ECO_rural_development
+			has_completed_focus = ENG_ECO_totally_not_just_the_nhs
 		}
 		ai_will_do = { factor = 50 }
 		completion_reward = {
@@ -6368,8 +6556,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
 	focus = {
-		id = ENG_ECO_national_grid #could maybe make this focus about connecting 
-		#the country as a whole, rather then specifically about electricity
+		id = ENG_ECO_national_grid 
 		icon = GFX_goal_ENG_ECO_national_grid
 		cost = 5
 		relative_position_id = ENG_begin_economy
@@ -6381,6 +6568,21 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_national_grid"
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = central_electricity_board
+			custom_effect_tooltip = tooltip_white_line
+			if = {
+				limit = {
+					OR = {
+						has_idea_with_trait = electronics_manufacturer
+						has_idea_with_trait = industrial_manufacturer
+					}
+				}
+				add_political_power = 35
+			}
+			else = {
+				add_ideas = central_electricity_board
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -6397,6 +6599,31 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_battersea_plant"
+			126 = {
+				add_dynamic_modifier = { modifier = ENG_ECO_battersea_plant_modifier }
+			}
+			if = {
+				limit = {
+					NOT = {
+						126 = {
+							OR = {
+								industrial_infrastructure > 0
+								energy_infrastructure > 0
+							}
+						}
+					}
+				}
+				126 = {
+					add_building_construction = {
+						type = industrial_infrastructure
+						level = 1
+					}
+					
+				}
+			}
+			else = {
+				increase_infrastructure_by_one_til_max = yes
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -6413,6 +6640,20 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_howden_plant"
+			131 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 131
+			}
+			add_resource = {
+				type = coal
+				amount = 10
+				state = 131
+			}
+			#https://en.wikipedia.org/wiki/Horden_Colliery
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -6430,6 +6671,22 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus ENG_ECO_central_leccy_board"
+			custom_effect_tooltip = {
+				localization_key = RUS_unlock_improved_company COMPANY = central_electricity_board
+			}
+			show_ideas_tooltip = central_electricity_board_improved
+			set_country_flag = ENG_upgraded_CEB
+			hidden_effect = {
+				if = {
+					limit = { has_idea = central_electricity_board }
+					swap_ideas = {
+						remove_idea = central_electricity_board
+						add_idea = central_electricity_board_improved
+					}
+				}
+			}
+			#CEB has been established, but mostly for connecting, now we can use it to simplify everything
+
 			#https://en.wikipedia.org/wiki/Central_Electricity_Board
 			#https://en.wikipedia.org/wiki/Electricity_Commissioners
 			#https://en.wikipedia.org/wiki/London_and_Home_Counties_Joint_Electricity_Authority
@@ -6447,9 +6704,8 @@ focus_tree = {
 		x = 60
 		y = 15
 		
-		available = {
-			always = yes
-			has_completed_focus = ENG_end_the_tuc
+		allow_branch = {
+			has_socialist_government = no
 		}
 
 		ai_will_do = { factor = 50 }
@@ -7213,14 +7469,17 @@ focus_tree = {
 			}
 			random_owned_controlled_state = {
 				limit = { is_core_of = ENG }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = fuel_silo level = 1 }
 			}
 			random_owned_controlled_state = {
 				limit = { is_core_of = ENG }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = fuel_silo level = 1 }
 			}
 			random_owned_controlled_state = {
 				limit = { is_core_of = ENG }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = synthetic_refinery level = 1 }
 			}
 			hidden_effect = {
