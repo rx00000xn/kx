@@ -3368,7 +3368,11 @@ country_event = { ####Hansson is killed after SSV victory
 			add_ideas = SWE_Fredrik_Stroem_for_rso
 			add_ideas = SWE_Oesten_Unden_eco_rso
 			add_ideas = SWE_Karl_Kilbom_sec_rso
-			set_cosmetic_tag = SWE_radsoc				
+			set_cosmetic_tag = SWE_radsoc
+			if = {
+				limit = { is_in_faction_with = GER }
+				leave_faction = yes
+			}				
 		}		
 
 	}
@@ -4049,11 +4053,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 					}
 				SWE_create_folk = yes
 				drop_cosmetic_tag = yes
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau
+
 
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait		
@@ -4066,11 +4066,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 						}
 				SWE_create_folk_2 = yes
 				drop_cosmetic_tag = yes	
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau
+
 
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait		
@@ -4083,11 +4079,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 						}
 				SWE_create_folk_3 = yes
 				drop_cosmetic_tag = yes	
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau	
+
 		
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait
@@ -6309,6 +6301,7 @@ country_event = { #sesame street ##LS##
 		}
 		
 		hidden_effect = {
+			set_cosmetic_tag = SWE_natpop_king
 			country_event = { id = swereact.148 days = 50 }
 			news_event = { id = newsswe.18 days = 1 }
 			remove_all_ministers = yes
@@ -13485,6 +13478,66 @@ country_event = { #
 				has_country_flag = SWE_flag_norway_union_maybe
 			}
 		}
+		hidden_effect = {
+			NOR = {
+				clr_country_flag = DOUBLE_LEADER_GUI_VISIBLE
+		    	clr_country_flag = USES_CUSTOM_TITLE
+				clr_country_flag = NOR_QUISLING_COUNCILOR_VISIBLE
+				clr_country_flag = NOR_EINES_PROPAGANDA_VISIBLE
+				clr_country_flag = NOR_DAMSLETH_PROPAGANDA_VISIBLE
+				drop_cosmetic_tag = yes
+				create_country_leader = {
+					name = "Albin Eines"
+					desc = "POLITICS_Albin_Eines_DESC"
+					picture = "gfx/leaders/NOR/Portrait_Norway_Albin_Eines.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { NOR_red_pressman }
+				}
+				create_country_leader = {
+					name = "Elias Volan"
+					picture = "gfx/leaders/NOR/Portrait_Norway_Elias_Volan.png"
+					expire = "1.1.1"
+					ideology = syndicalist_subtype
+					traits = { trade_union_boss }
+				}
+				create_country_leader = {
+					name = "Martin Tranmæl"
+					desc = "POLITICS_Martin_Tranmel_DESC"
+					picture = "gfx/leaders/NOR/Portrait_Norway_Martin_Tranmel.png"
+					expire = "1.1.1"
+					ideology = moderate_socialist_subtype
+					traits = { NOR_socialist_organiser }
+				}
+				create_country_leader = {
+					name = "Vidkun Quisling"
+					desc = "POLITICS_Vidkun_Quisling_DESC"
+					picture = "gfx/leaders/NOR/Portrait_Norway_Vidkun_Quisling_Uniform.png"
+					expire = "1.1.1"
+					ideology = right_syndicalism_subtype
+				}
+				set_party_name = {
+					ideology = totalist
+					long_name = NOR_Alt_tot_party_long
+					name = NOR_Alt_tot_party
+				}
+				set_party_name = {
+					ideology = syndicalist
+					long_name = NOR_syndicalist_party_long
+					name = NOR_syndicalist_party
+				}
+				set_party_name = {
+					ideology = radical_socialist
+					long_name = NOR_radical_socialist_party_long
+					name = NOR_radical_socialist_party
+				}
+				set_party_name = {
+					ideology = national_populist
+					long_name = NOR_national_populist_party_long
+					name = NOR_national_populist_party
+				}
+			}
+		}
 			SWE = {
 				puppet = NOR
 			}		
@@ -16129,6 +16182,7 @@ country_event = { #Decide on scandinavian identity
 			NOT = { 
 				has_country_flag = SWE_flag_red_in_sweden 
 				has_country_flag = SWE_flag_per_engdahl_victory
+				has_country_flag = SWE_flag_elmo_world
 				}	
 		}
 			set_cosmetic_tag = SCA_FAKE		
@@ -16145,6 +16199,7 @@ country_event = { #Decide on scandinavian identity
 			NOT = { 
 				has_country_flag = SWE_flag_red_in_sweden
 				has_country_flag = SWE_flag_empire_declared
+				has_country_flag = SWE_flag_elmo_world
 			}
 			OR = {
 				has_country_flag = SWE_flag_norway_cooperates
@@ -16284,19 +16339,24 @@ country_event = { #colonial question - no ACW
 	immediate = { log = "[GetDateText]: [Root.GetName]: event swefop.110 FROM = [From.GetName]" }
 	title = swefop.110.t
 	desc = swefop.110.d
-	picture = GFX_report_event_SWE_New_Sweden_Colonyswe
+	picture = GFX_report_event_SWE_New_Sweden_Colony
 
 	fire_only_once = yes
 	is_triggered_only = yes
 
 	option = { #YES!!!
 		name = swefop.110.a
+		ai_chance = {
+			factor = 0			
+		}
 		set_country_flag = SWE_flag_colonial_supported
 	}
 
 	option = { #no
-		name = swefop.110.a
-
+		name = swefop.110.b
+		ai_chance = {
+			factor = 100		
+		}
 	}	
 }
 

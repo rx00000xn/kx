@@ -4016,6 +4016,7 @@ country_event = { #aberri navarra man 2
 
 	option = { #oh no
 		name = BAS.165.a
+		ai_chance = { factor = 0 }
 		create_wargoal = {
 			type = annex_everything
 			target = 275.owner
@@ -4573,6 +4574,14 @@ country_event = {#
 
 	option = {
 		name = BAS.227.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				is_in_faction = yes
+				is_faction_leader = no
+			}
+		}
 		create_wargoal = {
 			type = annex_everything
 			target = 16.owner
@@ -4580,6 +4589,9 @@ country_event = {#
 	}
 	option = {
 		name = BAS.227.b
+		ai_chance = {
+			factor = 50
+		}
 		FRA = { country_event = { id = BAS.618 days = 5 }}	
 	}
 }
@@ -5525,6 +5537,7 @@ country_event = {
 	trigger = { 
 		tag = BAS
 		owns_state = 41
+		SPR = { exists = no }
 		has_cosmetic_tag = BAS_minority_confed_1
 	}
 	option = {
@@ -5561,6 +5574,7 @@ country_event = {
 			}
 		}
 		set_temp_variable = { tag_to_release = SPR }
+		release_targeted_tag = yes
 		puppet_released_tag = yes
 		SPR = {
 			add_ideas = SPR_shackled_castile
@@ -9504,13 +9518,20 @@ country_event = {
 	}
 	immediate = {
 		log = "[GetDateText]: [Root.GetName]: event BAS.20"
-		remove_all_ministers = yes
 		hidden_effect = {
-		complete_national_focus = BAS_Second_Election
+		if = {
+			limit = { NOT = { has_country_flag = BAS_second_election_went_back } }
+			remove_all_ministers = yes
+			complete_national_focus = BAS_Second_Election
 			country_event = {
 				id = BAS.500
 				months = 48
 			}
+		}
+		if = {
+			limit = { has_country_flag = BAS_second_election_went_back }
+			clr_country_flag = BAS_second_election_went_back
+		}	
 		}
 	}
 	option = {
@@ -11714,6 +11735,14 @@ country_event = {#
 				}
 				add_core_of = BAS
 			}
+		LUX = {
+			every_unit_leader = {
+				set_nationality = ROOT
+			}
+			hidden_effect = {
+				every_scientist = { set_nationality = ROOT }	
+			}
+		}
 		}
 	}
 }
@@ -11933,6 +11962,7 @@ country_event = {#
 		add_state_core = 36
 		add_state_core = 978
 		add_state_core = 979
+		add_state_core = 741
 		}
 	option = {
 		name = BAS.616.b
@@ -12178,8 +12208,16 @@ country_event = {
 		add_ideas = {
 			BAS_Rafael_Aizpun_for_mli
 			BAS_Juan_Echepare_eco_sli
-			BAS_Felix_Susaeta_sec_sde				
+			BAS_Felix_Susaeta_sec_sde	
 		}
+	}
+	option = {
+		name = BAS.621.e
+		ai_chance = {
+			factor = 0
+		}
+		country_event = BAS.500
+		set_country_flag = BAS_second_election_went_back
 	}
 }
 country_event = { #Boise
@@ -12233,7 +12271,29 @@ country_event = {# iparralde
 	id = BAS.623
 	immediate = {log = "[GetDateText]: [Root.GetName]: event BAS.620"}
 	title = BAS.623.t
-	desc = BAS.623.d
+	desc = {
+		text = BAS.623.d_all
+		trigger = { 
+			AND = {
+				is_in_faction_with = CAT
+				is_in_faction_with = GLC
+			}
+		}
+	}
+	desc = {
+		text = BAS.623.d_galicia
+		trigger = { 
+			is_in_faction_with = GLC
+			NOT = { is_in_faction_with = CAT }
+		}
+	}
+	desc = {
+		text = BAS.623.d_catalonia
+		trigger = { 
+			is_in_faction_with = CAT
+			NOT = { is_in_faction_with = GLC }
+		}
+	}
 	fire_only_once = yes
 	trigger = {
 		tag = BAS
@@ -12259,6 +12319,8 @@ country_event = {# iparralde
 
 	option = {# accept
 		name = BAS.623.a
+		if = {
+			limit = { is_in_faction_with = CAT }
 		CAT = {
 			every_unit_leader = {
 				set_nationality = BAS
@@ -12273,6 +12335,15 @@ country_event = {# iparralde
 				transfer_troops = yes
 			}
 		}
+		}
+		else = {
+			create_wargoal = {
+			type = annex_everything
+			target = CAT
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = GLC }
 		GLC = {
 			every_unit_leader = {
 				set_nationality = BAS
@@ -12285,6 +12356,13 @@ country_event = {# iparralde
 			annex_country = {
 				target = GLC
 				transfer_troops = yes
+			}
+		}
+		}
+		else = {
+			create_wargoal = {
+			type = annex_everything
+			target = GLC
 			}
 		}
 	}

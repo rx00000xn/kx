@@ -8971,7 +8971,14 @@ country_event = { #Elections 1941
 	option = { # United Liberals
 		name = rusdem.2.f
 		trigger = {
-			has_country_flag = kdp_united
+			OR = {
+				has_country_flag = kdp_united
+				AND = {
+					NOT = { has_country_flag = kdp_united }
+					has_country_flag = RUS_kdp_vns_coalition_restored_monarchy
+					RUS_rrdo_victory_in_elections = yes
+				}
+			}
 			OR = {
 				RUS_rrdo_victory_in_elections = yes
 				RUS_kdp_victory_in_elections = yes
@@ -16946,6 +16953,10 @@ country_event = { #Monarchy Referendum
 		remove_ideas = RUS_socialists_protest_the_referendum
 		set_country_flag = RUS_monarchists_win_referendum
 		if = {
+			limit = { has_country_flag = RUS_kdp_vns_coalition }
+			set_country_flag = RUS_kdp_vns_coalition_restored_monarchy
+		}
+		if = {
 			limit = {
 				AND = {
 					has_country_flag = RUS_monarchy_rig
@@ -19185,7 +19196,7 @@ country_event = { #The Patriarch's Demands
 			name = "Sergius"
 			picture = "gfx/leaders/RUS/Portrait_RUS_Sergius_Stragorodsky.png"
 			expire = "1.1.1"
-			ideology = theocracy_subtype
+			ideology = pataut_fundementalism_subtype
 			traits = { RUS_patriarch_of_moscow_and_all_russias }
 		}			
 	}
@@ -22292,15 +22303,15 @@ country_event = {
 			limit = {
 				RUS_patriarch_sergius = yes
 			}
-			if = { limit = { has_country_leader_ideology = theocracy_subtype } }
+			if = { limit = { has_country_leader_ideology = pataut_fundementalism_subtype } }
 				create_country_leader = {
 				name = "Isaac"
 				picture = "gfx/leaders/RUS/Portrait_RUS_Isaac_Vinogradov.png"
 				expire = "1.1.1"
-				ideology = theocracy_subtype
+				ideology = pataut_fundementalism_subtype
 				traits = { RUS_patriarch_of_moscow_and_all_russias }
 			}
-			else_if = { limit = { has_country_leader_ideology = theocracy_subtype } }
+			else_if = { limit = { has_country_leader_ideology = fundementalism_subtype } }
 				create_country_leader = {
 				name = "Isaac"
 				picture = "gfx/leaders/RUS/Portrait_RUS_Isaac_Vinogradov.png"
@@ -25314,6 +25325,7 @@ country_event = {#Administrative-Territorial Division
 			}
 		}
 		set_global_flag = SOV_unitary_state
+		custom_effect_tooltip = SOV_No_Union_Formable_tooltip
 		set_country_flag = SOV_russoc_7_a
 		SOV_soviet_congress_increase_plsr = yes
 		every_other_country = {
@@ -25362,6 +25374,7 @@ country_event = {#Administrative-Territorial Division
 			}
 		}
 		set_global_flag = SOV_unitary_state
+		custom_effect_tooltip = SOV_No_Union_Formable_tooltip
 		set_country_flag = SOV_russoc_7_b
 		SOV_soviet_congress_increase_rsdrp = yes
 		every_other_country = {
@@ -25412,6 +25425,7 @@ country_event = {#Administrative-Territorial Division
 			}
 		}
 		set_global_flag = SOV_unitary_state
+		custom_effect_tooltip = SOV_No_Union_Formable_tooltip
 		set_country_flag = SOV_russoc_7_c
 		SOV_soviet_congress_increase_rkp = yes
 		SOV_soviet_congress_increase_nrpr = yes
@@ -25469,6 +25483,7 @@ country_event = {#Administrative-Territorial Division
 			}
 		}
 		set_country_flag = SOV_soviet_federation
+		custom_effect_tooltip = SOV_Union_Formable_tooltip
 		SOV_soviet_congress_increase_psr = yes
 		SOV_soviet_congress_increase_nsp = yes
 		hidden_effect = {
@@ -26330,16 +26345,6 @@ country_event = { #Famine
 country_event = { #Profintern
 	id = russoc.25
 	immediate = {log = "[GetDateText]: [Root.GetName]: event russoc.25"}
-	immediate = {
-		hidden_effect = {
-			set_variable = { RUS_profintern_political_power = 0 }
-			set_variable = { RUS_profintern_max_efficiency = 0 }
-			set_variable = { RUS_profintern_construction_speed = 0 }
-			set_variable = { RUS_profintern_factory_output = 0 }
-			set_variable = { RUS_profintern_factories = 0 }
-			set_variable = { RUS_profintern_socdem_bonus = 0 }
-		}
-	}
 	title = russoc.25.t
 	desc = russoc.25.d
 	is_triggered_only = yes
@@ -26354,7 +26359,6 @@ country_event = { #Profintern
 		add_to_variable = { RUS_profintern_max_efficiency = 0.01 }
 		add_to_variable = { RUS_profintern_construction_speed = 0.01 }
 		add_to_variable = { RUS_profintern_factory_output = 0.01 }
-		add_to_variable = { RUS_profintern_factories = 1 }
 		add_to_variable = { RUS_profintern_socdem_bonus = 0.02 }
 		every_other_country = {
 			limit = {
@@ -26421,20 +26425,22 @@ country_event = { #Profintern
 				}
 			}
 		}
-		set_variable = { ROOT.RUS_profintern_political_power = 0 }
-		set_variable = { ROOT.RUS_profintern_max_efficiency = 0 }
-		set_variable = { ROOT.RUS_profintern_construction_speed = 0 }
-		set_variable = { ROOT.RUS_profintern_factory_output = 0 }
-		set_variable = { ROOT.RUS_profintern_given_factories = 0 }
-		set_variable = { ROOT.RUS_profintern_socdem_bonus = 0 }
 		add_dynamic_modifier = { modifier = SOV_profintern_member_modifier }
-		hidden_effect = { add_ideas = SOV_profintern_member }
-		add_to_variable = { ROOT.RUS_profintern_political_power = 0.01 }
-		add_to_variable = { ROOT.RUS_profintern_max_efficiency = 0.01 }
-		add_to_variable = { ROOT.RUS_profintern_construction_speed = 0.01 }
-		add_to_variable = { ROOT.RUS_profintern_factory_output = 0.01 }
-		add_to_variable = { ROOT.RUS_profintern_given_factories = 1 }
-		add_to_variable = { ROOT.RUS_profintern_given_factories = 0.02 }
+		hidden_effect = { 
+			add_ideas = SOV_profintern_member
+			add_to_variable = { RUS_profintern_member_political_power = 0.01 }
+			add_to_variable = { RUS_profintern_member_max_efficiency = 0.01 }
+			add_to_variable = { RUS_profintern_member_construction_speed = 0.01 }
+			add_to_variable = { RUS_profintern_member_factory_output = 0.01 } 
+			add_to_variable = { RUS_profintern_member_socdem_bonus = 0.02 }
+			RUS = {
+				add_to_variable = { RUS_profintern_political_power = 0.01 }
+				add_to_variable = { RUS_profintern_max_efficiency = 0.01 }
+				add_to_variable = { RUS_profintern_construction_speed = 0.01 }
+				add_to_variable = { RUS_profintern_factory_output = 0.01 }
+				force_update_dynamic_modifier = yes
+			}
+		}
 		FROM = {
 			country_event = {
 				id = russoc.28
@@ -26470,15 +26476,19 @@ country_event = { #Profintern
 	
 	option = {
 		name = russoc.28.a
-		add_to_variable = { RUS_profintern_political_power = 0.01 }
-		add_to_variable = { RUS_profintern_max_efficiency = 0.01 }
-		add_to_variable = { RUS_profintern_construction_speed = 0.01 }
-		add_to_variable = { RUS_profintern_factory_output = 0.01 }
-		add_to_variable = { RUS_profintern_factories = 1 }
-		
 		add_opinion_modifier = {
 			target = FROM
 			modifier = KR_approves_of_govt
+		}
+		hidden_effect = {
+			every_country = {
+				limit = { has_idea = SOV_profintern_member }
+				add_to_variable = { RUS_profintern_member_political_power = 0.01 }
+				add_to_variable = { RUS_profintern_member_max_efficiency = 0.01 }
+				add_to_variable = { RUS_profintern_member_construction_speed = 0.01 }
+				add_to_variable = { RUS_profintern_member_factory_output = 0.01 }
+				force_update_dynamic_modifier = yes
+			}
 		}
 	}
 }
@@ -26494,6 +26504,21 @@ country_event = { #Profintern
 		name = russoc.29.a
 		add_political_power = -25
 		add_stability = -0.01
+		hidden_effect = {
+			every_country = {
+				limit = { has_idea = SOV_profintern_member }
+				add_to_variable = { RUS_profintern_member_political_power = -0.01 }
+				add_to_variable = { RUS_profintern_member_max_efficiency = -0.01 }
+				add_to_variable = { RUS_profintern_member_construction_speed = -0.01 }
+				add_to_variable = { RUS_profintern_member_factory_output = -0.01 }
+				force_update_dynamic_modifier = yes
+			}
+			add_to_variable = { RUS_profintern_political_power = -0.01 }
+			add_to_variable = { RUS_profintern_max_efficiency = -0.01 }
+			add_to_variable = { RUS_profintern_construction_speed = -0.01 }
+			add_to_variable = { RUS_profintern_factory_output = -0.01 }
+			force_update_dynamic_modifier = yes
+		}
 	}
 }
 
@@ -28824,6 +28849,7 @@ country_event = { #
 	
 	is_triggered_only = yes
 	fire_only_once = yes
+	trigger = { has_socialist_government = yes }
 	picture = GFX_report_event_RUS_yegorov
 		
 	option = {
@@ -28883,6 +28909,7 @@ country_event = { #
 	desc = russoc.62.d
 	
 	is_triggered_only = yes
+	trigger = { has_socialist_government = yes }
 	fire_only_once = yes
 	picture = GFX_report_event_SOV_tukhachevsky_event
 		
@@ -28939,6 +28966,7 @@ country_event = { #
 	}
 	
 	is_triggered_only = yes
+	trigger = { has_socialist_government = yes }
 	fire_only_once = yes
 	picture = GFX_report_event_RUS_yegorov
 		
@@ -47134,6 +47162,14 @@ country_event = { #Union formation
 					}
 				}
 				if = {
+					limit = { has_country_flag = SOV_repressed_left_srs }
+					set_party_name = { 
+						ideology = syndicalist 
+						name = SOV_vkp_rso_party
+						long_name = SOV_vkp_union_party_long
+					}
+				}
+				if = {
 					limit = { has_country_flag = SOV_rsrpi_united_with_rkp }
 					set_party_name = { 
 						ideology = social_democrat 
@@ -47153,6 +47189,14 @@ country_event = { #Union formation
 					limit = { has_completed_focus = SOV_Rapprochement_Bolsheviks }
 					set_party_name = {
 						ideology = totalist
+						name = SOV_vsp_rso_party
+						long_name = SOV_vsp_union_party_long
+					}
+				}
+				if = {
+					limit = { has_country_flag = SOV_repressed_left_srs }
+					set_party_name = { 
+						ideology = syndicalist 
 						name = SOV_vsp_rso_party
 						long_name = SOV_vsp_union_party_long
 					}
@@ -52514,6 +52558,16 @@ country_event = { #Russia offers us an alliance
 						tag = SER
 						NOT = { has_game_rule = { rule = SER_forpol option = SER_FORPOL_RANDOM } }
 						NOT = { has_game_rule = { rule = SER_forpol option = SER_FORPOL_RUSSIA } }
+						OR = {
+							AND = {
+								SER = { has_socialist_government = yes }
+								FROM = { has_socialist_government = yes }
+							}
+							AND = {
+								SER = { has_socialist_government = no }
+								FROM = { has_socialist_government = no }
+							}
+						}
 					}
 					AND = {
 						tag = EST
@@ -52584,6 +52638,16 @@ country_event = { #Russia offers us an alliance
 						tag = BUL
 						NOT = { has_game_rule = { rule = BUL_foreign_policy option = DEFAULT } }
 						NOT = { has_game_rule = { rule = BUL_foreign_policy option = BUL_FOREIGN_POLICY_RUSSIA } }
+						OR = {
+							AND = {
+								BUL = { has_socialist_government = yes }
+								FROM = { has_socialist_government = yes }
+							}
+							AND = {
+								BUL = { has_socialist_government = no }
+								FROM = { has_socialist_government = no }
+							}
+						}
 					}
 					AND = {
 						tag = ALB
@@ -52594,6 +52658,16 @@ country_event = { #Russia offers us an alliance
 						tag = ROM
 						NOT = { has_game_rule = { rule = ROM_foreign_policy option = DEFAULT } }
 						NOT = { has_game_rule = { rule = ROM_foreign_policy option = ROM_FOREIGN_POLICY_RUSSIA } }
+						OR = {
+							AND = {
+								ROM = { has_socialist_government = yes }
+								FROM = { has_socialist_government = yes }
+							}
+							AND = {
+								ROM = { has_socialist_government = no }
+								FROM = { has_socialist_government = no }
+							}
+						}
 					}
 					AND = {
 						tag = FIN
@@ -53131,6 +53205,14 @@ country_event = { #Belgrade Pact members get choice to join Russia as well
 								any_owned_state = { is_claim_or_core_of_ROOT = yes }
 							}
 						}
+					}
+					AND = {
+						ROOT = { has_socialist_government = yes }
+						RUS = { has_socialist_government = no }
+					}
+					AND = {
+						ROOT = { has_socialist_government = no }
+						RUS = { has_socialist_government = yes }
 					}
 				}
 			}
@@ -61268,6 +61350,7 @@ country_event = { #Russia demands northern iran
 								state = 418
 								state = 804
 								state = 420
+								state = 1369
 							}
 						}
 						transfer_state_to = FROM
@@ -61352,6 +61435,7 @@ country_event = { #Iran accepts!
 							state = 418
 							state = 804
 							state = 420
+							state = 1369
 							is_claim_or_core_of_ROOT = yes
 						}
 					}
@@ -75847,7 +75931,7 @@ country_event = { # Integration of Transamur
 				}
 			}
 		}
-		RUS_Aleksandr_Andogsky = { set_nationality = ROOT }
+		if = { limit = { has_character = RUS_Aleksandr_Andogsky } RUS_Aleksandr_Andogsky = { set_nationality = ROOT } }
 		RUS_increase_rovs_pop = yes
 		add_war_support = 0.03
 	}
@@ -80925,7 +81009,8 @@ country_event = {
 	option = { # 
 		name = russia.2011.i
 		trigger = {
-			has_government = totalist
+			has_country_flag = soviet_russia_restored
+			has_socialist_government = yes
 		}
 		set_province_name = { id = 6332 name = VICTORY_POINTS_6332_NOVOOKTYABRSK }
 		5 = { set_state_flag = renamed_state_novooktyabrsk }
@@ -85335,7 +85420,7 @@ country_event = { #Kornilov coup
 		RUS_increase_rovs_pop = yes
 		add_war_support = 0.03
 		hidden_effect = {
-			RUS_Aleksandr_Andogsky = { set_nationality = ROOT }
+			if = { limit = { has_character = RUS_Aleksandr_Andogsky } RUS_Aleksandr_Andogsky = { set_nationality = ROOT } }
 			FROM = {
 				random_unit_leader = { 
 					limit = { has_id = 243910 }
@@ -93609,6 +93694,119 @@ country_event = { #Coring fix Dagestan 2
 	option = {
 		name = rusdem.10009.a
 		232 = { add_core_of = ROOT }
+	}
+}
+
+country_event = { #Coring fix East Turkestan
+	id = rusdem.10010
+	title = rusdem.10010.t
+	desc = rusdem.10010.d
+	picture = GFX_report_event_generic_diplomacy1
+	
+	hidden = yes
+	fire_only_once = yes
+	trigger = { 
+		is_russian_tag_that_can_integrate = yes
+		618 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		617 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		1083 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		287 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		897 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		619 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+	}
+
+	option = {
+		name = rusdem.10010.a
+		every_state = { 
+			limit = { region = 221 }
+			add_core_of = ROOT
+		}
+	}
+}
+
+country_event = { #Coring fix Afghanistan
+	id = rusdem.10011
+	title = rusdem.10011.t
+	desc = rusdem.10011.d
+	picture = GFX_report_event_generic_diplomacy1
+	
+	hidden = yes
+	fire_only_once = yes
+	trigger = { 
+		is_russian_tag_that_can_integrate = yes
+		1217 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		267 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		415 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+		1218 = {
+			is_owned_by = ROOT
+			is_claimed_by = ROOT
+			NOT = { is_core_of = ROOT }
+			compliance > 80
+		}
+	}
+
+	option = {
+		name = rusdem.10011.a
+		every_state = { 
+			limit = { region = 162 }
+			add_core_of = ROOT
+		}
+		if = {
+			limit = { 
+				owns_state = 1219
+				owns_state = 445
+				owns_state = 442
+			}
+			every_state = { 
+				limit = { is_core_of = AFG }
+				add_core_of = ROOT
+			}
+		}
 	}
 }
 
